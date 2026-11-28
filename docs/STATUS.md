@@ -69,6 +69,10 @@
 - [ ] Owner to confirm /status and one AI question work (AI key may have been skipped; add later with `scripts/set-anthropic-key.sh`)
 - Known gap: the Phase 4 research agent isn't built; research requests are queued and handled in Claude Code sessions for now
 
+## Planned for next session (owner request 2026-11-28)
+1. **Risk per trade 0.75% → 1.0%** (option A). Limits v3: edit `config/risk_limits.json`, run tests, push; owner approves on the server with an authenticator code (`scripts/risk.sh approve-limits`). Sizing-only change, so signals and the evidence clock are unaffected.
+2. **More coins / strategies** (option C), so evidence builds faster: pre-register a broader liquid universe (point-in-time listings + liquidity filter) and/or additional volume-breakout-style challengers; validate under the protocol before any paper deployment. The holdout is used up for the current four families, so new tests need fresh data or new families.
+
 ## Next
 - Deploy to the server; run paper trading ≥30 days; weekly review against BTC buy-and-hold
 - Prepare the live-pilot checklist: Kraken account, trade-only API key with IP restriction, `stoploss_on_exchange`
