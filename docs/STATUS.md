@@ -18,7 +18,8 @@
 - [x] Dashboard live at https://crypto-bot.taile8eb4e.ts.net (Tailscale-only); owner logged in 2026-11-28; shows Dry, 0/7 trades, 4,950 USD tradable
 - [x] Dashboard password rotated (owner asked to rotate once more because the second one also appeared in a screenshot)
 - [x] Watchdog + weekly report built and tested locally (`scripts/watchdog.sh`, `scripts/weekly-report.sh`)
-- [ ] Owner to install on server: `docs/DEPLOY.md` section F (needs a Healthchecks.io ping URL)
+- [x] Monitoring installed on server 2026-11-28 (cron: watchdog every 5 min, weekly report Mondays 13:30 UTC); sample report sent
+- [ ] Confirm Healthchecks.io check shows green (if the URL was skipped, re-run `scripts/install-monitoring.sh`)
 - [ ] Add the iPhone to Tailscale; owner may start Kraken account verification early
 - Console tips: `bind 'set enable-bracketed-paste off'` in each new console; never press Ctrl+C to copy
 
