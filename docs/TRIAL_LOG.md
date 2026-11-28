@@ -24,3 +24,15 @@ Benchmark numbers come from `tools/benchmarks.py` (each buy pays the same 0.8% f
 **Interpretation.** In the out-of-sample period, v2 made about the same money as simply holding BTC, with roughly a third smaller worst-case loss. It beat ETH, the 50/50 mix and the equal-weight basket. The meme sleeve contributed modestly (PEPE, PENGU and BONK were positive; SHIB and DOGE were slightly negative). The core BTC/ETH trades lost money; one XRP trade (+331%) carried the result.
 
 **Statistical caution.** The p-value is 0.39, so the result is not statistically significant. Results depend on a few large trades. All gains would be short-term and taxed as ordinary income, while buy-and-hold BTC would mostly qualify for long-term rates. **After tax, buy-and-hold BTC was likely as good or better over this window.** The genuine, demonstrated benefit is smaller drawdowns, not higher returns.
+
+## Baseline study B1 (2026-11-28): fixed 3% stop / 6% target bracket, random entries
+Not a strategy test. It measures the cost hurdle for the owner-proposed reference exits. 4,000 random hourly entries per coin, 2021-01 → 2026-10 (Binance proxy data); first touch of +6% / −3% (stop assumed first if both occur in the same hour).
+
+| Coin | Win rate | Median hours to exit | Net EV/trade @0.8% taker/side | @0.4% maker/side |
+|---|---|---|---|---|
+| BTC | 35.7% | 52 | −1.39% | −0.59% |
+| ETH | 35.6% | 30 | −1.40% | −0.60% |
+| SOL | 32.7% | 15 | −1.65% | −0.85% |
+| DOGE | 30.9% | 17 | −1.82% | −1.02% |
+
+Break-even win rate ≈ 51% (taker) / 42% (maker). Conclusion: this bracket requires a very large entry edge plus maker execution; keep it as a reference only (PLATFORM_V2_PLAN §4.2).

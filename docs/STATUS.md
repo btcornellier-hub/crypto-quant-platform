@@ -1,6 +1,6 @@
 # Current Status
 
-**Phase:** Paper trading (started 2026-11-28)
+**Phase:** Paper trading v2 (since 2026-11-28) · **Platform v2 plan proposed; awaiting owner decisions D11–D18** (`docs/PLATFORM_V2_PLAN.md`)
 **Last updated:** 2026-11-28 
 **Live trading:** DISABLED (`dry_run: true`) · **Paper trading:** running 24/7 since 2026-11-28 · **Capital at risk:** $0
 

@@ -13,6 +13,18 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | D5 | ~~Three-way data split~~ | — | **Superseded:** fast path uses dev 2021–2023 / out-of-sample 2024–Oct 2026 (see TRIAL_LOG) |
 | D10 | Should we go live with $250–500 after 30 clean paper days? | Decide after the paper results | _pending_ |
 
+### Platform v2 decisions (see docs/PLATFORM_V2_PLAN.md §11)
+| ID | Question | Recommendation | Owner answer |
+|---|---|---|---|
+| D11 | Should the §4.1 risk parameters be approved (cost-inclusive sizing, breach procedures)? | Approve | _pending_ |
+| D12 | Should we accept that gap losses can exceed limits at 30% exposure? | Accept for paper; revisit before live | _pending_ |
+| D13 | Should v2 keep running as a reference challenger (ineligible for live)? | Yes | _pending_ |
+| D14 | Should the droplet be resized to 4 GB (+≈$12/mo)? | Yes | _pending_ |
+| D15 | Should AI agents be self-hosted (Messages API) or run on Managed Agents? | Self-hosted | _pending_ |
+| D16 | What should the AI model policy and monthly AI budget cap be? | Opus 5.5 research; Haiku 5.5 chat optional; $25/mo cap | _pending_ |
+| D17 | Should established meme coins be eligible for challengers, with emerging tokens quarantined? | Yes | _pending_ |
+| D18 | Should Phase 1 start? | After D11–D17 | _pending_ |
+
 ## Decided
 
 | Date | ID | Decision | Rationale | Approved by |
@@ -28,3 +40,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-25 | — | Paper-trading period shortened to ≥30 days (from 90) for the fast path; live pilot capped at $250–500 | Owner timeline; the small pilot is the real test | Owner |
 | 2026-11-25 | D9 | Start ≥30-day paper trading of TrendTwoSleeve v2 ($5,000 simulated) on a DigitalOcean server | Owner said "yes, let's start" | Owner |
 | 2026-11-28 | — | Paper trading of TrendTwoSleeve v2 started on the server; parameters frozen for the evaluation period | Execution of D9 | Owner |
+| 2026-11-28 | — | Owner issued the Platform v2 brief: $1,000 initial capital, independent risk engine, research agents, champion/challenger, 7-phase plan; no material changes before approval | New direction | Owner |
