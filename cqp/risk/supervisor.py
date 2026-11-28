@@ -22,6 +22,7 @@ from cqp import db
 from . import limits as limits_mod
 from .gate import DAILY_LOCK, HALTED, NORMAL, RECONCILING, WEEKLY_LOCK
 from .policy import compute_metrics, decide, period_starts
+from .reconcile import reconcile
 from .statefile import write_state
 
 log = logging.getLogger("risk-supervisor")
@@ -55,11 +56,12 @@ class BotClient:
         return r.json()
 
     def account(self) -> tuple[float, float, list[dict], str]:
-        """(equity_total, open_value, open_trades, bot_state)."""
+        """(equity_total, open_value, open_trades, bot_state). Also keeps the last balance for reconciliation."""
         bal = self._get("balance")
         trades = self._get("status")
         state = self._get("show_config").get("state", "unknown")
         open_value = sum(float(t.get("amount") or 0) * float(t.get("current_rate") or 0) for t in trades)
+        self.last_holdings = {c["currency"]: float(c.get("balance") or 0) for c in bal.get("currencies", [])}
         return float(bal["total"]), open_value, trades, str(state).lower()
 
     def pause(self):
@@ -137,6 +139,13 @@ def tick(conn, bot: Bot, client: BotClient | None, limits, cfg: dict, now: datet
     except Exception as e:                                          # never assume; mark unknown
         log.warning("%s: account fetch failed: %s", bot.name, e)
         data_ok = False
+    recon_detail = None
+    if data_ok and getattr(client, "last_holdings", None) is not None:
+        prices = {t["pair"].split("/")[0]: float(t.get("current_rate") or 0) for t in trades}
+        rec = reconcile(trades, client.last_holdings, prices)
+        if not rec.ok:
+            data_ok, recon_detail = False, rec.mismatches
+            log.warning("%s: reconciliation mismatch: %s", bot.name, rec.mismatches)
 
     _, week0 = period_starts(now)
     rows = conn.execute("SELECT ts, equity FROM equity_snapshots WHERE bot=%s AND ts >= %s ORDER BY ts",
@@ -152,7 +161,7 @@ def tick(conn, bot: Bot, client: BotClient | None, limits, cfg: dict, now: datet
 
     metrics = {"equity": round(m.equity, 2), "hwm": round(m.hwm, 2), "drawdown": round(m.drawdown, 4),
                "daily_loss": round(m.daily_loss, 4), "weekly_loss": round(m.weekly_loss, 4),
-               "bot_state": bot_state}
+               "bot_state": bot_state, "reconciliation": recon_detail or "ok"}
     done = st["actions_done"] if not out.new_event else []
     executed: list[str] = []
     if bot.enforcement == "enforce" and out.actions and data_ok:

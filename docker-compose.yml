@@ -59,6 +59,26 @@ services:
       - "./user_data/config.private.json:/app/user_data/config.private.json:ro"
       - "./risk_state:/risk_state"
 
+  market:
+    image: cqp-risk:local                      # same dependencies as the risk service
+    restart: unless-stopped
+    container_name: market
+    depends_on:
+      postgres: { condition: service_healthy }
+      risk: { condition: service_started }     # risk builds the shared image
+    environment:
+      - CQP_DB_HOST=postgres
+      - CQP_DB_PASSWORD_FILE=/run/secrets/pg_password
+    secrets: [pg_password]
+    read_only: true
+    tmpfs: [/tmp]
+    command: ["python", "-m", "cqp.market.monitor"]
+    volumes:
+      - "./cqp:/app/cqp:ro"
+      - "./config:/app/config:ro"
+      - "./user_data/config.private.json:/app/user_data/config.private.json:ro"
+      - "./risk_state:/risk_state"
+
 secrets:
   pg_password: { file: /etc/crypto-bot/pg_password }
   totp_secret: { file: /etc/crypto-bot/totp_secret }

@@ -69,3 +69,10 @@ git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/script
 3. When the QR code appears: iPhone **Passwords** app → open or create an entry named `crypto-bot` → **Set Up Verification Code** → **Scan QR Code**. Don't screenshot the screen.
 4. Enter the 6-digit code when asked. This records your approval of the risk limits (D11).
 5. Check: `bash /opt/crypto-quant-platform/scripts/risk.sh status` should show **Risk limits file: APPROVED** and `v2-reference: NORMAL`.
+
+## H. Phase 2 install: market monitor + reconciliation
+In the server Console (type `bind 'set enable-bracketed-paste off'` first in a new console):
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-phase2.sh
+```
+It finishes by printing the market regime and each coin's spread and data problems. No accounts, keys or money involved.

@@ -28,14 +28,14 @@ if ! curl -fsS -m 10 http://127.0.0.1:8080/api/v1/ping | grep -q pong; then
 fi
 # Phase 1 services (only checked once installed)
 if docker inspect risk >/dev/null 2>&1; then
-  for c in risk postgres; do
+  for c in risk postgres $(docker inspect market >/dev/null 2>&1 && echo market); do
     [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = "true" ] || problems+=("$c container is not running")
   done
-  # the supervisor rewrites each bot's state file every minute; stale = supervisor stuck
+  # risk supervisor (per bot) and market monitor rewrite their state files every minute; stale = stuck
   for f in "$REPO"/risk_state/*.json; do
     [ -f "$f" ] || continue
     age=$(( $(date +%s) - $(stat -c %Y "$f") ))
-    [ "$age" -gt 300 ] && problems+=("risk supervisor silent for ${age}s ($(basename "$f" .json))")
+    [ "$age" -gt 300 ] && problems+=("$(basename "$f" .json) state not updated for ${age}s (service stuck?)")
   done
 fi
 disk=$(df --output=pcent / | tail -1 | tr -dc '0-9')

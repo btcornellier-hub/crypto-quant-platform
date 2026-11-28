@@ -1,6 +1,6 @@
 # Current Status
 
-**Phase:** Platform v2 **Phase 1 installed on server 2026-11-28** (D11–D18 approved) · paper trading v2 since 2026-11-28
+**Phase:** Platform v2 Phase 1 installed ✓ · **Phase 2 built, pending server install** · paper trading v2 since 2026-11-28
 **Last updated:** 2026-11-28 
 **Live trading:** DISABLED (`dry_run: true`) · **Paper trading:** running 24/7 since 2026-11-28 · **Capital at risk:** $0
 
@@ -34,6 +34,16 @@
 - [ ] Verify nightly backup files exist; run a backup-restore test; apply alert-format fix (`git pull && docker compose restart risk`)
 - [ ] Owner: GitHub branch protection on `main` (require CI) after the first green CI run
 - [ ] Deferred within Phase 1: Tailscale SSH + non-root ops user (keep port 22 until confirmed the DO web console doesn't need it); off-site DB backup target (needs a Backblaze/Spaces account); droplet resize moved to Phase 3 when challengers are added (saves ~$12/mo until needed)
+
+## Phase 2 (market data, exchange integration, simulated execution): built 2026-11-28, pending server install
+- [x] Market monitor (`cqp/market/monitor.py`): Kraken + Coinbase quotes every minute; data-quality flags (stale, cross-source deviation >1%, crossed book, flash move >15%/h, wide spread); deduplicated Telegram alerts; state file `risk_state/market.json` for strategies and the risk gate
+- [x] Regime classifier v0 (`cqp/market/regime.py`, pre-registered; min 1% EMA slope); hourly labels stored in `regimes`; study B2 in TRIAL_LOG
+- [x] Point-in-time listings: `asset_listings` recorded daily from Kraken (1,436 pairs) and Coinbase (847 products), with exchange minimum order sizes
+- [x] Execution simulator (`cqp/execution/simulator.py`): far-side fills, square-root impact, trade-through limit fills, participation-capped partial fills, exchange minimums
+- [x] Reconciliation (`cqp/risk/reconcile.py`) in the supervisor: bot records vs wallet holdings; mismatch → RECONCILING (verified on a real paper bot)
+- [x] Tests: 81 passing; live run against real APIs OK; new dev environment `crypto-quant-platform` (adds Coinbase public API)
+- [ ] **Owner:** run `docs/DEPLOY.md` section H
+- Notes: historical survivorship bias remains for coins delisted before 2026-11-28 (listings are recorded only from now on)
 
 ## Next
 - Deploy to the server; run paper trading ≥30 days; weekly review against BTC buy-and-hold

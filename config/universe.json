@@ -1,0 +1,16 @@
+{
+  "$comment": "Tradable universe and each exchange's symbol. 'group' feeds the correlated-position cap. Emerging/new tokens are NOT listed here (quarantined, decision D17).",
+  "pairs": [
+    {"pair": "BTC/USD",   "kraken": "XBTUSD",   "coinbase": "BTC-USD",   "group": "core"},
+    {"pair": "ETH/USD",   "kraken": "ETHUSD",   "coinbase": "ETH-USD",   "group": "core"},
+    {"pair": "SOL/USD",   "kraken": "SOLUSD",   "coinbase": "SOL-USD",   "group": "core"},
+    {"pair": "XRP/USD",   "kraken": "XRPUSD",   "coinbase": "XRP-USD",   "group": "core"},
+    {"pair": "DOGE/USD",  "kraken": "XDGUSD",   "coinbase": "DOGE-USD",  "group": "meme"},
+    {"pair": "PEPE/USD",  "kraken": "PEPEUSD",  "coinbase": "PEPE-USD",  "group": "meme"},
+    {"pair": "SHIB/USD",  "kraken": "SHIBUSD",  "coinbase": "SHIB-USD",  "group": "meme"},
+    {"pair": "BONK/USD",  "kraken": "BONKUSD",  "coinbase": "BONK-USD",  "group": "meme"},
+    {"pair": "PENGU/USD", "kraken": "PENGUUSD", "coinbase": "PENGU-USD", "group": "meme"},
+    {"pair": "TRUMP/USD", "kraken": "TRUMPUSD", "coinbase": "TRUMP-USD", "group": "meme"}
+  ],
+  "regime_reference": "BTC/USD"
+}

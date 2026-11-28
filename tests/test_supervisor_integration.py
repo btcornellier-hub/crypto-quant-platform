@@ -140,3 +140,16 @@ def test_audit_log_is_append_only(conn):
         conn.execute("DELETE FROM audit_log")
     with pytest.raises(psycopg.errors.RaiseException):
         conn.execute("UPDATE approvals SET note='tampered'")
+
+
+def test_reconciliation_mismatch_blocks_entries(conn, tmp_path):
+    fb, bot, lim = FakeBot(), mkbot(tmp_path), L.load()
+    fb.trades = [{"trade_id": 1, "pair": "BTC/USD", "amount": 0.01, "current_rate": 60000.0}]
+    fb.last_holdings = {"BTC": 0.01, "USD": 400.0}
+    t0 = datetime(2026, 12, 1, 1, tzinfo=UTC)
+    assert tick(conn, bot, fb, lim, {}, t0)["mode"] == NORMAL
+    fb.last_holdings = {"BTC": 0.004, "USD": 400.0}             # wallet no longer matches bot records
+    out = tick(conn, bot, fb, lim, {}, t0 + timedelta(minutes=1))
+    assert out["mode"] == "RECONCILING" and out["reconciliation"][0]["currency"] == "BTC"
+    fb.last_holdings = {"BTC": 0.01, "USD": 400.0}
+    assert tick(conn, bot, fb, lim, {}, t0 + timedelta(minutes=2))["mode"] == NORMAL

@@ -36,3 +36,22 @@ Not a strategy test. It measures the cost hurdle for the owner-proposed referenc
 | DOGE | 30.9% | 17 | −1.82% | −1.02% |
 
 Break-even win rate ≈ 51% (taker) / 42% (maker). Conclusion: this bracket requires a very large entry edge plus maker execution; keep it as a reference only (PLATFORM_V2_PLAN §4.2).
+
+## Descriptive study B2 (2026-11-28): regime classifier v0 on BTC daily, 2020 → Oct 2026
+Not a strategy test. It checks that the pre-registered labels match known history. Uses Binance proxy data. **Note:** it includes the 2025-07+ holdout period, but only for this filter's descriptive check; no strategy was evaluated.
+
+| Year | BEAR | BULL | SIDEWAYS |
+|---|---|---|---|
+| 2021 | 24% | 63% | 13% |
+| 2022 | 91% | 1% | 8% |
+| 2023 | 13% | 70% | 17% |
+| 2024 | 11% | 70% | 19% |
+| 2025 | 28% | 51% | 21% |
+| 2026 (to Oct) | 60% | 27% | 13% |
+
+BTC next-30-day return after each label (overlapping windows, in-sample):
+- BEAR: mean +1.7% / median +1.5% (n=791)
+- BULL: mean +6.4% / median +2.0% (n=1203)
+- SIDEWAYS: mean +3.8% / median +2.5% (n=352)
+
+**Interpretation:** the labels are sensible, but the label alone is a weak predictor. Its value must be shown as a filter inside strategies (Phase 3). Classifier fix before any historical use: a minimum 1% EMA slope over 20 days for BULL/BEAR (flat markets were mislabelled in unit tests).
