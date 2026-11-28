@@ -1,0 +1,52 @@
+{
+  "registered": "2026-11-28",
+  "families": {
+    "trend_breakout_v3": {
+      "description": "Daily breakout trend following (v2 successor) with ATR stops and a BTC regime filter, sized by RiskGate.",
+      "rationale": "Time-series momentum (Moskowitz et al. 2012; Liu & Tsyvinski 2021); cash during BTC bear regimes.",
+      "entry": "close > highest high of prior N days AND close > EMA(ema) AND (not btc_filter OR BTC regime != BEAR)",
+      "exit": "close < lowest low of prior M days, or stop = entry - atr_mult * ATR(20)",
+      "defaults": {"N": 20, "M": 10, "ema": 100, "atr_mult": 2.5, "btc_filter": true},
+      "grid": {"N": [15, 20, 30], "M": [7, 10, 15], "atr_mult": [2.0, 2.5, 3.0]}
+    },
+    "regime_filter_test": {
+      "description": "Family 6: does the BTC regime filter add value? trend_breakout_v3 defaults with the filter OFF, compared to ON.",
+      "rationale": "Regime gating should cut losses in bear markets; must be shown, not assumed.",
+      "base": "trend_breakout_v3",
+      "defaults": {"N": 20, "M": 10, "ema": 100, "atr_mult": 2.5, "btc_filter": false},
+      "grid": {}
+    },
+    "rs_rotation_v1": {
+      "description": "Weekly relative-strength rotation: hold the top-k coins by L-day return when positive and BTC is not BEAR.",
+      "rationale": "Cross-sectional momentum in crypto (Liu, Tsyvinski & Wu 2022).",
+      "entry": "Mondays: rank eligible pairs by L-day return; buy ranks 1..k with L-day return > 0, if BTC regime != BEAR",
+      "exit": "Mondays: sell if rank > k+2 or L-day return <= 0 or BTC regime == BEAR; stop = entry - atr_mult * ATR(20)",
+      "defaults": {"L": 60, "k": 3, "atr_mult": 2.5},
+      "grid": {"L": [30, 60, 90], "k": [2, 3, 4]}
+    },
+    "squeeze_breakout_v1": {
+      "description": "Volatility compression then expansion: Bollinger bandwidth in its lowest pctl% of 180 days within the last 5 days, then close above the upper band.",
+      "rationale": "Volatility clustering: quiet periods precede large moves.",
+      "entry": "min(bandwidth over last 5d) <= pctl-th percentile of trailing 180d bandwidth AND close > upper band(20, 2)",
+      "exit": "close < SMA(20), or 20 trading days, or stop = entry - atr_mult * ATR(20)",
+      "defaults": {"pctl": 20, "atr_mult": 2.0},
+      "grid": {"pctl": [10, 20, 30], "atr_mult": [1.5, 2.0, 2.5]}
+    },
+    "volume_breakout_v1": {
+      "description": "Price breakout confirmed by abnormal volume and a strong close.",
+      "rationale": "Unusual volume can precede sustained moves (attention/flows).",
+      "entry": "close > highest high of prior N days AND volume > vol_mult * SMA20(volume) AND close in top 25% of the day's range",
+      "exit": "close < lowest low of prior 10 days, or 15 trading days, or stop = entry - 2 * ATR(20)",
+      "defaults": {"N": 20, "vol_mult": 2.0},
+      "grid": {"N": [10, 20], "vol_mult": [1.5, 2.0, 3.0]}
+    },
+    "range_reversion_v1": {
+      "description": "Short-term mean reversion only in SIDEWAYS regimes (pair-level regime v0).",
+      "rationale": "Short-horizon reversal inside ranges; must survive retail fees.",
+      "entry": "pair regime == SIDEWAYS AND RSI(2) < rsi_thr",
+      "exit": "close > SMA(5), or max_hold days, or stop = entry - 2 * ATR(20)",
+      "defaults": {"rsi_thr": 10, "max_hold": 5},
+      "grid": {"rsi_thr": [5, 10, 15], "max_hold": [3, 5, 8]}
+    }
+  }
+}
