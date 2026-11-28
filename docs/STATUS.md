@@ -30,7 +30,8 @@
 - [x] Docker: postgres + risk services; read-only mounts into Freqtrade; nightly backups; watchdog covers new services
 - [x] Docs: `docs/RISK_POLICY.md`; ten Claude Code skills in `.claude/skills/`
 - [x] Installed on server 2026-11-28: snapshot `before-phase1` taken; Postgres + risk supervisor running; authenticator set up (iPhone Passwords entry `crypto-bot approvals`); risk limits approved via TOTP; nightly backups at 04:15 UTC
-- [ ] Confirm `risk.sh status` shows APPROVED + v2-reference NORMAL; verify first nightly backup file exists; run a backup-restore test
+- [x] Verified 2026-11-28: `risk.sh status` shows limits APPROVED (hash ab23cb0669ec) and v2-reference NORMAL at $5,000; Telegram risk alerts confirmed (CONFIG_LOCK before approval → NORMAL after)
+- [ ] Verify nightly backup files exist; run a backup-restore test; apply alert-format fix (`git pull && docker compose restart risk`)
 - [ ] Owner: GitHub branch protection on `main` (require CI) after the first green CI run
 - [ ] Deferred within Phase 1: Tailscale SSH + non-root ops user (keep port 22 until confirmed the DO web console doesn't need it); off-site DB backup target (needs a Backblaze/Spaces account); droplet resize moved to Phase 3 when challengers are added (saves ~$12/mo until needed)
 
