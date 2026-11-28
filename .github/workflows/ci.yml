@@ -29,7 +29,8 @@ jobs:
       - name: Shell script syntax
         run: for f in scripts/*.sh; do bash -n "$f"; done
       - name: Paper-trading guard (dry_run must stay true until an approved live release)
-        run: grep -q '"dry_run": true' user_data/config.json
+        run: |
+          grep -q '"dry_run": true' user_data/config.json
 
   secrets-scan:
     runs-on: ubuntu-latest
