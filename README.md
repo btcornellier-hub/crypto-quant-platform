@@ -7,6 +7,7 @@ A research-first, low-frequency, spot-only systematic trading platform for BTC/E
 ## Documents
 | File | What it is |
 |---|---|
+| `docs/ONE_PAGER.md` | One-page summary of everything built and learned |
 | `docs/STATUS.md` | **Start here.** Current phase, blockers, next steps |
 | `docs/PLATFORM_V2_PLAN.md` | **Current plan:** audit, architecture, risk review, phases, live criteria |
 | `docs/ASSESSMENT.md` | Feasibility, architecture, roadmap, costs, strategies, validation, risk |

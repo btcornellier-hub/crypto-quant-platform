@@ -1,7 +1,7 @@
 # Current Status
 
 **Phase:** Phase 3: protocol v2 (0.75% risk) → **volume_breakout_v1 passed the holdout** → **paper challenger running since 2026-11-28 20:40 UTC** ($1,000 simulated, enforced by the risk engine) · paper trading v2 since 2026-11-28
-**Last updated:** 2026-11-28 
+**Last updated:** 2026-11-28 (owner paused work; see docs/ONE_PAGER.md) 
 **Live trading:** DISABLED (`dry_run: true`) · **Paper trading:** running 24/7 since 2026-11-28 · **Capital at risk:** $0
 
 ## Done
