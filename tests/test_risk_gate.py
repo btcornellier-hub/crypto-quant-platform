@@ -8,9 +8,17 @@ from cqp.risk.gate import (CONFIG_LOCK, DAILY_LOCK, HALTED, NORMAL, RECONCILING,
                            check_entry, position_size)
 
 
+def with_risk(risk):
+    base = L.load()
+    raw = copy.deepcopy(base.raw)
+    raw["account"]["risk_per_trade_pct"] = risk
+    return L.Limits(raw=raw, sha256="test")
+
+
 @pytest.fixture
 def limits():
-    return L.load()
+    """Math tests use the v1 risk value (0.3%) so the hand-computed numbers stay readable."""
+    return with_risk(0.003)
 
 
 def ctx(**kw):
@@ -23,6 +31,18 @@ def ctx(**kw):
 
 
 # ---------- approved limits file ----------
+def test_limits_file_matches_owner_decisions_d11_d20():
+    a = L.load().account
+    assert (a["max_position_pct"], a["max_exposure_pct"], a["risk_per_trade_pct"]) == (0.10, 0.30, 0.0075)
+    assert L.load().raw["version"] == 2
+
+
+def test_v2_risk_sizing():
+    # 0.75% of $1000 / (3% stop + 1.8% costs) = $156.25 -> capped at the 10% position limit ($100)
+    stake, d = position_size(1000, 100, 97, with_risk(0.0075))
+    assert stake == pytest.approx(100.0) and d["binding_constraint"] == "position_cap"
+
+
 def test_approved_file_matches_owner_decision_d11(limits):
     a = limits.account
     assert (a["max_position_pct"], a["max_exposure_pct"], a["risk_per_trade_pct"]) == (0.10, 0.30, 0.003)

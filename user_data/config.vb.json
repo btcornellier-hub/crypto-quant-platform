@@ -1,0 +1,66 @@
+{
+  "$comment": "PAPER CHALLENGER: volume_breakout_v1 (protocol v2). dry_run must stay true. Private settings (API, Telegram webhook) live in config.vb.private.json on the server only.",
+  "bot_name": "volume-breakout-v1",
+  "dry_run": true,
+  "dry_run_wallet": 1000,
+  "stake_currency": "USD",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.99,
+  "max_open_trades": 10,
+  "timeframe": "1d",
+  "cancel_open_orders_on_exit": false,
+  "unfilledtimeout": {
+    "entry": 30,
+    "exit": 30,
+    "unit": "minutes"
+  },
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "order_types": {
+    "entry": "limit",
+    "exit": "limit",
+    "emergency_exit": "market",
+    "force_exit": "market",
+    "force_entry": "market",
+    "stoploss": "market",
+    "stoploss_on_exchange": false
+  },
+  "exchange": {
+    "name": "kraken",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {},
+    "ccxt_async_config": {},
+    "pair_whitelist": [
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "XRP/USD",
+      "DOGE/USD",
+      "PEPE/USD",
+      "SHIB/USD",
+      "BONK/USD",
+      "PENGU/USD",
+      "TRUMP/USD"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "initial_state": "running",
+  "internals": {
+    "process_throttle_secs": 30
+  }
+}

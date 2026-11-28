@@ -5,5 +5,12 @@
     "api_url": "http://freqtrade:8080/api/v1",
     "enforcement": "monitor",
     "state_file": "/risk_state/v2-reference.json"
+  },
+  {
+    "name": "volume-breakout-v1",
+    "label": "Volume breakout v1 (paper challenger)",
+    "api_url": "http://freqtrade-vb:8081/api/v1",
+    "enforcement": "enforce",
+    "state_file": "/risk_state/volume-breakout-v1.json"
   }
 ]

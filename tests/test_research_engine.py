@@ -8,6 +8,7 @@ from cqp.research import engine as E
 from cqp.research.registry import HoldoutLocked
 from cqp.research import registry as R
 from cqp.research.signals import FAMILIES, add_features, load_frames
+from cqp.research.run_v2 import limits_with_risk
 from cqp.research.stats import bootstrap_mean_ci, deflated_sharpe, monte_carlo_drawdown, pbo_cscv
 
 
@@ -46,7 +47,8 @@ def test_flat_round_trip_loses_fees_and_spread():
 
 def test_position_size_respects_risk_and_caps():
     df = synth([100] * 60)
-    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [10], stop_frac=0.03)}, "2024-01-01", "2024-02-29")
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [10], stop_frac=0.03)}, "2024-01-01", "2024-02-29",
+                limits=limits_with_risk(0.003))
     t = res.trades.iloc[0]
     notional = t.qty * t.entry
     # 0.3% of $1000 / (3% + 1.6% fees + 0.2% slippage) = $62.50 (RiskGate)
@@ -88,7 +90,8 @@ def test_no_lookahead_real_data_and_family():
 
 def test_tiny_risk_budget_blocks_wide_stop_trades():
     df = synth([100] * 40)
-    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [3], [], stop_frac=0.80)}, "2024-01-01", "2024-02-09")
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [3], [], stop_frac=0.80)}, "2024-01-01", "2024-02-09",
+                limits=limits_with_risk(0.003))
     assert res.trades.empty                     # 0.3% risk / 82% loss-per-dollar = $3.67 < $5 minimum
 
 

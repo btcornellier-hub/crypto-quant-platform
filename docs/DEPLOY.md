@@ -76,3 +76,12 @@ In the server Console (type `bind 'set enable-bracketed-paste off'` first in a n
 git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-phase2.sh
 ```
 It finishes by printing the market regime and each coin's spread and data problems. No accounts, keys or money involved.
+
+## I. Phase 3 install: paper challenger "volume breakout v1" + risk limits v2 (0.75% per trade)
+In the server Console (type `bind 'set enable-bracketed-paste off'` first):
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-phase3.sh
+```
+- If it reports not enough memory, resize the droplet to 4 GB first (decision D14, about +$12/mo), then re-run.
+- When asked, enter the 6-digit code from the `crypto-bot approvals` entry. **This is your approval of the 0.75% risk per trade.**
+- The challenger's trades arrive in Telegram marked 🧪 PAPER. Its dashboard is at `https://<your-tailscale-name>:8443`.

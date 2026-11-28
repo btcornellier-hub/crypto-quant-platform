@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from cqp.indicators import atr, rsi, volume_breakout_signals
 from cqp.market.regime import classify_series
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,19 +28,6 @@ def load_frames() -> dict[str, pd.DataFrame]:
         df["group"] = p["group"]
         frames[p["pair"]] = df
     return frames
-
-
-def atr(df: pd.DataFrame, n: int = 20) -> pd.Series:
-    prev = df["close"].shift(1)
-    tr = pd.concat([df["high"] - df["low"], (df["high"] - prev).abs(), (df["low"] - prev).abs()], axis=1).max(axis=1)
-    return tr.ewm(alpha=1 / n, adjust=False).mean()
-
-
-def rsi(close: pd.Series, n: int) -> pd.Series:
-    d = close.diff()
-    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
-    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
-    return 100 - 100 / (1 + up / dn.replace(0, np.nan))
 
 
 def add_features(frames: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
@@ -112,13 +100,8 @@ def squeeze_breakout_v1(frames, p):
 def volume_breakout_v1(frames, p):
     out = {}
     for pair, df in frames.items():
-        hh = df["high"].rolling(p["N"]).max().shift(1)
-        ll = df["low"].rolling(10).min().shift(1)
-        vavg = df["volume"].rolling(20).mean().shift(1)
-        rng = (df["high"] - df["low"]).replace(0, np.nan)
-        strong = (df["close"] - df["low"]) / rng >= 0.75
-        entry = (df["close"] > hh) & (df["volume"] > p["vol_mult"] * vavg) & strong
-        out[pair] = (entry, df["close"] < ll, 2.0 * df["atr20"] / df["close"], 15)
+        s = volume_breakout_signals(df, p["N"], p["vol_mult"])
+        out[pair] = (s["vb_entry"], s["vb_exit"], s["vb_stop_frac"], 15)
     return out
 
 

@@ -23,6 +23,28 @@ services:
       --config /freqtrade/user_data/config.private.json
       --strategy TrendTwoSleeve
 
+  freqtrade-vb:
+    # Paper challenger: volume_breakout_v1 (passed PROTOCOL_v2). Sized and gated by RiskGate; enforced by the supervisor.
+    image: freqtradeorg/freqtrade:2026.10
+    restart: unless-stopped
+    container_name: freqtrade-vb
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+      - "./risk_state:/freqtrade/risk_state:ro"
+      - "./cqp:/freqtrade/cqp:ro"
+      - "./config:/freqtrade/cqp_config:ro"
+    environment:
+      - PYTHONPATH=/freqtrade
+    ports:
+      - "127.0.0.1:8081:8081"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade-vb.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.vb.dryrun.sqlite
+      --config /freqtrade/user_data/config.vb.json
+      --config /freqtrade/user_data/config.vb.private.json
+      --strategy VolumeBreakoutV1
+
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped

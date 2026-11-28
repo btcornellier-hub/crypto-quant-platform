@@ -52,3 +52,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-28 | — | Droplet weekly backups enabled; Telegram 2-step verification enabled | Security | Owner |
 | 2026-11-28 | D11 | Risk limits v1 approved on the server with the owner's authenticator code (recorded in the approvals table) | Phase 1 install | Owner |
 | 2026-11-28 | — | Phase 3 executed under the pre-registered protocol: 92 logged runs, all six families REJECTED (gate 2), holdout not opened | Evidence | Protocol |
+| 2026-11-28 | — | Protocol v2 executed: volume_breakout_v1 classified PAPER CHALLENGER CANDIDATE; others rejected; holdout now used for these four families | Evidence | Protocol v2 |
