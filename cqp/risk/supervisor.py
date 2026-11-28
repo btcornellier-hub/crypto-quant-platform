@@ -177,7 +177,7 @@ def tick(conn, bot: Bot, client: BotClient | None, limits, cfg: dict, now: datet
         prefix = "🛑" if out.mode in (HALTED, WEEKLY_LOCK) else ("⚠️" if out.mode != NORMAL else "✅")
         tag = "" if bot.enforcement == "enforce" else " [MONITOR ONLY: no action taken]"
         telegram(cfg, f"{prefix} Risk engine · {bot.label or bot.name}{tag}\n{st['mode']} → {out.mode}: {out.reason}\n"
-                      f"Equity ${m.equity:,.2f} · drawdown {m.drawdown:.1%} · day {-m.daily_loss:.1%} · week {-m.weekly_loss:.1%}"
+                      f"Equity ${m.equity:,.2f} · drawdown {m.drawdown:.1%} · day loss {m.daily_loss:.1%} · week loss {m.weekly_loss:.1%}"
                       + (f"\nActions: {', '.join(executed)}" if executed else "")
                       + ("\nManual resume required (authenticator code)." if out.mode in (HALTED, WEEKLY_LOCK) else ""))
     since = now if changed else st["since"]
