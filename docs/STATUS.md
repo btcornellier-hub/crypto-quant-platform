@@ -59,13 +59,14 @@
 - Paper-to-live criteria (PLATFORM_V2_PLAN §10.1) apply: ≥60 days and ≥30 closed paper trades before any live discussion
 - 109 tests passing; 125 logged research runs
 
-## Phase 5 (Telegram management + reporting): built 2026-11-28, pending server install
+## Phase 5 (Telegram management + reporting): installed on server 2026-11-28
 - [x] Reports (`cqp/ops/reports.py`): daily (13:30 UTC) and weekly (Mondays) covering both bots, benchmarks, risk, market, costs, health, evidence progress, research, conservative recommendation; CSV export; every number labelled PAPER/BACKTEST
 - [x] AI gateway (`cqp/ai/gateway.py`): Claude Opus 5.5, server-side refusal fallback, prompt caching, monthly $25 cap + $0.50 per-question cap, cost ledger
 - [x] Assistant (`cqp/ai/assistant.py`): 10 read-only/queue-only tools (no trading, no approvals); research requests and proposals are queued for the owner
 - [x] Telegram bot B (`cqp/ai/bot.py`): owner-only; /pause and /emergency need no code (risk-reducing); /unpause, /resume, /approve need an authenticator code (replay-protected, rate-limited)
 - [x] Tests: 109 passing (fake Claude client; request shape verified against the official SDK offline). **Not yet exercised against the real Claude API** (no key in the dev workspace)
-- [ ] **Owner:** create bot B (+ optional Anthropic API key with a $25 hard limit), then run `docs/DEPLOY.md` §J
+- [x] Installed 2026-11-28: assistant container running; reports scheduled (daily 13:30 UTC, weekly Mondays); first daily report delivered to bot B
+- [ ] Owner to confirm /status and one AI question work (AI key may have been skipped; add later with `scripts/set-anthropic-key.sh`)
 - Known gap: the Phase 4 research agent isn't built; research requests are queued and handled in Claude Code sessions for now
 
 ## Next
