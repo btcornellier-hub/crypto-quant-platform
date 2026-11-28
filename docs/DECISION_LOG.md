@@ -28,9 +28,9 @@ Every material decision is recorded here: date, decision, rationale, and who app
 ### Phase 3 outcome decisions (see docs/PHASE3_VALIDATION.md)
 | ID | Question | Recommendation | Owner answer |
 |---|---|---|---|
-| D19 | How should we proceed after all six families were rejected? (A) Pause: shrink to minimal cost, put capital in a passive allocation. (B) One cheap, final, pre-registered revision tested on the untouched holdout, then stop if it fails. (C) Continue Phases 4–5 as planned (+$12 server, +$25 AI) | **B**, with an explicit stop rule; C is not justified on current evidence | _pending_ |
-| D20 | If B: should risk per trade be raised from 0.3% to test whether more capital deployment helps (e.g. 0.75%, still under the 10%/30% caps)? Owner risk decision; requires authenticator re-approval of limits | Owner's call. 0.3% makes even good signals immaterial at $1,000 | _pending_ |
-| D21 | Should strategies be benchmarked against Bitcoin at the strategy's **actual** average exposure (instead of a fixed 30%), applied only to new pre-registered versions? | Yes, for v2 of the protocol, declared before testing | _pending_ |
+| D19 | How should we proceed after all six families were rejected? (A) Pause: shrink to minimal cost, put capital in a passive allocation. (B) One cheap, final, pre-registered revision tested on the untouched holdout, then stop if it fails. (C) Continue Phases 4–5 as planned (+$12 server, +$25 AI) | **B**, with an explicit stop rule; C is not justified on current evidence | **Option B chosen 2026-11-28** (owner: "a fun side venture to capture trends") |
+| D20 | If B: should risk per trade be raised from 0.3% to test whether more capital deployment helps (e.g. 0.75%, still under the 10%/30% caps)? Owner risk decision; requires authenticator re-approval of limits | Owner's call. 0.3% makes even good signals immaterial at $1,000 | **0.75% for research (owner asked for "slightly less risk aversion")**; live use needs authenticator re-approval |
+| D21 | Should strategies be benchmarked against Bitcoin at the strategy's **actual** average exposure (instead of a fixed 30%), applied only to new pre-registered versions? | Yes, for v2 of the protocol, declared before testing | **Adopted in PROTOCOL_v2 (owner did not object; can be revisited)** |
 
 ## Decided
 
