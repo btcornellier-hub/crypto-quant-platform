@@ -100,3 +100,4 @@ git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/script
 git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-phase5.sh
 ```
 Paste bot B's token and, optionally, the API key when asked. Both stay hidden. Then open bot B in Telegram and send `/help`.
+To add or replace the API key later: `bash /opt/crypto-quant-platform/scripts/set-anthropic-key.sh`
