@@ -4,13 +4,21 @@
     "label": "TrendTwoSleeve v2 (paper reference)",
     "api_url": "http://freqtrade:8080/api/v1",
     "enforcement": "monitor",
-    "state_file": "/risk_state/v2-reference.json"
+    "state_file": "/risk_state/v2-reference.json",
+    "kind": "paper",
+    "role": "reference (monitor-only, not eligible for live)",
+    "started": "2026-11-28",
+    "starting_capital": 5000
   },
   {
     "name": "volume-breakout-v1",
     "label": "Volume breakout v1 (paper challenger)",
     "api_url": "http://freqtrade-vb:8081/api/v1",
     "enforcement": "enforce",
-    "state_file": "/risk_state/volume-breakout-v1.json"
+    "state_file": "/risk_state/volume-breakout-v1.json",
+    "kind": "paper",
+    "role": "challenger (risk-enforced)",
+    "started": "2026-11-28",
+    "starting_capital": 1000
   }
 ]

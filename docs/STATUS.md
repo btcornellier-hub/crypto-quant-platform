@@ -57,7 +57,16 @@
 - [ ] Weekly Telegram report currently covers only the v2 bot; add the challenger + risk/market summary (Phase 5)
 - Evidence clock: historical pace ~1.3–1.9 trades/month → 30 closed paper trades may take 16–24 months; the 60-day minimum is the earliest review (~2027-01-27)
 - Paper-to-live criteria (PLATFORM_V2_PLAN §10.1) apply: ≥60 days and ≥30 closed paper trades before any live discussion
-- 93 tests passing; 125 logged research runs
+- 109 tests passing; 125 logged research runs
+
+## Phase 5 (Telegram management + reporting): built 2026-11-28, pending server install
+- [x] Reports (`cqp/ops/reports.py`): daily (13:30 UTC) and weekly (Mondays) covering both bots, benchmarks, risk, market, costs, health, evidence progress, research, conservative recommendation; CSV export; every number labelled PAPER/BACKTEST
+- [x] AI gateway (`cqp/ai/gateway.py`): Claude Opus 5.5, server-side refusal fallback, prompt caching, monthly $25 cap + $0.50 per-question cap, cost ledger
+- [x] Assistant (`cqp/ai/assistant.py`): 10 read-only/queue-only tools (no trading, no approvals); research requests and proposals are queued for the owner
+- [x] Telegram bot B (`cqp/ai/bot.py`): owner-only; /pause and /emergency need no code (risk-reducing); /unpause, /resume, /approve need an authenticator code (replay-protected, rate-limited)
+- [x] Tests: 109 passing (fake Claude client; request shape verified against the official SDK offline). **Not yet exercised against the real Claude API** (no key in the dev workspace)
+- [ ] **Owner:** create bot B (+ optional Anthropic API key with a $25 hard limit), then run `docs/DEPLOY.md` §J
+- Known gap: the Phase 4 research agent isn't built; research requests are queued and handled in Claude Code sessions for now
 
 ## Next
 - Deploy to the server; run paper trading ≥30 days; weekly review against BTC buy-and-hold

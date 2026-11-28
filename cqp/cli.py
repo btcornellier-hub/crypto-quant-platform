@@ -19,7 +19,7 @@ from pathlib import Path
 import pyotp
 
 from cqp import db
-from cqp.risk import limits as limits_mod
+from cqp.risk import approvals, limits as limits_mod
 from cqp.risk.gate import NORMAL, RESUMING
 
 TOTP_FILE = Path(os.environ.get("CQP_TOTP_FILE", "/run/secrets/totp_secret"))
@@ -28,16 +28,9 @@ FAIL_WINDOW_S, MAX_FAILS = 3600, 5
 
 
 def verify_code(conn, code: str) -> bool:
-    fails = conn.execute("SELECT count(*) FROM audit_log WHERE actor='owner' AND action='totp_failed' "
-                         "AND ts > now() - make_interval(secs => %s)", (FAIL_WINDOW_S,)).fetchone()[0]
-    if fails >= MAX_FAILS:
-        print("Too many failed codes in the last hour. Try again later.")
-        return False
-    secret = TOTP_FILE.read_text().strip()
-    ok = pyotp.TOTP(secret).verify(str(code).strip(), valid_window=1)
+    ok, msg = approvals.verify(conn, code, "owner", TOTP_FILE)
     if not ok:
-        db.audit(conn, "owner", "totp_failed", {})
-        print("Code rejected. Use the current 6-digit code from your authenticator for 'crypto-bot'.")
+        print(msg)
     return ok
 
 

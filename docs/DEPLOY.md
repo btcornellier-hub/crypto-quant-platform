@@ -85,3 +85,18 @@ git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/script
 - If it reports not enough memory, resize the droplet to 4 GB first (decision D14, about +$12/mo), then re-run.
 - When asked, enter the 6-digit code from the `crypto-bot approvals` entry. **This is your approval of the 0.75% risk per trade.**
 - The challenger's trades arrive in Telegram marked 🧪 PAPER. Its dashboard is at `https://<your-tailscale-name>:8443`.
+
+## J. Phase 5: management bot ("bot B"), daily/weekly reports, AI assistant
+**Before you start (on your phone/desktop):**
+1. **Create bot B** in Telegram: @BotFather → `/newbot` → name it e.g. `Crypto Assistant`, with a username ending in `bot`. Save its token in iPhone Passwords. **Don't paste it in chat.** It must be a *new* bot, separate from the trading-alerts bot.
+2. **Optional, for free-text questions: an Anthropic API key.** This is billed separately from your Claude subscription.
+   - Go to console.anthropic.com and sign in.
+   - Under **Billing**, add a card and buy a small amount of credits (e.g. $10).
+   - Under **Limits**, set a **monthly spend limit of $25** (hard cap).
+   - Under **API keys**, create a key named `crypto-bot`. Save it in iPhone Passwords.
+
+**Install** (server Console; type `bind 'set enable-bracketed-paste off'` first):
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-phase5.sh
+```
+Paste bot B's token and, optionally, the API key when asked. Both stay hidden. Then open bot B in Telegram and send `/help`.

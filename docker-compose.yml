@@ -101,9 +101,34 @@ services:
       - "./user_data/config.private.json:/app/user_data/config.private.json:ro"
       - "./risk_state:/risk_state"
 
+  assistant:
+    # Telegram management bot ("bot B") + reports. AI is advisory only: read-only tools, budget-capped.
+    image: cqp-risk:local
+    restart: unless-stopped
+    container_name: assistant
+    depends_on:
+      postgres: { condition: service_healthy }
+      risk: { condition: service_started }
+    environment:
+      - CQP_DB_HOST=postgres
+      - CQP_DB_PASSWORD_FILE=/run/secrets/pg_password
+      - CQP_TOTP_FILE=/run/secrets/totp_secret
+      - CQP_ASSISTANT_FILE=/run/secrets/assistant
+    secrets: [pg_password, totp_secret, assistant]
+    read_only: true
+    tmpfs: [/tmp]
+    command: ["python", "-m", "cqp.ai.bot"]
+    volumes:
+      - "./cqp:/app/cqp:ro"
+      - "./config:/app/config:ro"
+      - "./research:/app/research:ro"
+      - "./user_data/config.private.json:/app/user_data/config.private.json:ro"
+      - "./risk_state:/risk_state:ro"
+
 secrets:
   pg_password: { file: /etc/crypto-bot/pg_password }
   totp_secret: { file: /etc/crypto-bot/totp_secret }
+  assistant: { file: /etc/crypto-bot/assistant.json }
 
 volumes:
   pgdata:

@@ -1,0 +1,10 @@
+{
+  "$comment": "Recurring operating costs (USD/month) used in reports. Update when billing changes. Trading fees are measured from the bots, AI costs from the ai_costs ledger.",
+  "infrastructure_monthly_usd": {
+    "DigitalOcean droplet (2 GB)": 12.00,
+    "DigitalOcean weekly backups": 2.40,
+    "DigitalOcean snapshot (estimate)": 0.50,
+    "GitHub, Tailscale, Telegram, Healthchecks.io": 0.00
+  },
+  "ai_monthly_budget_usd": 25.00
+}

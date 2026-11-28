@@ -134,3 +134,15 @@ def test_entry_blocked(limits, override, reason_fragment):
 def test_liquidity_caps_size(limits):
     d = check_entry(ctx(volume_24h_usd=4000), limits)       # 0.5% of $4,000 = $20
     assert d.allowed and d.stake_usd == pytest.approx(20.0)
+
+
+def test_bot_registry_loads_with_metadata_and_unknown_fields(tmp_path, monkeypatch):
+    import json as _j
+    from cqp.risk import supervisor as S
+    reg = _j.loads((L.DEFAULT_PATH.parent / "bots.json").read_text())
+    reg[0]["some_future_field"] = 1
+    f = tmp_path / "bots.json"; f.write_text(_j.dumps(reg))
+    monkeypatch.setattr(S, "BOTS_FILE", f)
+    bots = S.load_bots()
+    assert {b.name for b in bots} == {"v2-reference", "volume-breakout-v1"}
+    assert next(b for b in bots if b.name == "volume-breakout-v1").enforcement == "enforce"

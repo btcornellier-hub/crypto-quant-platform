@@ -39,6 +39,10 @@ class Bot:
     enforcement: str          # 'enforce' | 'monitor'
     state_file: str
     label: str = ""
+    kind: str = "paper"       # 'paper' | 'live'
+    role: str = ""
+    started: str = ""
+    starting_capital: float = 0.0
 
 
 class BotClient:
@@ -78,7 +82,8 @@ class BotClient:
 
 
 def load_bots() -> list[Bot]:
-    return [Bot(**b) for b in json.loads(BOTS_FILE.read_text())]
+    known = set(Bot.__dataclass_fields__)
+    return [Bot(**{k: v for k, v in b.items() if k in known}) for b in json.loads(BOTS_FILE.read_text())]
 
 
 def telegram(cfg: dict, text: str) -> None:
