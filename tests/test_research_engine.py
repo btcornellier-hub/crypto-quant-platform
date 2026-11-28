@@ -1,0 +1,122 @@
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from cqp.research import engine as E
+from cqp.research.registry import HoldoutLocked
+from cqp.research import registry as R
+from cqp.research.signals import FAMILIES, add_features, load_frames
+from cqp.research.stats import bootstrap_mean_ci, deflated_sharpe, monte_carlo_drawdown, pbo_cscv
+
+
+def synth(prices, group="core", vol=1e9):
+    idx = pd.date_range("2024-01-01", periods=len(prices), freq="D", tz="UTC")
+    p = np.asarray(prices, dtype=float)
+    df = pd.DataFrame({"open": p, "high": p * 1.01, "low": p * 0.99, "close": p, "volume": vol / p}, index=idx)
+    df["group"] = group
+    df["vol30"] = 0.02
+    df["med_dollar_vol30"] = vol
+    df["eligible"] = True
+    df["ret20"] = 0.0
+    return df
+
+
+def sig(df, entry_days=(), exit_days=(), stop_frac=0.05, max_hold=None):
+    e = pd.Series(False, index=df.index); x = pd.Series(False, index=df.index)
+    e.iloc[list(entry_days)] = True; x.iloc[list(exit_days)] = True
+    return (e, x, pd.Series(stop_frac, index=df.index), max_hold)
+
+
+def test_no_trades_no_costs():
+    df = synth([100] * 60)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df)}, "2024-01-01", "2024-02-29")
+    assert res.trades.empty and res.equity.iloc[-1] == pytest.approx(1000.0)
+
+
+def test_flat_round_trip_loses_fees_and_spread():
+    df = synth([100] * 60)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [10])}, "2024-01-01", "2024-02-29")
+    t = res.trades.iloc[0]
+    assert t.entry_date == df.index[6]                      # signal at close of day 5 -> fill at day 6 open
+    assert t.pnl < 0 and t.fees > 0
+    assert -t.pnl / (t.qty * 100) == pytest.approx(0.016 + 0.0002, rel=0.05)   # 2x0.8% fee + 2x half-spread
+
+
+def test_position_size_respects_risk_and_caps():
+    df = synth([100] * 60)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [10], stop_frac=0.03)}, "2024-01-01", "2024-02-29")
+    t = res.trades.iloc[0]
+    notional = t.qty * t.entry
+    # 0.3% of $1000 / (3% + 1.6% fees + 0.2% slippage) = $62.50 (RiskGate)
+    assert notional == pytest.approx(62.5, rel=0.01)
+    res2 = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [10], stop_frac=0.001)}, "2024-01-01", "2024-02-29")
+    assert res2.trades.iloc[0].qty * res2.trades.iloc[0].entry <= 100.0 + 1e-6    # 10% position cap
+
+
+def test_gap_below_stop_exits_at_open_not_stop():
+    prices = [100] * 20 + [80] * 20
+    df = synth(prices)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [], stop_frac=0.05)}, "2024-01-01", "2024-02-09")
+    t = res.trades.iloc[0]
+    assert t.reason == "stop" and t.exit_date == df.index[20]
+    assert t.exit < 80.0                                   # filled at the gapped open (minus costs), not at 95
+
+
+def test_execution_delay_stress_shifts_fills():
+    df = synth([100] * 60)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [10])}, "2024-01-01", "2024-02-29", delay=1)
+    assert res.trades.iloc[0].entry_date == df.index[7]
+
+
+@pytest.mark.skipif(not (R.ROOT / 'user_data/data/kraken/BTC_USD-1d.feather').exists(),
+                    reason='historical data not in repo (download with tools/fetch_history.py)')
+def test_no_lookahead_real_data_and_family():
+    fr = add_features(load_frames())
+    params = json.loads(R.SPECS.read_text())["families"]["trend_breakout_v3"]["defaults"]
+    full = E.run(fr, FAMILIES["trend_breakout_v3"](fr, params), "2020-01-01", "2021-12-31")
+    cut = pd.Timestamp("2021-06-30", tz="UTC")
+    trunc_frames = {k: v.loc[:cut].copy() for k, v in load_frames().items()}
+    tf = add_features(trunc_frames)
+    part = E.run(tf, FAMILIES["trend_breakout_v3"](tf, params), "2020-01-01", "2021-06-30")
+    a = full.trades[full.trades.exit_date < cut - pd.Timedelta(days=1)].reset_index(drop=True)
+    b = part.trades[part.trades.exit_date < cut - pd.Timedelta(days=1)].reset_index(drop=True)
+    pd.testing.assert_frame_equal(a[["pair", "entry_date", "exit_date"]], b[["pair", "entry_date", "exit_date"]])
+    assert np.allclose(a.pnl, b.pnl)
+
+
+def test_tiny_risk_budget_blocks_wide_stop_trades():
+    df = synth([100] * 40)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [3], [], stop_frac=0.80)}, "2024-01-01", "2024-02-09")
+    assert res.trades.empty                     # 0.3% risk / 82% loss-per-dollar = $3.67 < $5 minimum
+
+
+def test_gap_crash_trips_account_loss_limit():
+    prices = [100] * 10 + [35] * 30             # overnight -65% gap jumps every stop
+    dfs = {f"C{i}/USD": synth(prices) for i in range(4)}
+    sigs = {k: sig(v, [3], [], stop_frac=0.03) for k, v in dfs.items()}
+    res = E.run(dfs, sigs, "2024-01-01", "2024-02-09")
+    assert any(m in str(ev[1]) for ev in res.events for m in ("HALTED", "WEEKLY_LOCK", "DAILY_LOCK"))
+    assert res.equity.min() < 1000 * 0.9        # losses CAN exceed the 10% limit on gaps (documented, D12)
+
+
+def test_holdout_lock(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "REGISTRY", tmp_path / "reg.jsonl")
+    R.check_holdout("squeeze_breakout_v1")
+    R.record("squeeze_breakout_v1", {}, "holdout", 1.0, 0, {}, "test")
+    with pytest.raises(HoldoutLocked):
+        R.check_holdout("squeeze_breakout_v1")
+
+
+def test_stats_sanity():
+    rng = np.random.default_rng(1)
+    x = rng.normal(1, 1, 400)
+    lo, hi = bootstrap_mean_ci(x)
+    assert lo < x.mean() < hi and hi - lo < 0.25
+    noise = pd.DataFrame(rng.normal(0, 0.01, (800, 12)))
+    assert 0.2 < pbo_cscv(noise) < 0.8                    # pure noise: overfitting ~ coin flip
+    r = pd.Series(rng.normal(0.0005, 0.01, 1000))
+    assert deflated_sharpe(r, 100, 0.0004)["dsr"] < deflated_sharpe(r, 2, 0.0004)["dsr"]   # more trials -> harder
+    mc = monte_carlo_drawdown(rng.normal(1, 10, 100), 1000)
+    assert mc["p95"] <= mc["p50"] <= 0

@@ -1,0 +1,185 @@
+"""Daily-bar portfolio backtester that enforces the SAME risk code as live trading:
+cqp.risk.gate.position_size (0.3% risk incl. costs, 10% position, 30% exposure) and
+cqp.risk.policy (daily/weekly/drawdown limits). Fills are pessimistic (strategies/PROTOCOL.md)."""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import pandas as pd
+
+from cqp.execution.simulator import IMPACT_Y
+from cqp.risk import limits as L
+from cqp.risk.gate import DAILY_LOCK, HALTED, NORMAL, WEEKLY_LOCK, position_size
+from cqp.risk.policy import compute_metrics, decide
+
+HALF_SPREAD = {"core": 0.0001, "meme": 0.0008}
+MIN_STAKE_USD = 5.0
+HALT_COOLOFF_DAYS = 7
+
+
+@dataclass
+class Position:
+    pair: str
+    qty: float
+    entry_price: float
+    stop: float
+    entry_date: pd.Timestamp
+    risk_usd: float
+    fees: float
+    group: str
+
+
+@dataclass
+class Result:
+    equity: pd.Series
+    trades: pd.DataFrame
+    exposure: pd.Series
+    events: list = field(default_factory=list)
+
+
+def _cost_frac(row, group, notional, cost_mult):
+    spread = HALF_SPREAD.get(group, 0.0008)
+    vol = row["vol30"] if not math.isnan(row["vol30"]) else 0.05
+    dv = row["med_dollar_vol30"] if row["med_dollar_vol30"] and not math.isnan(row["med_dollar_vol30"]) else 1e6
+    impact = IMPACT_Y * vol * math.sqrt(max(notional, 0) / dv)
+    return cost_mult * (spread + impact)
+
+
+def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, capital: float = 1000.0,
+        cost_mult: float = 1.0, delay: int = 0, limits=None) -> Result:
+    limits = limits or L.load()
+    fee = limits.costs["fee_per_side"] * cost_mult
+    dates = sorted(set().union(*[df.loc[start:end].index for df in frames.values()]))
+    cash, positions, trades, eq_hist, expo, events = capital, {}, [], [], [], []
+    mode, mode_since, reset_at = NORMAL, None, None
+    pending_exit: dict[str, tuple[str, float, pd.Timestamp]] = {}   # pair -> (reason, fraction, decided)
+    pending_entry: list[tuple[str, float, pd.Timestamp]] = []   # (pair, stop_frac, signal_date)
+    entries_today: dict = {}
+
+    def row(pair, d):
+        df = frames[pair]
+        return df.loc[d] if d in df.index else None
+
+    def close_position(pos, d, price, reason, fraction=1.0):
+        nonlocal cash
+        qty = pos.qty * fraction
+        notional = qty * price
+        r = row(pos.pair, d)
+        slip = _cost_frac(r, pos.group, notional, cost_mult) if r is not None else 0.001
+        fill = price * (1 - slip)
+        proceeds = qty * fill
+        f = proceeds * fee
+        cash += proceeds - f
+        entry_fee_share = pos.fees * fraction
+        pnl = proceeds - f - qty * pos.entry_price - entry_fee_share
+        trades.append({"pair": pos.pair, "group": pos.group, "entry_date": pos.entry_date, "exit_date": d,
+                       "entry": pos.entry_price, "exit": fill, "qty": qty, "pnl": pnl,
+                       "fees": f + entry_fee_share, "r": pnl / (pos.risk_usd * fraction) if pos.risk_usd else 0.0,
+                       "reason": reason, "days": (d - pos.entry_date).days})
+        pos.qty -= qty
+        pos.fees -= entry_fee_share
+        pos.risk_usd *= (1 - fraction)
+        if pos.qty <= 1e-12:
+            del positions[pos.pair]
+
+    for i, d in enumerate(dates):
+        # 1) Open: exits first, then entries (orders decided at an earlier close)
+        for pair, (reason, frac, when) in list(pending_exit.items()):
+            if pair not in positions:
+                pending_exit.pop(pair)
+                continue
+            if (d - when).days < 1 + delay:
+                continue
+            if (r := row(pair, d)) is not None:
+                close_position(positions[pair], d, r["open"], reason, frac)
+                pending_exit.pop(pair)
+        still_pending = []
+        for pair, stop_frac, sig_date in pending_entry:
+            if (d - sig_date).days < 1 + delay:
+                still_pending.append((pair, stop_frac, sig_date))
+                continue
+            r = row(pair, d)
+            if r is None or pair in positions or mode != NORMAL:
+                continue
+            equity_prev = eq_hist[-1][1] if eq_hist else capital
+            open_exposure = sum(p.qty * row(p.pair, d)["open"] for p in positions.values() if row(p.pair, d) is not None)
+            stake, _ = position_size(equity_prev, r["open"], r["open"] * (1 - stop_frac), limits, open_exposure)
+            stake = min(stake, cash / (1 + fee))
+            if stake < MIN_STAKE_USD:
+                continue
+            fill = r["open"] * (1 + _cost_frac(r, r["group"], stake, cost_mult))
+            qty = stake / fill
+            f = stake * fee
+            cash -= stake + f
+            stop = fill * (1 - stop_frac)
+            risk_usd = qty * (fill - stop) + 2 * f + qty * fill * limits.costs["slippage_allowance"]
+            positions[pair] = Position(pair, qty, fill, stop, d, risk_usd, f, r["group"])
+        pending_entry = still_pending
+
+        # 2) Intraday stops (pessimistic gap handling)
+        for pair, pos in list(positions.items()):
+            r = row(pair, d)
+            if r is not None and r["low"] <= pos.stop:
+                close_position(pos, d, min(r["open"], pos.stop), "stop")
+
+        # 3) Close: mark to market net of exit fee, record
+        mtm = sum(p.qty * row(p.pair, d)["close"] for p in positions.values() if row(p.pair, d) is not None)
+        equity = cash + mtm * (1 - fee)
+        eq_hist.append((d, equity))
+        expo.append((d, mtm / equity if equity > 0 else 0))
+
+        # 4) Account loss policy (same code as the live supervisor)
+        if mode in (HALTED, WEEKLY_LOCK) and mode_since is not None and (d - mode_since).days >= HALT_COOLOFF_DAYS:
+            mode, mode_since, reset_at = NORMAL, d, d
+            events.append((d, "resume_after_cooloff"))
+        m = compute_metrics(eq_hist[-400:], d.to_pydatetime(), reset_at=reset_at.to_pydatetime() if reset_at is not None else None)
+        out = decide(m, limits, mode, mode_since.to_pydatetime() if mode_since is not None else None, d.to_pydatetime())
+        if out.mode != mode:
+            events.append((d, f"{mode}->{out.mode}: {out.reason}"))
+            if "exit_all" in out.actions:
+                pending_exit.update({p: ("risk_halt", 1.0, d) for p in positions})
+            elif "reduce" in out.actions:
+                pending_exit.update({p: ("risk_weekly_reduce", limits.account["weekly_breach_reduce_fraction"], d)
+                                     for p in positions})
+            mode, mode_since = out.mode, d
+
+        # 5) Signals at today's close -> orders for a later open
+        for pair, pos in positions.items():
+            entry_s, exit_s, _, max_hold = signals[pair]
+            if pair in pending_exit:
+                continue
+            if d in exit_s.index and bool(exit_s.loc[d]):
+                pending_exit[pair] = ("signal", 1.0, d)
+            elif max_hold and (d - pos.entry_date).days >= max_hold:
+                pending_exit[pair] = ("time", 1.0, d)
+        if mode == NORMAL:
+            cands = []
+            for pair, (entry_s, _, stop_frac, _) in signals.items():
+                r = row(pair, d)
+                if r is None or pair in positions or not bool(r["eligible"]):
+                    continue
+                if d in entry_s.index and bool(entry_s.loc[d]) and not math.isnan(stop_frac.loc[d]):
+                    cands.append((r["ret20"] if not math.isnan(r["ret20"]) else 0.0, pair, float(stop_frac.loc[d])))
+            groups = {}
+            for p in positions.values():
+                groups[p.group] = groups.get(p.group, 0) + 1
+            n = 0
+            for _, pair, sf in sorted(cands, reverse=True):
+                g = frames[pair]["group"].iloc[0]
+                if n >= limits.filters["max_entries_per_day"]:
+                    break
+                if g == "meme" and groups.get(g, 0) >= limits.filters["max_positions_per_group"]:
+                    continue
+                if sf <= 0 or sf >= 0.9:
+                    continue
+                pending_entry.append((pair, sf, d))
+                groups[g] = groups.get(g, 0) + 1
+                n += 1
+
+    # Close anything still open at the last close (marked, for accounting)
+    last = dates[-1]
+    for pos in list(positions.values()):
+        close_position(pos, last, row(pos.pair, last)["close"], "end_of_test")
+    eq = pd.Series(dict(eq_hist))
+    return Result(eq, pd.DataFrame(trades), pd.Series(dict(expo)), events)

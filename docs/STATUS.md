@@ -1,6 +1,6 @@
 # Current Status
 
-**Phase:** Platform v2 Phases 1–2 installed ✓ · next: Phase 3 (strategies, validation, challengers) · paper trading v2 since 2026-11-28
+**Phase:** Phase 3 research complete: **all six strategy families REJECTED** under the pre-registered gates (`docs/PHASE3_VALIDATION.md`); awaiting owner decisions D19–D21 · paper trading v2 since 2026-11-28
 **Last updated:** 2026-11-28 
 **Live trading:** DISABLED (`dry_run: true`) · **Paper trading:** running 24/7 since 2026-11-28 · **Capital at risk:** $0
 
@@ -44,6 +44,14 @@
 - [x] Tests: 81 passing; live run against real APIs OK; new dev environment `crypto-quant-platform` (adds Coinbase public API)
 - [x] Installed 2026-11-28: market monitor running; first reading: BTC regime BEAR, all 10 pairs healthy (spreads 0.00–0.15%)
 - Notes: historical survivorship bias remains for coins delisted before 2026-11-28 (listings are recorded only from now on)
+
+## Phase 3 (strategies, validation): completed 2026-11-28
+- [x] Pre-registered protocol + six family specs committed before any test (`strategies/`)
+- [x] Research engine using the live risk code (`cqp/research/engine.py`); statistics (bootstrap, deflated Sharpe, PBO, Monte Carlo, regimes); append-only trial registry with holdout lock
+- [x] 92 runs logged; result: 5 families profitable after costs with small drawdowns but barely invested (2–8% exposure) and not statistically significant; mean reversion clearly negative; regime filter no measurable value
+- [x] Holdout (2025-07 → 2026-10) untouched and still available for one decisive test
+- [ ] Paper challengers: **none qualify by rule**; deployment and the server resize are on hold pending D19
+- 91 tests passing
 
 ## Next
 - Deploy to the server; run paper trading ≥30 days; weekly review against BTC buy-and-hold

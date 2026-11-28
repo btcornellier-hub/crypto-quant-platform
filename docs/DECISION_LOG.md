@@ -25,6 +25,13 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | D17 | Should established meme coins be eligible for challengers, with emerging tokens quarantined? | Yes | **Approved 2026-11-28** |
 | D18 | Should Phase 1 start? | After D11–D17 | **Approved 2026-11-28** |
 
+### Phase 3 outcome decisions (see docs/PHASE3_VALIDATION.md)
+| ID | Question | Recommendation | Owner answer |
+|---|---|---|---|
+| D19 | How should we proceed after all six families were rejected? (A) Pause: shrink to minimal cost, put capital in a passive allocation. (B) One cheap, final, pre-registered revision tested on the untouched holdout, then stop if it fails. (C) Continue Phases 4–5 as planned (+$12 server, +$25 AI) | **B**, with an explicit stop rule; C is not justified on current evidence | _pending_ |
+| D20 | If B: should risk per trade be raised from 0.3% to test whether more capital deployment helps (e.g. 0.75%, still under the 10%/30% caps)? Owner risk decision; requires authenticator re-approval of limits | Owner's call. 0.3% makes even good signals immaterial at $1,000 | _pending_ |
+| D21 | Should strategies be benchmarked against Bitcoin at the strategy's **actual** average exposure (instead of a fixed 30%), applied only to new pre-registered versions? | Yes, for v2 of the protocol, declared before testing | _pending_ |
+
 ## Decided
 
 | Date | ID | Decision | Rationale | Approved by |
@@ -44,3 +51,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-28 | D11–D18 | Owner approved all Platform v2 recommendations (risk limits incl. cost-inclusive sizing and breach procedures; 30% exposure accepted for paper; v2 kept as paper reference; 4 GB droplet; self-hosted AI agents; Opus 5.5 research / Haiku 5.5 chat optional / $25 AI cap; meme coins eligible for challengers, emerging tokens quarantined; Phase 1 start) | See PLATFORM_V2_PLAN §11 | Owner |
 | 2026-11-28 | — | Droplet weekly backups enabled; Telegram 2-step verification enabled | Security | Owner |
 | 2026-11-28 | D11 | Risk limits v1 approved on the server with the owner's authenticator code (recorded in the approvals table) | Phase 1 install | Owner |
+| 2026-11-28 | — | Phase 3 executed under the pre-registered protocol: 92 logged runs, all six families REJECTED (gate 2), holdout not opened | Evidence | Protocol |
