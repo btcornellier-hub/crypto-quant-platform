@@ -43,3 +43,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-28 | — | Owner issued the Platform v2 brief: $1,000 initial capital, independent risk engine, research agents, champion/challenger, 7-phase plan; no material changes before approval | New direction | Owner |
 | 2026-11-28 | D11–D18 | Owner approved all Platform v2 recommendations (risk limits incl. cost-inclusive sizing and breach procedures; 30% exposure accepted for paper; v2 kept as paper reference; 4 GB droplet; self-hosted AI agents; Opus 5.5 research / Haiku 5.5 chat optional / $25 AI cap; meme coins eligible for challengers, emerging tokens quarantined; Phase 1 start) | See PLATFORM_V2_PLAN §11 | Owner |
 | 2026-11-28 | — | Droplet weekly backups enabled; Telegram 2-step verification enabled | Security | Owner |
+| 2026-11-28 | D11 | Risk limits v1 approved on the server with the owner's authenticator code (recorded in the approvals table) | Phase 1 install | Owner |
