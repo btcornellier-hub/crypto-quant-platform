@@ -1,6 +1,6 @@
 # Current Status
 
-**Phase:** Phase 3: protocol v2 (0.75% risk) → **volume_breakout_v1 passed the holdout** → paper challenger built, **pending server install** (`docs/DEPLOY.md` §I) · paper trading v2 since 2026-11-28
+**Phase:** Phase 3: protocol v2 (0.75% risk) → **volume_breakout_v1 passed the holdout** → **paper challenger running since 2026-11-28 20:40 UTC** ($1,000 simulated, enforced by the risk engine) · paper trading v2 since 2026-11-28
 **Last updated:** 2026-11-28 
 **Live trading:** DISABLED (`dry_run: true`) · **Paper trading:** running 24/7 since 2026-11-28 · **Capital at risk:** $0
 
@@ -53,7 +53,9 @@
 - [x] Owner chose option B with 0.75% risk per trade (D19–D21). Protocol v2 pre-registered, then run: volume_breakout_v1 PASSED the untouched holdout (+10.3%, −4.3% max drawdown, 21 trades; BTC −27%); trend, squeeze and rotation REJECTED (`docs/PROTOCOL_V2_RESULTS.md`). Caution: 2 trades = 78% of holdout profit
 - [x] Freqtrade implementation: `RiskManagedStrategy` base (RiskGate sizing + supervisor/market state, fail-closed) + `VolumeBreakoutV1`; parity vs engine: 93% same trades, Freqtrade +19.0% vs engine +23.7% on validation (more intraday stop-outs)
 - [x] Risk limits v2 (0.75%) committed; **becomes effective only after owner TOTP approval during install**
-- [ ] **Owner:** run `docs/DEPLOY.md` §I (memory check → resize to 4 GB only if needed)
+- [x] Installed 2026-11-28: no resize needed (memory check passed); limits v2 approved via TOTP (hash 9b14f73e1298); both bots NORMAL; challenger dashboard on Tailscale :8443
+- [ ] Weekly Telegram report currently covers only the v2 bot; add the challenger + risk/market summary (Phase 5)
+- Evidence clock: historical pace ~1.3–1.9 trades/month → 30 closed paper trades may take 16–24 months; the 60-day minimum is the earliest review (~2027-01-27)
 - Paper-to-live criteria (PLATFORM_V2_PLAN §10.1) apply: ≥60 days and ≥30 closed paper trades before any live discussion
 - 93 tests passing; 125 logged research runs
 

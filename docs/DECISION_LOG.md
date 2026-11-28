@@ -53,3 +53,5 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-28 | D11 | Risk limits v1 approved on the server with the owner's authenticator code (recorded in the approvals table) | Phase 1 install | Owner |
 | 2026-11-28 | — | Phase 3 executed under the pre-registered protocol: 92 logged runs, all six families REJECTED (gate 2), holdout not opened | Evidence | Protocol |
 | 2026-11-28 | — | Protocol v2 executed: volume_breakout_v1 classified PAPER CHALLENGER CANDIDATE; others rejected; holdout now used for these four families | Evidence | Protocol v2 |
+| 2026-11-28 | D20 | Risk limits v2 (0.75% risk per trade) approved on the server with the owner's authenticator code (hash 9b14f73e1298) | Phase 3 install | Owner |
+| 2026-11-28 | — | Paper challenger volume_breakout_v1 started (paper, $1,000, enforced); v2 reference continues (monitor-only) | Protocol v2 | Owner |
