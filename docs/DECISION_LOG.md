@@ -16,14 +16,14 @@ Every material decision is recorded here: date, decision, rationale, and who app
 ### Platform v2 decisions (see docs/PLATFORM_V2_PLAN.md §11)
 | ID | Question | Recommendation | Owner answer |
 |---|---|---|---|
-| D11 | Should the §4.1 risk parameters be approved (cost-inclusive sizing, breach procedures)? | Approve | _pending_ |
-| D12 | Should we accept that gap losses can exceed limits at 30% exposure? | Accept for paper; revisit before live | _pending_ |
-| D13 | Should v2 keep running as a reference challenger (ineligible for live)? | Yes | _pending_ |
-| D14 | Should the droplet be resized to 4 GB (+≈$12/mo)? | Yes | _pending_ |
-| D15 | Should AI agents be self-hosted (Messages API) or run on Managed Agents? | Self-hosted | _pending_ |
-| D16 | What should the AI model policy and monthly AI budget cap be? | Opus 5.5 research; Haiku 5.5 chat optional; $25/mo cap | _pending_ |
-| D17 | Should established meme coins be eligible for challengers, with emerging tokens quarantined? | Yes | _pending_ |
-| D18 | Should Phase 1 start? | After D11–D17 | _pending_ |
+| D11 | Should the §4.1 risk parameters be approved (cost-inclusive sizing, breach procedures)? | Approve | **Approved 2026-11-28** |
+| D12 | Should we accept that gap losses can exceed limits at 30% exposure? | Accept for paper; revisit before live | **Approved 2026-11-28** |
+| D13 | Should v2 keep running as a reference challenger (ineligible for live)? | Yes | **Approved 2026-11-28** |
+| D14 | Should the droplet be resized to 4 GB (+≈$12/mo)? | Yes | **Approved 2026-11-28** |
+| D15 | Should AI agents be self-hosted (Messages API) or run on Managed Agents? | Self-hosted | **Approved 2026-11-28** |
+| D16 | What should the AI model policy and monthly AI budget cap be? | Opus 5.5 research; Haiku 5.5 chat optional; $25/mo cap | **Approved 2026-11-28** |
+| D17 | Should established meme coins be eligible for challengers, with emerging tokens quarantined? | Yes | **Approved 2026-11-28** |
+| D18 | Should Phase 1 start? | After D11–D17 | **Approved 2026-11-28** |
 
 ## Decided
 
@@ -41,3 +41,5 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-25 | D9 | Start ≥30-day paper trading of TrendTwoSleeve v2 ($5,000 simulated) on a DigitalOcean server | Owner said "yes, let's start" | Owner |
 | 2026-11-28 | — | Paper trading of TrendTwoSleeve v2 started on the server; parameters frozen for the evaluation period | Execution of D9 | Owner |
 | 2026-11-28 | — | Owner issued the Platform v2 brief: $1,000 initial capital, independent risk engine, research agents, champion/challenger, 7-phase plan; no material changes before approval | New direction | Owner |
+| 2026-11-28 | D11–D18 | Owner approved all Platform v2 recommendations (risk limits incl. cost-inclusive sizing and breach procedures; 30% exposure accepted for paper; v2 kept as paper reference; 4 GB droplet; self-hosted AI agents; Opus 5.5 research / Haiku 5.5 chat optional / $25 AI cap; meme coins eligible for challengers, emerging tokens quarantined; Phase 1 start) | See PLATFORM_V2_PLAN §11 | Owner |
+| 2026-11-28 | — | Droplet weekly backups enabled; Telegram 2-step verification enabled | Security | Owner |

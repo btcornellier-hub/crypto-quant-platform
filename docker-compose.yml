@@ -1,4 +1,4 @@
-# Runs the bot 24/7 on the cloud server. Restarts automatically after crashes or reboots.
+# All services restart automatically after crashes or reboots.
 # Paper trading by default (dry_run: true in user_data/config.json).
 services:
   freqtrade:
@@ -7,6 +7,11 @@ services:
     container_name: freqtrade
     volumes:
       - "./user_data:/freqtrade/user_data"
+      - "./risk_state:/freqtrade/risk_state:ro"      # risk supervisor's verdicts (read-only for strategies)
+      - "./cqp:/freqtrade/cqp:ro"                    # RiskGate library (read-only)
+      - "./config:/freqtrade/cqp_config:ro"          # approved risk limits (read-only)
+    environment:
+      - PYTHONPATH=/freqtrade
     # Dashboard is bound to localhost only; reach it privately through Tailscale, never the open internet.
     ports:
       - "127.0.0.1:8080:8080"
@@ -17,3 +22,46 @@ services:
       --config /freqtrade/user_data/config.json
       --config /freqtrade/user_data/config.private.json
       --strategy TrendTwoSleeve
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    container_name: postgres
+    environment:
+      - POSTGRES_USER=cqp
+      - POSTGRES_DB=cqp
+      - POSTGRES_PASSWORD_FILE=/run/secrets/pg_password
+    secrets: [pg_password]
+    volumes:
+      - "pgdata:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cqp -d cqp"]
+      interval: 10s
+      retries: 10
+
+  risk:
+    build: { context: ., dockerfile: services/risk.Dockerfile }
+    image: cqp-risk:local
+    restart: unless-stopped
+    container_name: risk
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      - CQP_DB_HOST=postgres
+      - CQP_DB_PASSWORD_FILE=/run/secrets/pg_password
+      - CQP_TOTP_FILE=/run/secrets/totp_secret
+    secrets: [pg_password, totp_secret]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - "./cqp:/app/cqp:ro"
+      - "./config:/app/config:ro"
+      - "./user_data/config.private.json:/app/user_data/config.private.json:ro"
+      - "./risk_state:/risk_state"
+
+secrets:
+  pg_password: { file: /etc/crypto-bot/pg_password }
+  totp_secret: { file: /etc/crypto-bot/totp_secret }
+
+volumes:
+  pgdata:

@@ -1,0 +1,219 @@
+"""Risk supervisor: an independent process that measures each bot's account equity, applies the
+approved loss policy, and enforces it through the bot's REST API. Deterministic; no AI involvement.
+
+Paper bots: equity comes from the bot's simulated wallet (Freqtrade API).
+Live bots (Phase 6): equity will come from the exchange with a separate READ-ONLY key.
+Run:  python -m cqp.risk.supervisor   (inside the risk container; see docker-compose.yml)
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import signal
+import time
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+from cqp import db
+from . import limits as limits_mod
+from .gate import DAILY_LOCK, HALTED, NORMAL, RECONCILING, WEEKLY_LOCK
+from .policy import compute_metrics, decide, period_starts
+from .statefile import write_state
+
+log = logging.getLogger("risk-supervisor")
+BOTS_FILE = Path(os.environ.get("CQP_BOTS_FILE", "/app/config/bots.json"))
+LIMITS_FILE = Path(os.environ.get("CQP_LIMITS_FILE", "/app/config/risk_limits.json"))
+PRIVATE_CONFIG = Path(os.environ.get("CQP_PRIVATE_CONFIG", "/app/user_data/config.private.json"))
+ACTOR = "risk-supervisor"
+
+
+@dataclass
+class Bot:
+    name: str
+    api_url: str
+    enforcement: str          # 'enforce' | 'monitor'
+    state_file: str
+    label: str = ""
+
+
+class BotClient:
+    def __init__(self, bot: Bot, user: str, password: str, timeout: float = 15):
+        self.bot, self.auth, self.timeout = bot, (user, password), timeout
+
+    def _get(self, path: str):
+        r = requests.get(f"{self.bot.api_url}/{path}", auth=self.auth, timeout=self.timeout)
+        r.raise_for_status()
+        return r.json()
+
+    def _post(self, path: str, payload: dict | None = None):
+        r = requests.post(f"{self.bot.api_url}/{path}", auth=self.auth, json=payload or {}, timeout=self.timeout)
+        r.raise_for_status()
+        return r.json()
+
+    def account(self) -> tuple[float, float, list[dict], str]:
+        """(equity_total, open_value, open_trades, bot_state)."""
+        bal = self._get("balance")
+        trades = self._get("status")
+        state = self._get("show_config").get("state", "unknown")
+        open_value = sum(float(t.get("amount") or 0) * float(t.get("current_rate") or 0) for t in trades)
+        return float(bal["total"]), open_value, trades, str(state).lower()
+
+    def pause(self):
+        return self._post("stopentry")
+
+    def resume(self):
+        return self._post("start")
+
+    def exit_trade(self, trade_id, amount: float | None = None):
+        payload = {"tradeid": str(trade_id), "ordertype": "market"}
+        if amount is not None:
+            payload["amount"] = amount
+        return self._post("forceexit", payload)
+
+
+def load_bots() -> list[Bot]:
+    return [Bot(**b) for b in json.loads(BOTS_FILE.read_text())]
+
+
+def telegram(cfg: dict, text: str) -> None:
+    tg = cfg.get("telegram", {})
+    if not tg.get("token") or not tg.get("chat_id"):
+        return
+    try:
+        requests.post(f"https://api.telegram.org/bot{tg['token']}/sendMessage",
+                      data={"chat_id": tg["chat_id"], "text": text}, timeout=15)
+    except requests.RequestException:
+        log.warning("telegram alert failed")
+
+
+def approved_limits_hash(conn) -> str | None:
+    row = conn.execute("SELECT subject FROM approvals WHERE kind='risk_limits' ORDER BY id DESC LIMIT 1").fetchone()
+    return row[0] if row else None
+
+
+def get_state(conn, bot: str) -> dict:
+    row = conn.execute("SELECT mode, reason, since, reset_at, actions_done FROM risk_state WHERE bot=%s",
+                       (bot,)).fetchone()
+    if not row:
+        conn.execute("INSERT INTO risk_state(bot, mode, reason) VALUES (%s, %s, %s)", (bot, NORMAL, "initial"))
+        return {"mode": NORMAL, "reason": "initial", "since": None, "reset_at": None, "actions_done": []}
+    return dict(zip(("mode", "reason", "since", "reset_at", "actions_done"), row))
+
+
+def run_actions(client: BotClient, actions: list[str], trades: list[dict], fraction: float,
+                done: list[str]) -> list[str]:
+    """Execute one-time actions not yet done for this event. Returns the updated done-list."""
+    for action in actions:
+        if action in done:
+            continue
+        if action == "pause":
+            client.pause()
+        elif action == "resume":
+            if "pause" not in done:        # only undo a pause WE made; never override the owner's manual pause
+                continue
+            client.resume()
+        elif action == "reduce":
+            for t in trades:
+                client.exit_trade(t["trade_id"], amount=float(t["amount"]) * fraction)
+        elif action == "exit_all":
+            client.exit_trade("all")
+        done = done + [action]
+    return done
+
+
+def tick(conn, bot: Bot, client: BotClient | None, limits, cfg: dict, now: datetime) -> dict:
+    st = get_state(conn, bot.name)
+    config_ok = approved_limits_hash(conn) == limits.sha256
+    data_ok, trades, bot_state = True, [], "unknown"
+    try:
+        equity, open_value, trades, bot_state = client.account()
+        equity -= open_value * limits.costs["fee_per_side"]          # conservative: net of exit fees
+        conn.execute("INSERT INTO equity_snapshots(bot, ts, equity, open_value, source) VALUES (%s,%s,%s,%s,%s)",
+                     (bot.name, now, equity, open_value, "paper-api"))
+    except Exception as e:                                          # never assume; mark unknown
+        log.warning("%s: account fetch failed: %s", bot.name, e)
+        data_ok = False
+
+    _, week0 = period_starts(now)
+    rows = conn.execute("SELECT ts, equity FROM equity_snapshots WHERE bot=%s AND ts >= %s ORDER BY ts",
+                        (bot.name, week0 - timedelta(days=1))).fetchall()
+    if not rows:
+        write_state(bot.state_file, bot.name, RECONCILING, "no equity data yet")
+        return {"mode": RECONCILING}
+    hwm_row = conn.execute("SELECT max(equity) FROM equity_snapshots WHERE bot=%s AND (%s::timestamptz IS NULL OR ts >= %s)",
+                           (bot.name, st["reset_at"], st["reset_at"])).fetchone()
+    history = [(r[0], float(r[1])) for r in rows]
+    m = compute_metrics(history, now, reset_at=st["reset_at"], hwm=float(hwm_row[0]) if hwm_row[0] else None)
+    out = decide(m, limits, st["mode"], st["since"], now, config_ok=config_ok, data_ok=data_ok)
+
+    metrics = {"equity": round(m.equity, 2), "hwm": round(m.hwm, 2), "drawdown": round(m.drawdown, 4),
+               "daily_loss": round(m.daily_loss, 4), "weekly_loss": round(m.weekly_loss, 4),
+               "bot_state": bot_state}
+    done = st["actions_done"] if not out.new_event else []
+    executed: list[str] = []
+    if bot.enforcement == "enforce" and out.actions and data_ok:
+        try:
+            new_done = run_actions(client, out.actions, trades,
+                                   limits.account["weekly_breach_reduce_fraction"], done)
+            executed = [a for a in new_done if a not in done]
+            done = new_done
+        except Exception as e:
+            log.error("%s: enforcement action failed: %s", bot.name, e)
+            telegram(cfg, f"🚨 RISK ENGINE could not act on {bot.name}: {e}. Use /stopentry manually.")
+
+    changed = out.mode != st["mode"]
+    if changed or out.new_event:
+        conn.execute("""INSERT INTO risk_events(bot, enforcement, from_mode, to_mode, reason, metrics, actions)
+                        VALUES (%s,%s,%s,%s,%s,%s,%s)""",
+                     (bot.name, bot.enforcement, st["mode"], out.mode, out.reason, json.dumps(metrics),
+                      json.dumps(executed)))
+        db.audit(conn, ACTOR, f"mode {st['mode']} -> {out.mode}",
+                 {"bot": bot.name, "reason": out.reason, "metrics": metrics, "executed": executed,
+                  "enforcement": bot.enforcement})
+        prefix = "🛑" if out.mode in (HALTED, WEEKLY_LOCK) else ("⚠️" if out.mode != NORMAL else "✅")
+        tag = "" if bot.enforcement == "enforce" else " [MONITOR ONLY: no action taken]"
+        telegram(cfg, f"{prefix} Risk engine · {bot.label or bot.name}{tag}\n{st['mode']} → {out.mode}: {out.reason}\n"
+                      f"Equity ${m.equity:,.2f} · drawdown {m.drawdown:.1%} · day {-m.daily_loss:.1%} · week {-m.weekly_loss:.1%}"
+                      + (f"\nActions: {', '.join(executed)}" if executed else "")
+                      + ("\nManual resume required (authenticator code)." if out.mode in (HALTED, WEEKLY_LOCK) else ""))
+    since = now if changed else st["since"]
+    conn.execute("""UPDATE risk_state SET mode=%s, reason=%s, since=COALESCE(%s, since), actions_done=%s,
+                    updated_at=now() WHERE bot=%s""",
+                 (out.mode, out.reason, since, json.dumps(done), bot.name))
+    write_state(bot.state_file, bot.name, out.mode, out.reason, {"metrics": metrics, "enforcement": bot.enforcement})
+    return {"mode": out.mode, **metrics}
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    stop = {"flag": False}
+    signal.signal(signal.SIGTERM, lambda *_: stop.update(flag=True))
+    conn = db.connect()
+    db.migrate(conn)
+    cfg = json.loads(PRIVATE_CONFIG.read_text())
+    api = cfg["api_server"]
+    while not stop["flag"]:
+        now = datetime.now(timezone.utc)
+        try:
+            limits = limits_mod.load(LIMITS_FILE)
+        except Exception as e:                                       # invalid file -> lock everything
+            log.error("risk limits invalid: %s", e)
+            for bot in load_bots():
+                write_state(bot.state_file, bot.name, "CONFIG_LOCK", f"limits invalid: {e}")
+            time.sleep(60)
+            continue
+        for bot in load_bots():
+            try:
+                tick(conn, bot, BotClient(bot, api["username"], api["password"]), limits, cfg, now)
+            except Exception:
+                log.exception("%s: tick failed", bot.name)
+                write_state(bot.state_file, bot.name, RECONCILING, "supervisor error")
+        time.sleep(limits.supervisor["poll_seconds"])
+
+
+if __name__ == "__main__":
+    main()

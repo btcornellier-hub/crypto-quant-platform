@@ -1,0 +1,35 @@
+{
+  "$comment": "APPROVED RISK LIMITS (decision D11, 2026-11-28). Any edit changes this file's hash; the risk supervisor then blocks new entries until the owner re-approves with an authenticator code (scripts/risk.sh approve-limits). Strategies and AI agents cannot change these values.",
+  "version": 1,
+  "account": {
+    "max_position_pct": 0.10,
+    "max_exposure_pct": 0.30,
+    "risk_per_trade_pct": 0.003,
+    "daily_loss_pct": 0.02,
+    "weekly_loss_pct": 0.05,
+    "max_drawdown_pct": 0.10,
+    "weekly_breach_reduce_fraction": 0.5
+  },
+  "entry_filters": {
+    "max_entries_per_day": 6,
+    "max_spread_pct": 0.005,
+    "max_pct_of_24h_volume": 0.005,
+    "max_data_age_seconds": 300,
+    "flash_move_pct_1h": 0.15,
+    "max_positions_per_group": 3,
+    "allow_add_to_losing_position": false
+  },
+  "costs": {
+    "fee_per_side": 0.008,
+    "slippage_allowance": 0.002
+  },
+  "reference_exits": {
+    "$comment": "Owner's reference values only (D11). Strategies may use other exits within the account limits.",
+    "stop_loss_pct": 0.03,
+    "take_profit_pct": 0.06
+  },
+  "supervisor": {
+    "poll_seconds": 60,
+    "state_file_max_age_seconds": 180
+  }
+}

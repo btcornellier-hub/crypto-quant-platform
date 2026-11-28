@@ -59,3 +59,13 @@ git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/script
 What runs afterwards:
 - **Every 5 minutes:** checks that the bot container is running and answering, and that disk and memory are OK. It Telegrams you on a problem (repeating at most hourly) and again on recovery, and tries an automatic restart. Healthchecks.io alerts you if the server goes completely silent.
 - **Mondays at ~8:30am Eastern:** a Telegram report showing paper portfolio vs Bitcoin buy-and-hold, trades, fees and drawdown.
+
+## G. Phase 1 install: risk supervisor, database, authenticator approvals, nightly backups
+1. **Snapshot first.** DigitalOcean → crypto-bot → **Backups & Snapshots** → **Take Snapshot** (name it `before-phase1`).
+2. In the server Console, type `bind 'set enable-bracketed-paste off'` and press Enter, then run:
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-phase1.sh
+```
+3. When the QR code appears: iPhone **Passwords** app → open or create an entry named `crypto-bot` → **Set Up Verification Code** → **Scan QR Code**. Don't screenshot the screen.
+4. Enter the 6-digit code when asked. This records your approval of the risk limits (D11).
+5. Check: `bash /opt/crypto-quant-platform/scripts/risk.sh status` should show **Risk limits file: APPROVED** and `v2-reference: NORMAL`.

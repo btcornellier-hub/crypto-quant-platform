@@ -1,6 +1,6 @@
 # Current Status
 
-**Phase:** Paper trading v2 (since 2026-11-28) · **Platform v2 plan proposed; awaiting owner decisions D11–D18** (`docs/PLATFORM_V2_PLAN.md`)
+**Phase:** Platform v2 **Phase 1 built, pending server install** (D11–D18 approved 2026-11-28) · paper trading v2 since 2026-11-28
 **Last updated:** 2026-11-28 
 **Live trading:** DISABLED (`dry_run: true`) · **Paper trading:** running 24/7 since 2026-11-28 · **Capital at risk:** $0
 
@@ -22,6 +22,16 @@
 - [ ] Confirm Healthchecks.io check shows green (if the URL was skipped, re-run `scripts/install-monitoring.sh`)
 - [ ] Add the iPhone to Tailscale; owner may start Kraken account verification early
 - Console tips: `bind 'set enable-bracketed-paste off'` in each new console; never press Ctrl+C to copy
+
+## Phase 1 (infrastructure, security, memory, risk)
+- [x] Risk engine: `cqp/risk/` (limits validation + hash, RiskGate sizing/entry checks, loss-policy state machine, supervisor), owner CLI with TOTP (`cqp/cli.py`)
+- [x] Postgres schema: equity, risk state/events, approvals + audit log (append-only), journal, experiments, strategy versions, proposals, AI costs
+- [x] Tests: 52 passing (unit + integration with real Postgres + end-to-end against a local paper bot); CI workflow (pytest + gitleaks)
+- [x] Docker: postgres + risk services; read-only mounts into Freqtrade; nightly backups; watchdog covers new services
+- [x] Docs: `docs/RISK_POLICY.md`; ten Claude Code skills in `.claude/skills/`
+- [ ] **Owner:** snapshot, then run `docs/DEPLOY.md` section G (installs everything, sets up the authenticator, approves limits)
+- [ ] Owner: GitHub branch protection on `main` (require CI) after the first green CI run
+- [ ] Deferred within Phase 1: Tailscale SSH + non-root ops user (keep port 22 until confirmed the DO web console doesn't need it); off-site DB backup target (needs a Backblaze/Spaces account); droplet resize moved to Phase 3 when challengers are added (saves ~$12/mo until needed)
 
 ## Next
 - Deploy to the server; run paper trading ≥30 days; weekly review against BTC buy-and-hold
