@@ -47,3 +47,15 @@ git clone -c core.sshCommand="ssh -i /root/.ssh/deploy_key -o StrictHostKeyCheck
 ## Everyday use
 - Telegram commands: `/status` (open trades), `/profit` (results), `/daily` (by day), `/balance`, **`/stopentry`** (stop opening new trades), `/stop` (stop the bot)
 - Health check from the Console: `bash /opt/crypto-quant-platform/scripts/status.sh`
+
+## F. Monitoring (watchdog + weekly report)
+1. Sign up free at **healthchecks.io**. Create a check named `crypto-bot` with **Period 5 minutes** and **Grace 10 minutes**. Copy its **ping URL** (`https://hc-ping.com/...`). Under **Integrations**, add email (default) and optionally Telegram.
+2. In the server Console:
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-monitoring.sh
+```
+3. Paste the ping URL when asked. A sample weekly report arrives in Telegram.
+
+What runs afterwards:
+- **Every 5 minutes:** checks that the bot container is running and answering, and that disk and memory are OK. It Telegrams you on a problem (repeating at most hourly) and again on recovery, and tries an automatic restart. Healthchecks.io alerts you if the server goes completely silent.
+- **Mondays at ~8:30am Eastern:** a Telegram report showing paper portfolio vs Bitcoin buy-and-hold, trades, fees and drawdown.

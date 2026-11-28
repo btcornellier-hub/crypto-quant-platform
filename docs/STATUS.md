@@ -17,7 +17,8 @@
 - Earliest live-pilot review: **2026-12-28** (≥30 days), only with explicit owner approval (D10)
 - [x] Dashboard live at https://crypto-bot.taile8eb4e.ts.net (Tailscale-only); owner logged in 2026-11-28; shows Dry, 0/7 trades, 4,950 USD tradable
 - [x] Dashboard password rotated (owner asked to rotate once more because the second one also appeared in a screenshot)
-- [ ] Optional: build a watchdog (Healthchecks.io + container check) and a weekly Telegram report vs BTC buy-and-hold
+- [x] Watchdog + weekly report built and tested locally (`scripts/watchdog.sh`, `scripts/weekly-report.sh`)
+- [ ] Owner to install on server: `docs/DEPLOY.md` section F (needs a Healthchecks.io ping URL)
 - [ ] Add the iPhone to Tailscale; owner may start Kraken account verification early
 - Console tips: `bind 'set enable-bracketed-paste off'` in each new console; never press Ctrl+C to copy
 
