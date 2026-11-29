@@ -1,0 +1,12 @@
+{
+ "VolumeBreakoutV1": {
+  "return": 0.6814544888199999,
+  "trades": 169,
+  "max_dd": 0.11484368301615455
+ },
+ "VolumeBreakoutV1_2": {
+  "return": -0.22066467982999996,
+  "trades": 220,
+  "max_dd": 0.2667584987990984
+ }
+}

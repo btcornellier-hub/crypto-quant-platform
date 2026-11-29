@@ -28,6 +28,8 @@ class Position:
     risk_usd: float
     fees: float
     group: str
+    peak: float = 0.0
+    protected: bool = False
 
 
 @dataclass
@@ -47,7 +49,9 @@ def _cost_frac(row, group, notional, cost_mult):
 
 
 def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, capital: float = 1000.0,
-        cost_mult: float = 1.0, delay: int = 0, limits=None) -> Result:
+        cost_mult: float = 1.0, delay: int = 0, limits=None, protect: dict | None = None) -> Result:
+    """protect (PROTOCOL_v4), e.g. {"breakeven_at": .10, "breakeven_stop": .018, "trail_at": .20, "trail_pct": .10}:
+    raised stops are computed at the day's close from the day's high and apply from the NEXT day (pessimistic)."""
     limits = limits or L.load()
     fee = limits.costs["fee_per_side"] * cost_mult
     dates = sorted(set().union(*[df.loc[start:end].index for df in frames.values()]))
@@ -121,7 +125,23 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
         for pair, pos in list(positions.items()):
             r = row(pair, d)
             if r is not None and r["low"] <= pos.stop:
-                close_position(pos, d, min(r["open"], pos.stop), "stop")
+                close_position(pos, d, min(r["open"], pos.stop), "protect_stop" if pos.protected else "stop")
+
+        # 2b) Gain protection: raise stops at today's close for tomorrow
+        if protect:
+            for pair, pos in positions.items():
+                r = row(pair, d)
+                if r is None:
+                    continue
+                pos.peak = max(pos.peak or pos.entry_price, float(r["high"]))
+                gain = pos.peak / pos.entry_price - 1
+                new = pos.stop
+                if gain >= protect["breakeven_at"]:
+                    new = max(new, pos.entry_price * (1 + protect["breakeven_stop"]))
+                if gain >= protect["trail_at"]:
+                    new = max(new, pos.peak * (1 - protect["trail_pct"]))
+                if new > pos.stop:
+                    pos.stop, pos.protected = new, True
 
         # 3) Close: mark to market net of exit fee, record
         mtm = sum(p.qty * row(p.pair, d)["close"] for p in positions.values() if row(p.pair, d) is not None)

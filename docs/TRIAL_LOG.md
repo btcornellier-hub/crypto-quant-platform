@@ -64,3 +64,16 @@ Analysis re-run of an already-logged configuration, recorded in the registry as 
 - The largest winners kept most of their gains (PEPE peak +298% → exit +218%; ADA +184% → +162%).
 
 **Conclusion:** a break-even / trailing-stop exit is worth testing as a pre-registered variant (v1.2), ideally side by side in paper trading. Pending owner approval of the +$12/mo server upgrade.
+
+## Protocol v4 (2026-11-29): volume breakout v1.2 "protect gains" exit: **REJECTED**
+Pre-registered rule: break-even stop once the price is +10%; trail 10% below the peak once it's +20%. 23 coins, 1% risk.
+
+| | Research engine 2020 → 2026-10 | Freqtrade (hourly stops) 2023 → 2026-10 |
+|---|---|---|
+| v1.1 (current) | +101%, max DD −17%, 207 trades, win 43% | +68%, max DD −12%, 169 trades, win 36% |
+| v1.2 (protect gains) | +6%, max DD −20%, 251 trades, win 56% | **−22%**, max DD −27%, 220 trades, win 54% |
+
+- v1.2 kept only 21% of the profit from v1.1's 10 biggest winners (PEPE +$149 became −$4).
+- The trailing stop sells on normal crypto pullbacks (daily swings of 5–10%) before the big runs continue.
+- **Lesson:** the profit "given back" (study B3) is the price of catching the big runs that pay for the whole strategy. Tightening exits raises the win rate but destroys the edge.
+- Not deployed, so no server upgrade needed. Any future exit idea must be a new pre-registered hypothesis (e.g. much wider trails), tested on new paper data.

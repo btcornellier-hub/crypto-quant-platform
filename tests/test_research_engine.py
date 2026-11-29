@@ -123,3 +123,38 @@ def test_stats_sanity():
     assert deflated_sharpe(r, 100, 0.0004)["dsr"] < deflated_sharpe(r, 2, 0.0004)["dsr"]   # more trials -> harder
     mc = monte_carlo_drawdown(rng.normal(1, 10, 100), 1000)
     assert mc["p95"] <= mc["p50"] <= 0
+
+PROTECT = {"breakeven_at": 0.10, "breakeven_stop": 0.018, "trail_at": 0.20, "trail_pct": 0.10}
+
+
+def test_protect_trailing_locks_in_gain():
+    prices = [100] * 7 + [110, 120, 125, 125, 112, 101, 101, 101] + [101] * 10
+    df = synth(prices)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [], stop_frac=0.09)}, "2024-01-01", "2024-02-29",
+                limits=limits_with_risk(0.01), protect=PROTECT)
+    t = res.trades.iloc[0]
+    assert t.reason == "protect_stop" and t.pnl > 0
+    assert t.exit > 110                        # trailed ~10% below the ~126 peak, not ridden back to 101
+    base = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [], stop_frac=0.09)}, "2024-01-01", "2024-02-29",
+                 limits=limits_with_risk(0.01))
+    assert base.trades.iloc[0].pnl < t.pnl     # without protection the gain is given back
+
+
+def test_protect_breakeven_prevents_loss_on_gradual_fall():
+    prices = [100] * 7 + [112, 112, 108, 104, 100, 96, 92] + [92] * 10
+    df = synth(prices)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [], stop_frac=0.09)}, "2024-01-01", "2024-02-29",
+                limits=limits_with_risk(0.01), protect=PROTECT)
+    t = res.trades.iloc[0]
+    assert t.reason == "protect_stop"
+    # synthetic days open at their close, so the fall to 100 arrives as a small gap below the 101.8 stop:
+    # sold near break-even (~100) instead of riding down to 92
+    assert 99.5 < t.exit < 102 and t.pnl > -3
+
+
+def test_protect_cannot_beat_an_overnight_gap():
+    prices = [100] * 7 + [112, 112, 90] + [90] * 10                    # opens far below the raised stop
+    df = synth(prices)
+    t = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [], stop_frac=0.09)}, "2024-01-01", "2024-02-29",
+              limits=limits_with_risk(0.01), protect=PROTECT).trades.iloc[0]
+    assert t.reason == "protect_stop" and t.exit < 90 and t.pnl < 0    # gap risk remains (documented, D12)

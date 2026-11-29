@@ -73,6 +73,9 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## Protocol v4 (2026-11-29): "protect gains" exit (v1.2): REJECTED
+- Pre-registered break-even (+10%) / trailing (10% after +20%) exit: engine +6% vs v1.1 +101%; Freqtrade −22% vs +68%. Cut big winners to 21% of their profit. Not deployed; no server resize needed.
+
 ## Previously planned (now done in v3)
 1. **Risk per trade 0.75% → 1.0%** (option A). Limits v3: edit `config/risk_limits.json`, run tests, push; owner approves on the server with an authenticator code (`scripts/risk.sh approve-limits`). Sizing-only change, so signals and the evidence clock are unaffected.
 2. **More coins / strategies** (option C), so evidence builds faster: pre-register a broader liquid universe (point-in-time listings + liquidity filter) and/or additional volume-breakout-style challengers; validate under the protocol before any paper deployment. The holdout is used up for the current four families, so new tests need fresh data or new families.

@@ -59,3 +59,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-28 | D22 | Owner chose to raise risk per trade to 1.0% (option A) and to expand coins/strategies (option C); implement next session; options B (bigger caps) and D (more capital) deferred | More meaningful position sizes; faster evidence | Owner |
 | 2026-11-29 | — | Protocol v3 executed: volume_breakout_v1 passed the cross-asset gate (13 unseen coins) narrowly; challenger upgraded to v1.1 (23 coins); limits v3 (1%) committed, pending owner TOTP approval | D22 + Protocol v3 | Protocol |
 | 2026-11-29 | D22 | Risk limits v3 (1% risk per trade) approved on the server with the owner's authenticator code; challenger v1.1 (23 coins) running | Protocol v3 install | Owner |
+| 2026-11-29 | — | Protocol v4 (gain-protection exit, v1.2) REJECTED by its pre-registered sanity check; not deployed; server upgrade not needed | Engine +6% vs +101%; Freqtrade −22% vs +68% | Protocol |
