@@ -55,6 +55,16 @@ class RiskManagedStrategy(IStrategy):
         self.cqp_limits = cqp_limits.load(LIMITS_FILE)
         self.cqp_groups = {p["pair"]: p["group"] for p in json.loads(UNIVERSE_FILE.read_text())["pairs"]}
 
+    def _group(self, pair: str) -> str:
+        """Base universe groups, plus monthly dynamic additions (decision D24); unknown coins count as 'alt'."""
+        if pair not in self.cqp_groups:
+            try:
+                for c in json.loads((STATE_DIR / "universe.dynamic.json").read_text()).get("meta", []):
+                    self.cqp_groups.setdefault(c["pair"], c.get("group", "alt"))
+            except Exception:
+                pass
+        return self.cqp_groups.get(pair, "alt")
+
     # ---------- helpers ----------
     def _live(self) -> bool:
         return self.dp.runmode.value in ("dry_run", "live")
@@ -89,8 +99,8 @@ class RiskManagedStrategy(IStrategy):
         opens = self._open_trades()
         day0 = current_time.replace(hour=0, minute=0, second=0, microsecond=0)
         entries_today = sum(1 for t in Trade.get_trades_proxy() if t.open_date_utc >= day0)
-        group = self.cqp_groups.get(pair)
-        in_group = sum(1 for t in opens if self.cqp_groups.get(t.pair) == group)
+        group = self._group(pair)
+        in_group = sum(1 for t in opens if self._group(t.pair) == group)
         if entries_today >= self.cqp_limits.filters["max_entries_per_day"]:
             log.info("%s: entry refused: daily entry cap", pair)
             return False

@@ -201,3 +201,40 @@ def test_monitor_cycle_end_to_end(tmp_path, monkeypatch):
     assert any("healthy again" in a for a in alerts)
     assert conn.execute("SELECT count(*) FROM data_quality_events WHERE cleared_at IS NULL").fetchone()[0] == 0
     conn.close()
+
+
+# ---------- monthly coin-list refresh (D24) ----------
+def _ticker(bid, ask, vol_base, vwap):
+    return {"b": [str(bid)], "a": [str(ask)], "v": ["0", str(vol_base)], "p": ["0", str(vwap)]}
+
+
+def test_universe_refresh_rule():
+    from cqp.market.universe_refresh import select
+    ap = {"K1": {"wsname": "NEW/USD", "altname": "NEWUSD", "status": "online"},
+          "K2": {"wsname": "YOUNG/USD", "altname": "YOUNGUSD", "status": "online"},
+          "K3": {"wsname": "USDC/USD", "altname": "USDCUSD", "status": "online"},
+          "K4": {"wsname": "THIN/USD", "altname": "THINUSD", "status": "online"},
+          "K5": {"wsname": "WIDE/USD", "altname": "WIDEUSD", "status": "online"},
+          "K6": {"wsname": "NOCB/USD", "altname": "NOCBUSD", "status": "online"},
+          "K7": {"wsname": "XBT/USD", "altname": "XBTUSD", "status": "online"},
+          "K8": {"wsname": "WIF/USD", "altname": "WIFUSD", "status": "online"}}
+    tk = {"K1": _ticker(1.0, 1.001, 3e6, 1.0), "K2": _ticker(1.0, 1.001, 3e6, 1.0), "K3": _ticker(1, 1.0001, 9e7, 1),
+          "K4": _ticker(1.0, 1.001, 1e5, 1.0), "K5": _ticker(1.0, 1.02, 3e6, 1.0), "K6": _ticker(1.0, 1.001, 3e6, 1.0),
+          "K7": _ticker(100, 100.01, 1e6, 100), "K8": _ticker(1.0, 1.001, 2e6, 1.0)}
+    cb = {"NEW-USD", "YOUNG-USD", "USDC-USD", "THIN-USD", "WIDE-USD", "BTC-USD", "WIF-USD"}
+    days = {"NEWUSD": 400, "YOUNGUSD": 20, "WIFUSD": 300}
+    out = select(ap, tk, cb, {"BTC/USD"}, lambda alt: days.get(alt, 0))
+    assert [c["pair"] for c in out] == ["NEW/USD", "WIF/USD"]     # young, stablecoin, thin, wide, no-Coinbase, base all excluded
+    assert {c["pair"]: c["group"] for c in out} == {"NEW/USD": "alt", "WIF/USD": "meme"}
+
+
+def test_monitor_includes_dynamic_coins(tmp_path, monkeypatch):
+    dyn = tmp_path / "universe.dynamic.json"
+    dyn.write_text(json.dumps({"pairs": ["VVV/USD"], "meta": [{"pair": "VVV/USD", "kraken": "VVVUSD",
+                                                                "coinbase": "VVV-USD", "group": "alt"}],
+                               "updated_at": "2026-11-29T00:00:00+00:00"}))
+    monkeypatch.setattr(mon_mod, "DYNAMIC_FILE", dyn)
+    m = mon_mod.Monitor(None, UNIVERSE)
+    assert "VVV/USD" in m.pairs and len(m.pairs) == len(UNIVERSE["pairs"]) + 1
+    monkeypatch.setattr(mon_mod, "DYNAMIC_FILE", tmp_path / "missing.json")
+    assert mon_mod.Monitor(None, UNIVERSE).monthly_refresh_due()

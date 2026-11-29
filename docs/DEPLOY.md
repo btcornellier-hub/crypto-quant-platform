@@ -108,3 +108,10 @@ Server Console (type `bind 'set enable-bracketed-paste off'` first):
 git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-v3.sh
 ```
 Enter your `crypto-bot approvals` code when asked. **This is your approval of 1% risk per trade.**
+
+## L. Monthly automatic coin-list refresh (decision D24)
+Server Console (type `bind 'set enable-bracketed-paste off'` first):
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-universe-refresh.sh
+```
+Afterwards it runs by itself on the 1st of each month. The fixed 23 coins always stay; up to 7 extras are added or removed by rule (Kraken + Coinbase listed, ≥ $1M/day, tight spread, listed ≥ 60 days).

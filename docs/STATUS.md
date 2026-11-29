@@ -73,6 +73,16 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## Monthly coin-list refresh (D24): built 2026-11-29, pending install (`docs/DEPLOY.md` §L)
+- `cqp/market/universe_refresh.py`: fixed base 23 + up to 7 rule-selected extras (Kraken+Coinbase, ≥$1M/day, spread ≤0.5%, ≥60 days listed; no stablecoins). First run would add VVV.
+- Read by market monitor, strategy risk grouping and the challenger (Freqtrade RemotePairList, append mode, path `file:///risk_state/universe.dynamic.json` relative to /freqtrade). Bot stops if the file is missing, so the installer always creates it first.
+- Excluded from staleness checks (watchdog + report health)
+
+## Phase 6 prep (D23): live micro-pilot path
+- [ ] Owner: open + verify Kraken account (2FA, identity verification; no deposit, no API keys yet)
+- [ ] Build live plumbing: exchange read-only reconciliation for the supervisor, exchange-side stops, live switch with TOTP, trade-only key installer
+- [ ] ~4 weeks clean operation → owner decides on ~$250 live pilot at 1% risk
+
 ## Protocol v4 (2026-11-29): "protect gains" exit (v1.2): REJECTED
 - Pre-registered break-even (+10%) / trailing (10% after +20%) exit: engine +6% vs v1.1 +101%; Freqtrade −22% vs +68%. Cut big winners to 21% of their profit. Not deployed; no server resize needed.
 

@@ -141,6 +141,8 @@ def market_status() -> dict:
 def system_health(bots: list[dict]) -> dict:
     files = {}
     for f in sorted(STATE_DIR.glob("*.json")):
+        if f.name == "universe.dynamic.json":          # monthly coin list, not a heartbeat
+            continue
         _, age, _ = read_state(f)
         files[f.stem] = None if age is None else round(age)
     stale = [k for k, v in files.items() if v is None or v > 300]

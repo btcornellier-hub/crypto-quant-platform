@@ -34,6 +34,7 @@ if docker inspect risk >/dev/null 2>&1; then
   # risk supervisor (per bot) and market monitor rewrite their state files every minute; stale = stuck
   for f in "$REPO"/risk_state/*.json; do
     [ -f "$f" ] || continue
+    [ "$(basename "$f")" = "universe.dynamic.json" ] && continue      # updated monthly by design
     age=$(( $(date +%s) - $(stat -c %Y "$f") ))
     [ "$age" -gt 300 ] && problems+=("$(basename "$f" .json) state not updated for ${age}s (service stuck?)")
   done

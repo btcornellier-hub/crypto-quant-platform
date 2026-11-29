@@ -70,6 +70,14 @@
   "pairlists": [
     {
       "method": "StaticPairList"
+    },
+    {
+      "method": "RemotePairList",
+      "mode": "whitelist",
+      "processing_mode": "append",
+      "pairlist_url": "file:///risk_state/universe.dynamic.json",
+      "refresh_period": 3600,
+      "keep_pairlist_on_failure": true
     }
   ],
   "initial_state": "running",

@@ -210,3 +210,8 @@ def test_emergency_requires_confirm(env):
 
 def test_free_text_without_ai_key(env):
     assert "isn't configured" in B.Bot(env.conn, None, None).handle("are we beating bitcoin?")
+
+
+def test_health_ignores_monthly_coin_list(env):
+    (D.STATE_DIR / "universe.dynamic.json").write_text('{"pairs": [], "updated_at": "2026-11-01T00:00:00+00:00"}')
+    assert D.system_health([])["ok"]

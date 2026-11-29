@@ -19,18 +19,22 @@ from cqp.risk.statefile import write_state
 from . import sources
 from .quality import assess, blocking_flags
 from .regime import VERSION, classify_series
+from . import universe_refresh
 
 log = logging.getLogger("market-monitor")
 UNIVERSE_FILE = Path(os.environ.get("CQP_UNIVERSE_FILE", "/app/config/universe.json"))
 STATE_FILE = Path(os.environ.get("CQP_MARKET_STATE", "/risk_state/market.json"))
+DYNAMIC_FILE = Path(os.environ.get("CQP_DYNAMIC_UNIVERSE", "/risk_state/universe.dynamic.json"))
 PRIVATE_CONFIG = Path(os.environ.get("CQP_PRIVATE_CONFIG", "/app/user_data/config.private.json"))
 POLL_S, ALERT_AFTER_CYCLES, SNAPSHOT_RETENTION_DAYS = 60, 3, 35
 
 
 class Monitor:
     def __init__(self, conn, universe: dict, notify=lambda text: None):
-        self.conn, self.universe, self.notify = conn, universe, notify
-        self.pairs = {p["pair"]: p for p in universe["pairs"]}
+        self.conn, self.base_universe, self.notify = conn, universe, notify
+        self.universe = universe
+        self.pairs: dict[str, dict] = {}
+        self.apply_universe()
         self.key_to_pair: dict[str, str] = {}
         self.minimums: dict[str, dict] = {}
         self.last_kraken_ok: float | None = None
@@ -39,6 +43,27 @@ class Monitor:
         self.regime_cache: dict[str, dict] = {}
         self.last_regime_run = 0.0
         self.last_daily: date | None = None
+
+    # ----- universe (fixed base + monthly dynamic additions, decision D24) -----
+    def apply_universe(self) -> None:
+        pairs = {p["pair"]: p for p in self.base_universe["pairs"]}
+        for c in universe_refresh.load_dynamic(DYNAMIC_FILE):
+            pairs.setdefault(c["pair"], {k: c[k] for k in ("pair", "kraken", "coinbase", "group")})
+        self.pairs = pairs
+
+    def monthly_refresh_due(self) -> bool:
+        try:
+            updated = json.loads(DYNAMIC_FILE.read_text())["updated_at"][:7]
+        except Exception:
+            return True
+        return updated != datetime.now(timezone.utc).strftime("%Y-%m")
+
+    def monthly_refresh(self) -> dict:
+        result = universe_refresh.refresh(self.base_universe, DYNAMIC_FILE, self.notify)
+        self.apply_universe()
+        self.refresh_kraken_pairs()
+        self.last_regime_run = 0.0                          # label new coins at the next opportunity
+        return result
 
     # ----- reference data -----
     def refresh_kraken_pairs(self, payload: dict | None = None) -> None:
@@ -201,6 +226,8 @@ def main() -> None:
         try:
             if mon.last_daily != datetime.now(timezone.utc).date():
                 mon.daily()
+            if mon.monthly_refresh_due():
+                log.info("coin-list refresh: %s", mon.monthly_refresh())
             if time.time() - mon.last_regime_run > 3600:
                 mon.update_regimes()
             kr, cb = mon.fetch_quotes()
