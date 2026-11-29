@@ -1,16 +1,144 @@
 {
-  "$comment": "Tradable universe and each exchange's symbol. 'group' feeds the correlated-position cap. Emerging/new tokens are NOT listed here (quarantined, decision D17).",
+  "$comment": "Tradable universe (v3, 2026-11-29: original 10 + 13 rule-selected coins; see strategies/PROTOCOL_v3.md). 'group' feeds the correlated-position cap (meme). Emerging/new tokens are NOT listed here (quarantined, decision D17).",
   "pairs": [
-    {"pair": "BTC/USD",   "kraken": "XBTUSD",   "coinbase": "BTC-USD",   "group": "core"},
-    {"pair": "ETH/USD",   "kraken": "ETHUSD",   "coinbase": "ETH-USD",   "group": "core"},
-    {"pair": "SOL/USD",   "kraken": "SOLUSD",   "coinbase": "SOL-USD",   "group": "core"},
-    {"pair": "XRP/USD",   "kraken": "XRPUSD",   "coinbase": "XRP-USD",   "group": "core"},
-    {"pair": "DOGE/USD",  "kraken": "XDGUSD",   "coinbase": "DOGE-USD",  "group": "meme"},
-    {"pair": "PEPE/USD",  "kraken": "PEPEUSD",  "coinbase": "PEPE-USD",  "group": "meme"},
-    {"pair": "SHIB/USD",  "kraken": "SHIBUSD",  "coinbase": "SHIB-USD",  "group": "meme"},
-    {"pair": "BONK/USD",  "kraken": "BONKUSD",  "coinbase": "BONK-USD",  "group": "meme"},
-    {"pair": "PENGU/USD", "kraken": "PENGUUSD", "coinbase": "PENGU-USD", "group": "meme"},
-    {"pair": "TRUMP/USD", "kraken": "TRUMPUSD", "coinbase": "TRUMP-USD", "group": "meme"}
+    {
+      "pair": "BTC/USD",
+      "kraken": "XBTUSD",
+      "coinbase": "BTC-USD",
+      "group": "core"
+    },
+    {
+      "pair": "ETH/USD",
+      "kraken": "ETHUSD",
+      "coinbase": "ETH-USD",
+      "group": "core"
+    },
+    {
+      "pair": "SOL/USD",
+      "kraken": "SOLUSD",
+      "coinbase": "SOL-USD",
+      "group": "core"
+    },
+    {
+      "pair": "XRP/USD",
+      "kraken": "XRPUSD",
+      "coinbase": "XRP-USD",
+      "group": "core"
+    },
+    {
+      "pair": "DOGE/USD",
+      "kraken": "XDGUSD",
+      "coinbase": "DOGE-USD",
+      "group": "meme"
+    },
+    {
+      "pair": "PEPE/USD",
+      "kraken": "PEPEUSD",
+      "coinbase": "PEPE-USD",
+      "group": "meme"
+    },
+    {
+      "pair": "SHIB/USD",
+      "kraken": "SHIBUSD",
+      "coinbase": "SHIB-USD",
+      "group": "meme"
+    },
+    {
+      "pair": "BONK/USD",
+      "kraken": "BONKUSD",
+      "coinbase": "BONK-USD",
+      "group": "meme"
+    },
+    {
+      "pair": "PENGU/USD",
+      "kraken": "PENGUUSD",
+      "coinbase": "PENGU-USD",
+      "group": "meme"
+    },
+    {
+      "pair": "TRUMP/USD",
+      "kraken": "TRUMPUSD",
+      "coinbase": "TRUMP-USD",
+      "group": "meme"
+    },
+    {
+      "pair": "ZEC/USD",
+      "kraken": "ZECUSD",
+      "coinbase": "ZEC-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "HYPE/USD",
+      "kraken": "HYPEUSD",
+      "coinbase": "HYPE-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "NEAR/USD",
+      "kraken": "NEARUSD",
+      "coinbase": "NEAR-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "TAO/USD",
+      "kraken": "TAOUSD",
+      "coinbase": "TAO-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "LTC/USD",
+      "kraken": "LTCUSD",
+      "coinbase": "LTC-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "LINK/USD",
+      "kraken": "LINKUSD",
+      "coinbase": "LINK-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "XLM/USD",
+      "kraken": "XLMUSD",
+      "coinbase": "XLM-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "WLFI/USD",
+      "kraken": "WLFIUSD",
+      "coinbase": "WLFI-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "SUI/USD",
+      "kraken": "SUIUSD",
+      "coinbase": "SUI-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "ADA/USD",
+      "kraken": "ADAUSD",
+      "coinbase": "ADA-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "BCH/USD",
+      "kraken": "BCHUSD",
+      "coinbase": "BCH-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "QNT/USD",
+      "kraken": "QNTUSD",
+      "coinbase": "QNT-USD",
+      "group": "alt"
+    },
+    {
+      "pair": "ONDO/USD",
+      "kraken": "ONDOUSD",
+      "coinbase": "ONDO-USD",
+      "group": "alt"
+    }
   ],
   "regime_reference": "BTC/USD"
 }

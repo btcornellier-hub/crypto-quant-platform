@@ -69,7 +69,11 @@
 - [ ] Owner to confirm /status and one AI question work (AI key may have been skipped; add later with `scripts/set-anthropic-key.sh`)
 - Known gap: the Phase 4 research agent isn't built; research requests are queued and handled in Claude Code sessions for now
 
-## Planned for next session (owner request 2026-11-28)
+## Protocol v3 (2026-11-29): 1% risk + 23 coins, built, pending server install (`docs/DEPLOY.md` §K)
+- Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
+- Challenger becomes volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) need owner TOTP approval
+
+## Previously planned (now done in v3)
 1. **Risk per trade 0.75% → 1.0%** (option A). Limits v3: edit `config/risk_limits.json`, run tests, push; owner approves on the server with an authenticator code (`scripts/risk.sh approve-limits`). Sizing-only change, so signals and the evidence clock are unaffected.
 2. **More coins / strategies** (option C), so evidence builds faster: pre-register a broader liquid universe (point-in-time listings + liquidity filter) and/or additional volume-breakout-style challengers; validate under the protocol before any paper deployment. The holdout is used up for the current four families, so new tests need fresh data or new families.
 

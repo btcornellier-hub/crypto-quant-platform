@@ -1,6 +1,6 @@
 {
-  "$comment": "PAPER CHALLENGER: volume_breakout_v1 (protocol v2). dry_run must stay true. Private settings (API, Telegram webhook) live in config.vb.private.json on the server only.",
-  "bot_name": "volume-breakout-v1",
+  "$comment": "PAPER CHALLENGER: volume_breakout v1.1 (protocol v3: 23 coins, 1% risk). dry_run must stay true. Private settings live in config.vb.private.json on the server only.",
+  "bot_name": "volume-breakout-v1.1",
   "dry_run": true,
   "dry_run_wallet": 1000,
   "stake_currency": "USD",
@@ -50,7 +50,20 @@
       "SHIB/USD",
       "BONK/USD",
       "PENGU/USD",
-      "TRUMP/USD"
+      "TRUMP/USD",
+      "ZEC/USD",
+      "HYPE/USD",
+      "NEAR/USD",
+      "TAO/USD",
+      "LTC/USD",
+      "LINK/USD",
+      "XLM/USD",
+      "WLFI/USD",
+      "SUI/USD",
+      "ADA/USD",
+      "BCH/USD",
+      "QNT/USD",
+      "ONDO/USD"
     ],
     "pair_blacklist": []
   },

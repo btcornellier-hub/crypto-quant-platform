@@ -12,13 +12,13 @@
   },
   {
     "name": "volume-breakout-v1",
-    "label": "Volume breakout v1 (paper challenger)",
+    "label": "Volume breakout v1.1, 23 coins (paper challenger)",
     "api_url": "http://freqtrade-vb:8081/api/v1",
     "enforcement": "enforce",
     "state_file": "/risk_state/volume-breakout-v1.json",
     "kind": "paper",
     "role": "challenger (risk-enforced)",
-    "started": "2026-11-28",
+    "started": "2026-11-29",
     "starting_capital": 1000
   }
 ]

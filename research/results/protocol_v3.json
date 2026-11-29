@@ -1,0 +1,156 @@
+{
+ "new_coins": [
+  "ADA/USD",
+  "BCH/USD",
+  "HYPE/USD",
+  "LINK/USD",
+  "LTC/USD",
+  "NEAR/USD",
+  "ONDO/USD",
+  "QNT/USD",
+  "SUI/USD",
+  "TAO/USD",
+  "WLFI/USD",
+  "XLM/USD",
+  "ZEC/USD"
+ ],
+ "test_A": {
+  "base": {
+   "start": "2020-01-01",
+   "end": "2026-10-31",
+   "total_return": 0.26120287100606876,
+   "cagr": 0.03455644283272363,
+   "max_drawdown": -0.16114449978347423,
+   "sharpe": 0.42293006647307835,
+   "sortino": 0.36117379752268114,
+   "days": 2496,
+   "avg_exposure": 0.04221639237975629,
+   "trades": 139,
+   "win_rate": 0.4028776978417266,
+   "avg_win": 18.748243609311867,
+   "avg_loss": -9.502394832715613,
+   "profit_factor": 1.3311820438577198,
+   "expectancy_usd": 1.8791573453674002,
+   "expectancy_r": 0.210606270646241,
+   "fees_usd": 167.31210754564086,
+   "avg_days_held": 10.381294964028777
+  },
+  "cost_1.5x": {
+   "start": "2020-01-01",
+   "end": "2026-10-31",
+   "total_return": 0.16768584649120855,
+   "cagr": 0.02295385435672026,
+   "max_drawdown": -0.17988412919348296,
+   "sharpe": 0.29814992219534564,
+   "sortino": 0.251150773254551,
+   "days": 2496,
+   "avg_exposure": 0.04121647010274424,
+   "trades": 139,
+   "win_rate": 0.38848920863309355,
+   "avg_win": 17.903841944583633,
+   "avg_loss": -9.40143080607421,
+   "profit_factor": 1.209837705057389,
+   "expectancy_usd": 1.2063729963396275,
+   "expectancy_r": 0.1382660330717462,
+   "fees_usd": 240.84707950099693,
+   "avg_days_held": 10.086330935251798
+  },
+  "gates": {
+   "net_positive_1.5x": true,
+   "profit_factor_gt_1.1": true,
+   "trades_ge_30": true,
+   "max_dd_ge_-20%": true
+  },
+  "passed": true,
+  "expectancy_r_ci90": [
+   -0.047926610717560485,
+   0.49133282332517925
+  ],
+  "by_coin": {
+   "ADA/USD": {
+    "count": 20,
+    "sum": 181.9
+   },
+   "BCH/USD": {
+    "count": 21,
+    "sum": -43.14
+   },
+   "LINK/USD": {
+    "count": 18,
+    "sum": 71.38
+   },
+   "LTC/USD": {
+    "count": 23,
+    "sum": -90.6
+   },
+   "NEAR/USD": {
+    "count": 18,
+    "sum": 91.95
+   },
+   "ONDO/USD": {
+    "count": 1,
+    "sum": 20.93
+   },
+   "SUI/USD": {
+    "count": 8,
+    "sum": 26.55
+   },
+   "TAO/USD": {
+    "count": 7,
+    "sum": -37.06
+   },
+   "XLM/USD": {
+    "count": 8,
+    "sum": -1.17
+   },
+   "ZEC/USD": {
+    "count": 15,
+    "sum": 40.47
+   }
+  }
+ },
+ "test_B": {
+  "orig10": {
+   "start": "2020-01-01",
+   "end": "2026-10-31",
+   "total_return": 0.9392934719097961,
+   "cagr": 0.10181565429355266,
+   "max_drawdown": -0.1041139091418406,
+   "sharpe": 0.9458923248202658,
+   "sortino": 0.8567900149240908,
+   "days": 2496,
+   "avg_exposure": 0.03675019179472514,
+   "trades": 108,
+   "win_rate": 0.5,
+   "avg_win": 30.083763916420754,
+   "avg_loss": -12.689440362535636,
+   "profit_factor": 2.3707715278949735,
+   "expectancy_usd": 8.697161776942558,
+   "expectancy_r": 0.8770747869656218,
+   "fees_usd": 192.7469203294331,
+   "avg_days_held": 10.564814814814815
+  },
+  "all23": {
+   "start": "2020-01-01",
+   "end": "2026-10-31",
+   "total_return": 1.0134715970632655,
+   "cagr": 0.10788690601161299,
+   "max_drawdown": -0.1656509710832057,
+   "sharpe": 0.8553944102239457,
+   "sortino": 0.8902348314987363,
+   "days": 2496,
+   "avg_exposure": 0.06183768730502175,
+   "trades": 207,
+   "win_rate": 0.42995169082125606,
+   "avg_win": 27.65446151037141,
+   "avg_loss": -12.269283706438873,
+   "profit_factor": 1.7000198669696145,
+   "expectancy_usd": 4.89599805344574,
+   "expectancy_r": 0.47498282229884753,
+   "fees_usd": 326.88130733783805,
+   "avg_days_held": 10.048309178743962
+  },
+  "trades_per_year_orig10": 15.810420841683367,
+  "trades_per_year_all23": 30.303306613226454
+ }
+}

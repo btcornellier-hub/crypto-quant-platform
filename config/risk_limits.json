@@ -1,10 +1,10 @@
 {
-  "$comment": "APPROVED RISK LIMITS. v1 approved 2026-11-28 (D11). v2: risk_per_trade 0.3% -> 0.75% (owner decision D20, 2026-11-28); takes effect only after the owner re-approves on the server with an authenticator code (scripts/risk.sh approve-limits). Any edit changes this file's hash and blocks new entries until re-approved. Strategies and AI agents cannot change these values.",
-  "version": 2,
+  "$comment": "APPROVED RISK LIMITS. v1 approved 2026-11-28 (D11). v2: risk_per_trade 0.75% (D20). v3: risk_per_trade 1.0% (owner decision D22, 2026-11-29); takes effect only after the owner re-approves on the server with an authenticator code (scripts/risk.sh approve-limits). Any edit changes this file's hash and blocks new entries until re-approved. Strategies and AI agents cannot change these values.",
+  "version": 3,
   "account": {
     "max_position_pct": 0.1,
     "max_exposure_pct": 0.3,
-    "risk_per_trade_pct": 0.0075,
+    "risk_per_trade_pct": 0.01,
     "daily_loss_pct": 0.02,
     "weekly_loss_pct": 0.05,
     "max_drawdown_pct": 0.1,

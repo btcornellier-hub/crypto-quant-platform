@@ -175,7 +175,7 @@ def test_monitor_cycle_end_to_end(tmp_path, monkeypatch):
     m = mon_mod.Monitor(conn, UNIVERSE, alerts.append)
     m.refresh_kraken_pairs(json.loads((FX / "kr_assetpairs.json").read_text()))
     m.refresh_coinbase_listings(json.loads((FX / "cb_products.json").read_text()))
-    assert conn.execute("SELECT count(*) FROM asset_listings").fetchone()[0] == 20
+    assert conn.execute("SELECT count(*) FROM asset_listings").fetchone()[0] == 2 * len(UNIVERSE["pairs"])
 
     # regimes from synthetic closes
     days = [(datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(days=i)).timestamp() for i in range(300)]

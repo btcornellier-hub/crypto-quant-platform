@@ -101,3 +101,10 @@ git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/script
 ```
 Paste bot B's token and, optionally, the API key when asked. Both stay hidden. Then open bot B in Telegram and send `/help`.
 To add or replace the API key later: `bash /opt/crypto-quant-platform/scripts/set-anthropic-key.sh`
+
+## K. Protocol v3: 1% risk per trade + 23-coin universe
+Server Console (type `bind 'set enable-bracketed-paste off'` first):
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-v3.sh
+```
+Enter your `crypto-bot approvals` code when asked. **This is your approval of 1% risk per trade.**

@@ -31,10 +31,10 @@ def ctx(**kw):
 
 
 # ---------- approved limits file ----------
-def test_limits_file_matches_owner_decisions_d11_d20():
+def test_limits_file_matches_owner_decisions_d11_d20_d22():
     a = L.load().account
-    assert (a["max_position_pct"], a["max_exposure_pct"], a["risk_per_trade_pct"]) == (0.10, 0.30, 0.0075)
-    assert L.load().raw["version"] == 2
+    assert (a["max_position_pct"], a["max_exposure_pct"], a["risk_per_trade_pct"]) == (0.10, 0.30, 0.01)
+    assert L.load().raw["version"] == 3
 
 
 def test_v2_risk_sizing():

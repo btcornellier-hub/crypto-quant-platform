@@ -8,7 +8,7 @@ import io, sys, zipfile, urllib.request
 from pathlib import Path
 import pandas as pd
 
-# Kraken pair  ->  Binance symbol
+# Kraken pair  ->  Binance symbol (all coins in config/universe.json; overrides below)
 PAIRS = {
     "BTC/USD": "BTCUSDT", "ETH/USD": "ETHUSDT", "SOL/USD": "SOLUSDT", "XRP/USD": "XRPUSDT",
     "DOGE/USD": "DOGEUSDT", "PEPE/USD": "PEPEUSDT", "SHIB/USD": "SHIBUSDT",
@@ -16,6 +16,9 @@ PAIRS = {
 }
 START, END = "2020-01", "2026-10"
 OUT = Path(__file__).resolve().parents[1] / "user_data" / "data" / "kraken"
+import json as _json
+for _p in _json.loads((Path(__file__).resolve().parents[1] / "config" / "universe.json").read_text())["pairs"]:
+    PAIRS.setdefault(_p["pair"], _p["pair"].split("/")[0] + "USDT")
 COLS = ["open_time", "open", "high", "low", "close", "volume"]
 
 def month_frame(sym, ym):

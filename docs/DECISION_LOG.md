@@ -57,3 +57,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-28 | — | Paper challenger volume_breakout_v1 started (paper, $1,000, enforced); v2 reference continues (monitor-only) | Protocol v2 | Owner |
 | 2026-11-28 | — | Phase 5 built: deterministic reports + Telegram management bot; AI assistant uses Claude Opus 5.5 (D16 default) with low effort for chat, server-side refusal fallback, $25/month and $0.50/question caps | D16 | Owner (D16) |
 | 2026-11-28 | D22 | Owner chose to raise risk per trade to 1.0% (option A) and to expand coins/strategies (option C); implement next session; options B (bigger caps) and D (more capital) deferred | More meaningful position sizes; faster evidence | Owner |
+| 2026-11-29 | — | Protocol v3 executed: volume_breakout_v1 passed the cross-asset gate (13 unseen coins) narrowly; challenger upgraded to v1.1 (23 coins); limits v3 (1%) committed, pending owner TOTP approval | D22 + Protocol v3 | Protocol |
