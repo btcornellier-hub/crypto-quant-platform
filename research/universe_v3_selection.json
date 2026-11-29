@@ -1,0 +1,412 @@
+{
+ "selected_at": "2026-11-29T12:45:18+00:00",
+ "rule": "Mechanical universe selection (protocol v3). Run once; output is committed with its date so the\nchoice can't be revised after seeing results.\nRule: Kraken USD spot pairs, online, 24h volume >= $1M, not a stablecoin / fiat / commodity token,\nwith a Coinbase USD listing (cross-check) and Binance USDT spot history (backtest data). Top 30 by volume.",
+ "candidates_considered": [
+  {
+   "base": "BTC",
+   "kraken": "XBTUSD",
+   "kraken_vol_24h_usd": 125832315,
+   "coinbase": "BTC-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "ETH",
+   "kraken": "ETHUSD",
+   "kraken_vol_24h_usd": 28315628,
+   "coinbase": "ETH-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "ZEC",
+   "kraken": "ZECUSD",
+   "kraken_vol_24h_usd": 16137965,
+   "coinbase": "ZEC-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "SOL",
+   "kraken": "SOLUSD",
+   "kraken_vol_24h_usd": 12087390,
+   "coinbase": "SOL-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "HYPE",
+   "kraken": "HYPEUSD",
+   "kraken_vol_24h_usd": 11447936,
+   "coinbase": "HYPE-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "XRP",
+   "kraken": "XRPUSD",
+   "kraken_vol_24h_usd": 9134974,
+   "coinbase": "XRP-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "XMR",
+   "kraken": "XMRUSD",
+   "kraken_vol_24h_usd": 6899543,
+   "coinbase": "XMR-USD",
+   "coinbase_listed": false,
+   "binance_history": false
+  },
+  {
+   "base": "NEAR",
+   "kraken": "NEARUSD",
+   "kraken_vol_24h_usd": 4959031,
+   "coinbase": "NEAR-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "NIGHT",
+   "kraken": "NIGHTUSD",
+   "kraken_vol_24h_usd": 4651048,
+   "coinbase": "NIGHT-USD",
+   "coinbase_listed": false,
+   "binance_history": true
+  },
+  {
+   "base": "TAO",
+   "kraken": "TAOUSD",
+   "kraken_vol_24h_usd": 3012192,
+   "coinbase": "TAO-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "LTC",
+   "kraken": "LTCUSD",
+   "kraken_vol_24h_usd": 2638554,
+   "coinbase": "LTC-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "VVV",
+   "kraken": "VVVUSD",
+   "kraken_vol_24h_usd": 2519132,
+   "coinbase": "VVV-USD",
+   "coinbase_listed": true,
+   "binance_history": false
+  },
+  {
+   "base": "DOGE",
+   "kraken": "XDGUSD",
+   "kraken_vol_24h_usd": 2339564,
+   "coinbase": "DOGE-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "meme",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "LINK",
+   "kraken": "LINKUSD",
+   "kraken_vol_24h_usd": 2178539,
+   "coinbase": "LINK-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "PEPE",
+   "kraken": "PEPEUSD",
+   "kraken_vol_24h_usd": 2162377,
+   "coinbase": "PEPE-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "meme",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "XLM",
+   "kraken": "XLMUSD",
+   "kraken_vol_24h_usd": 2134479,
+   "coinbase": "XLM-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "WLFI",
+   "kraken": "WLFIUSD",
+   "kraken_vol_24h_usd": 1888549,
+   "coinbase": "WLFI-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "SUI",
+   "kraken": "SUIUSD",
+   "kraken_vol_24h_usd": 1863032,
+   "coinbase": "SUI-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "ADA",
+   "kraken": "ADAUSD",
+   "kraken_vol_24h_usd": 1840666,
+   "coinbase": "ADA-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "BCH",
+   "kraken": "BCHUSD",
+   "kraken_vol_24h_usd": 1643721,
+   "coinbase": "BCH-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "QNT",
+   "kraken": "QNTUSD",
+   "kraken_vol_24h_usd": 1071395,
+   "coinbase": "QNT-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "ONDO",
+   "kraken": "ONDOUSD",
+   "kraken_vol_24h_usd": 1042043,
+   "coinbase": "ONDO-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  }
+ ],
+ "selected": [
+  {
+   "base": "BTC",
+   "kraken": "XBTUSD",
+   "kraken_vol_24h_usd": 125832315,
+   "coinbase": "BTC-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "ETH",
+   "kraken": "ETHUSD",
+   "kraken_vol_24h_usd": 28315628,
+   "coinbase": "ETH-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "ZEC",
+   "kraken": "ZECUSD",
+   "kraken_vol_24h_usd": 16137965,
+   "coinbase": "ZEC-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "SOL",
+   "kraken": "SOLUSD",
+   "kraken_vol_24h_usd": 12087390,
+   "coinbase": "SOL-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "HYPE",
+   "kraken": "HYPEUSD",
+   "kraken_vol_24h_usd": 11447936,
+   "coinbase": "HYPE-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "XRP",
+   "kraken": "XRPUSD",
+   "kraken_vol_24h_usd": 9134974,
+   "coinbase": "XRP-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "core",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "NEAR",
+   "kraken": "NEARUSD",
+   "kraken_vol_24h_usd": 4959031,
+   "coinbase": "NEAR-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "TAO",
+   "kraken": "TAOUSD",
+   "kraken_vol_24h_usd": 3012192,
+   "coinbase": "TAO-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "LTC",
+   "kraken": "LTCUSD",
+   "kraken_vol_24h_usd": 2638554,
+   "coinbase": "LTC-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "DOGE",
+   "kraken": "XDGUSD",
+   "kraken_vol_24h_usd": 2339564,
+   "coinbase": "DOGE-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "meme",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "LINK",
+   "kraken": "LINKUSD",
+   "kraken_vol_24h_usd": 2178539,
+   "coinbase": "LINK-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "PEPE",
+   "kraken": "PEPEUSD",
+   "kraken_vol_24h_usd": 2162377,
+   "coinbase": "PEPE-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "meme",
+   "new_vs_original_10": false
+  },
+  {
+   "base": "XLM",
+   "kraken": "XLMUSD",
+   "kraken_vol_24h_usd": 2134479,
+   "coinbase": "XLM-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "WLFI",
+   "kraken": "WLFIUSD",
+   "kraken_vol_24h_usd": 1888549,
+   "coinbase": "WLFI-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "SUI",
+   "kraken": "SUIUSD",
+   "kraken_vol_24h_usd": 1863032,
+   "coinbase": "SUI-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "ADA",
+   "kraken": "ADAUSD",
+   "kraken_vol_24h_usd": 1840666,
+   "coinbase": "ADA-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "BCH",
+   "kraken": "BCHUSD",
+   "kraken_vol_24h_usd": 1643721,
+   "coinbase": "BCH-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "QNT",
+   "kraken": "QNTUSD",
+   "kraken_vol_24h_usd": 1071395,
+   "coinbase": "QNT-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  },
+  {
+   "base": "ONDO",
+   "kraken": "ONDOUSD",
+   "kraken_vol_24h_usd": 1042043,
+   "coinbase": "ONDO-USD",
+   "coinbase_listed": true,
+   "binance_history": true,
+   "group": "alt",
+   "new_vs_original_10": true
+  }
+ ]
+}
