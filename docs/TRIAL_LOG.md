@@ -55,3 +55,12 @@ BTC next-30-day return after each label (overlapping windows, in-sample):
 - SIDEWAYS: mean +3.8% / median +2.5% (n=352)
 
 **Interpretation:** the labels are sensible, but the label alone is a weak predictor. Its value must be shown as a filter inside strategies (Phase 3). Classifier fix before any historical use: a minimum 1% EMA slope over 20 days for BULL/BEAR (flat markets were mislabelled in unit tests).
+
+## Descriptive study B3 (2026-11-29): profit given back after a peak (volume_breakout_v1, 23 coins, 1% risk, 2020 → Oct 2026)
+Analysis re-run of an already-logged configuration, recorded in the registry as `analysis_rerun_mfe_giveback`. Peaks use daily intraday highs, so not all of the gap is capturable.
+- 207 trades, net P&L ≈ $1,013.
+- 38 trades (18%) were up ≥10% at some point but closed at a loss.
+- 32 trades peaked at ≥15% and kept less than 1/3 of the peak; 20 of them ended as losses. Profit given back from the peak on those 32 ≈ $1,178.
+- The largest winners kept most of their gains (PEPE peak +298% → exit +218%; ADA +184% → +162%).
+
+**Conclusion:** a break-even / trailing-stop exit is worth testing as a pre-registered variant (v1.2), ideally side by side in paper trading. Pending owner approval of the +$12/mo server upgrade.
