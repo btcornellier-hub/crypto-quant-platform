@@ -79,8 +79,8 @@
 - Excluded from staleness checks (watchdog + report health)
 
 ## Phase 6 prep (D23): live micro-pilot path
-- [ ] Owner: open + verify Kraken account (2FA, identity verification; no deposit, no API keys yet)
-- [ ] Build live plumbing: exchange read-only reconciliation for the supervisor, exchange-side stops, live switch with TOTP, trade-only key installer
+- [x] Owner: Kraken account opened and verified; $100 deposited (2026-11-29). More may be added later (ignored until approved)
+- [x] Live plumbing built (2026-11-29), OFF until go-live: approved-capital cap with TOTP (`approve-live`), supervisor live mode (bot-managed equity, reconciliation against Kraken via a separate view-only key, unknown coins fail closed), strategy live gate (two keys: server live config + supervisor authorization), exchange-side stops, `freqtrade-live` container (compose profile "live"), `go-live.sh` (key permission self-tests via validate-only order), `set-live-capital.sh`, `live-off.sh`; 120 tests
 - [ ] ~4 weeks clean operation → owner decides on ~$250 live pilot at 1% risk
 
 ## Protocol v4 (2026-11-29): "protect gains" exit (v1.2): REJECTED

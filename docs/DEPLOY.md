@@ -115,3 +115,27 @@ Server Console (type `bind 'set enable-bracketed-paste off'` first):
 git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/install-universe-refresh.sh
 ```
 Afterwards it runs by itself on the 1st of each month. The fixed 23 coins always stay; up to 7 extras are added or removed by rule (Kraken + Coinbase listed, ≥ $1M/day, tight spread, listed ≥ 60 days).
+
+## M. Phase 6 go-live: live micro-pilot on Kraken (only after ~4 weeks of clean running + your decision, D23)
+**1. Create two API keys on Kraken** (Settings → API → Create API key; labels may differ slightly):
+
+| | Trading key (`crypto-bot-trade`) | View-only key (`crypto-bot-view`) |
+|---|---|---|
+| Query Funds | ✅ | ✅ |
+| Query Open Orders & Trades | ✅ | ✅ |
+| Query Closed Orders & Trades | ✅ | ✅ |
+| Create & Modify Orders | ✅ | ❌ |
+| Cancel/Close Orders | ✅ | ❌ |
+| Withdraw / Deposit / Earn / Export / Ledger / anything else | ❌ | ❌ |
+| IP address restriction | ✅ your server's public IP (shown in DigitalOcean) | ✅ same |
+
+Save each key and private key in iPhone Passwords. **Never paste them in chat.** Keep **only US dollars** in this Kraken account (plus whatever the bot buys); other coins held there make the risk engine block trading.
+
+**2. Run on the server** (resize to 4 GB first if the script asks):
+```bash
+git -C /opt/crypto-quant-platform pull && bash /opt/crypto-quant-platform/scripts/go-live.sh
+```
+The script tests that the trading key can trade and the view-only key **cannot** (using a validate-only test order that is never placed), asks for the capital cap (default $100), and records your approval with your authenticator code.
+
+**Change the cap later** (after depositing more): `bash /opt/crypto-quant-platform/scripts/set-live-capital.sh`
+**Turn live off:** `/emergency CONFIRM` in bot B, or `bash /opt/crypto-quant-platform/scripts/live-off.sh`

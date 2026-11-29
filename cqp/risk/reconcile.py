@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 DUST_USD = 1.0          # differences below this value are ignored (rounding, fee dust)
 REL_TOL = 0.01          # 1% relative tolerance on quantities
+IGNORE = {"KFEE"}       # Kraken fee credits: not an asset the bot trades
 
 
 @dataclass
@@ -25,11 +26,17 @@ def reconcile(open_trades: list[dict], holdings: dict[str, float], prices: dict[
         base = t["pair"].split("/")[0]
         expected[base] = expected.get(base, 0.0) + float(t["amount"])
     mismatches = []
-    for cur in set(expected) | {c for c in holdings if c != stake_currency}:
+    for cur in set(expected) | {c for c in holdings if c != stake_currency and c not in IGNORE}:
         exp, act = expected.get(cur, 0.0), float(holdings.get(cur, 0.0))
         diff = act - exp
-        value = abs(diff) * float(prices.get(cur, 0.0))
         rel = abs(diff) / exp if exp > 0 else (float("inf") if act > 0 else 0.0)
+        price = prices.get(cur)
+        if not price:
+            # Can't value it: anything more than a trace amount of an unknown coin is a mismatch (fail closed)
+            if abs(diff) > 1e-8 and rel > REL_TOL:
+                mismatches.append({"currency": cur, "bot_records": exp, "account": act, "difference_usd": None})
+            continue
+        value = abs(diff) * float(price)
         if value > DUST_USD and rel > REL_TOL:
             mismatches.append({"currency": cur, "bot_records": exp, "account": act, "difference_usd": round(value, 2)})
     return Reconciliation(not mismatches, mismatches)

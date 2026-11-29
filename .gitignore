@@ -23,3 +23,6 @@ user_data/logs/
 user_data/*.sqlite*
 risk_state/
 user_data/config.vb.private.json
+secrets_live/*
+!secrets_live/README.txt
+user_data/config.live.private.json

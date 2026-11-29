@@ -43,6 +43,8 @@ class BotInfo:
 def load_bots() -> list[BotInfo]:
     out = []
     for b in json.loads((CONFIG_DIR / "bots.json").read_text()):
+        if b.get("active_if_exists") and not Path(b["active_if_exists"]).exists():
+            continue                                   # e.g. the live bot before go-live
         out.append(BotInfo(b["name"], b.get("label", b["name"]), b["api_url"], b["enforcement"], b.get("kind", "paper"),
                            b.get("role", ""), b.get("started", ""), float(b.get("starting_capital", 0))))
     return out

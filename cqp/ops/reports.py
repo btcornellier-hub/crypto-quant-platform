@@ -50,7 +50,9 @@ def build(conn, weekly: bool = False) -> str:
     dq = D.data_quality(conn)
     now = datetime.now(timezone.utc).strftime("%a %d %b %Y")
     L = [f"{'📊 WEEKLY' if weekly else '🗓 DAILY'} REPORT · {now}",
-         "All results below are PAPER (simulated money). No real money is at risk.", ""]
+         ("⚠️ Includes LIVE (real money) results, marked [LIVE]. Other bots are [PAPER] (simulated)."
+          if any(b.get("kind") == "LIVE" for b in bots) else
+          "All results below are PAPER (simulated money). No real money is at risk."), ""]
     L.append("1) Money")
     for b in bots:
         L += _bot_block(b, weekly)

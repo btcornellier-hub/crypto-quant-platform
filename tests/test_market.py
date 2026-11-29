@@ -238,3 +238,10 @@ def test_monitor_includes_dynamic_coins(tmp_path, monkeypatch):
     assert "VVV/USD" in m.pairs and len(m.pairs) == len(UNIVERSE["pairs"]) + 1
     monkeypatch.setattr(mon_mod, "DYNAMIC_FILE", tmp_path / "missing.json")
     assert mon_mod.Monitor(None, UNIVERSE).monthly_refresh_due()
+
+
+def test_reconcile_unknown_coin_is_flagged_but_priced_dust_is_not():
+    r = reconcile([], {"ETH": 0.5, "USD": 10}, {})                 # unknown value -> fail closed
+    assert not r.ok and r.mismatches[0]["difference_usd"] is None
+    assert reconcile([], {"ETH": 0.0001, "USD": 10}, {"ETH": 1600}).ok     # $0.16 of priced dust -> ignored
+    assert reconcile([], {"KFEE": 500, "USD": 10}, {}).ok          # Kraken fee credits ignored

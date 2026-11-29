@@ -23,12 +23,43 @@ from . import limits as limits_mod
 from .gate import DAILY_LOCK, HALTED, NORMAL, RECONCILING, WEEKLY_LOCK
 from .policy import compute_metrics, decide, period_starts
 from .reconcile import reconcile
+from .live import ExchangeReader, approved_capital
 from .statefile import write_state
 
 log = logging.getLogger("risk-supervisor")
 BOTS_FILE = Path(os.environ.get("CQP_BOTS_FILE", "/app/config/bots.json"))
 LIMITS_FILE = Path(os.environ.get("CQP_LIMITS_FILE", "/app/config/risk_limits.json"))
 PRIVATE_CONFIG = Path(os.environ.get("CQP_PRIVATE_CONFIG", "/app/user_data/config.private.json"))
+READONLY_KEY = Path(os.environ.get("CQP_KRAKEN_READONLY", "/app/secrets_live/kraken_readonly.json"))
+_reader = None
+
+
+def market_prices() -> dict[str, float]:
+    """Latest mid prices from the market monitor, keyed by base currency (for valuing differences)."""
+    from .statefile import read_state
+    _, _, payload = read_state(Path(os.environ.get("CQP_MARKET_STATE", "/risk_state/market.json")))
+    return {p.split("/")[0]: float(v["mid"]) for p, v in (payload.get("pairs") or {}).items() if v.get("mid")}
+
+
+_public = None
+
+
+def public_price(currency: str) -> float | None:
+    """Kraken public ticker (no key) for currencies the market monitor doesn't track."""
+    global _public
+    try:
+        import ccxt
+        _public = _public or ccxt.kraken({"enableRateLimit": True})
+        return float(_public.fetch_ticker(f"{currency}/USD")["last"])
+    except Exception:
+        return None
+
+
+def exchange_reader():
+    global _reader
+    if _reader is None:
+        _reader = ExchangeReader(READONLY_KEY)
+    return _reader
 ACTOR = "risk-supervisor"
 
 
@@ -43,6 +74,7 @@ class Bot:
     role: str = ""
     started: str = ""
     starting_capital: float = 0.0
+    active_if_exists: str = ""   # e.g. /risk_state/live.enabled: bot is ignored until that file exists
 
 
 class BotClient:
@@ -66,7 +98,8 @@ class BotClient:
         state = self._get("show_config").get("state", "unknown")
         open_value = sum(float(t.get("amount") or 0) * float(t.get("current_rate") or 0) for t in trades)
         self.last_holdings = {c["currency"]: float(c.get("balance") or 0) for c in bal.get("currencies", [])}
-        return float(bal["total"]), open_value, trades, str(state).lower()
+        total = float(bal.get("total_bot") or bal["total"]) if self.bot.kind == "live" else float(bal["total"])
+        return total, open_value, trades, str(state).lower()
 
     def pause(self):
         return self._post("stopentry")
@@ -83,7 +116,8 @@ class BotClient:
 
 def load_bots() -> list[Bot]:
     known = set(Bot.__dataclass_fields__)
-    return [Bot(**{k: v for k, v in b.items() if k in known}) for b in json.loads(BOTS_FILE.read_text())]
+    bots = [Bot(**{k: v for k, v in b.items() if k in known}) for b in json.loads(BOTS_FILE.read_text())]
+    return [b for b in bots if not b.active_if_exists or Path(b.active_if_exists).exists()]
 
 
 def telegram(cfg: dict, text: str) -> None:
@@ -145,8 +179,22 @@ def tick(conn, bot: Bot, client: BotClient | None, limits, cfg: dict, now: datet
         log.warning("%s: account fetch failed: %s", bot.name, e)
         data_ok = False
     recon_detail = None
+    if data_ok and bot.kind == "live":
+        try:
+            holdings = exchange_reader().holdings()
+        except Exception as e:
+            log.warning("%s: exchange balance check failed: %s", bot.name, e)
+            holdings, data_ok = None, False
+        if holdings is not None:
+            client.last_holdings = holdings
     if data_ok and getattr(client, "last_holdings", None) is not None:
-        prices = {t["pair"].split("/")[0]: float(t.get("current_rate") or 0) for t in trades}
+        prices = market_prices()
+        prices.update({t["pair"].split("/")[0]: float(t.get("current_rate") or 0) for t in trades})
+        for cur in client.last_holdings:
+            if cur not in prices and cur not in ("USD", "KFEE"):
+                p = public_price(cur)            # e.g. dust of a coin dropped from the list: value it, don't guess
+                if p:
+                    prices[cur] = p
         rec = reconcile(trades, client.last_holdings, prices)
         if not rec.ok:
             data_ok, recon_detail = False, rec.mismatches
@@ -198,7 +246,11 @@ def tick(conn, bot: Bot, client: BotClient | None, limits, cfg: dict, now: datet
     conn.execute("""UPDATE risk_state SET mode=%s, reason=%s, since=COALESCE(%s, since), actions_done=%s,
                     updated_at=now() WHERE bot=%s""",
                  (out.mode, out.reason, since, json.dumps(done), bot.name))
-    write_state(bot.state_file, bot.name, out.mode, out.reason, {"metrics": metrics, "enforcement": bot.enforcement})
+    extra = {"metrics": metrics, "enforcement": bot.enforcement}
+    if bot.kind == "live":
+        cap = approved_capital(conn, bot.name)
+        extra.update({"live_authorized": cap is not None and out.mode == NORMAL, "approved_capital": cap})
+    write_state(bot.state_file, bot.name, out.mode, out.reason, extra)
     return {"mode": out.mode, **metrics}
 
 

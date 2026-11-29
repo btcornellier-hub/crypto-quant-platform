@@ -1,0 +1,89 @@
+{
+  "$comment": "LIVE bot (Phase 6). This repo file stays dry_run=true; real trading is switched on ONLY by the server-side config.live.private.json written by scripts/go-live.sh after the owner's authenticator approval. available_capital is the owner-approved cap; extra money in the account is ignored.",
+  "bot_name": "volume-breakout-live",
+  "dry_run": true,
+  "stake_currency": "USD",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.99,
+  "max_open_trades": 10,
+  "timeframe": "1d",
+  "cancel_open_orders_on_exit": false,
+  "unfilledtimeout": {
+    "entry": 30,
+    "exit": 30,
+    "unit": "minutes"
+  },
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "order_types": {
+    "entry": "limit",
+    "exit": "limit",
+    "emergency_exit": "market",
+    "force_exit": "market",
+    "force_entry": "market",
+    "stoploss": "market",
+    "stoploss_on_exchange": true,
+    "stoploss_on_exchange_interval": 60
+  },
+  "exchange": {
+    "name": "kraken",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {},
+    "ccxt_async_config": {},
+    "pair_whitelist": [
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "XRP/USD",
+      "DOGE/USD",
+      "PEPE/USD",
+      "SHIB/USD",
+      "BONK/USD",
+      "PENGU/USD",
+      "TRUMP/USD",
+      "ZEC/USD",
+      "HYPE/USD",
+      "NEAR/USD",
+      "TAO/USD",
+      "LTC/USD",
+      "LINK/USD",
+      "XLM/USD",
+      "WLFI/USD",
+      "SUI/USD",
+      "ADA/USD",
+      "BCH/USD",
+      "QNT/USD",
+      "ONDO/USD"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    },
+    {
+      "method": "RemotePairList",
+      "mode": "whitelist",
+      "processing_mode": "append",
+      "pairlist_url": "file:///risk_state/universe.dynamic.json",
+      "refresh_period": 3600,
+      "keep_pairlist_on_failure": true
+    }
+  ],
+  "initial_state": "running",
+  "internals": {
+    "process_throttle_secs": 30
+  },
+  "cqp_bot_name": "volume-breakout-live",
+  "available_capital": 100
+}

@@ -28,7 +28,7 @@ if ! curl -fsS -m 10 http://127.0.0.1:8080/api/v1/ping | grep -q pong; then
 fi
 # Phase 1 services (only checked once installed)
 if docker inspect risk >/dev/null 2>&1; then
-  for c in risk postgres $(for o in market freqtrade-vb assistant; do docker inspect $o >/dev/null 2>&1 && echo $o; done); do
+  for c in risk postgres $(for o in market freqtrade-vb assistant freqtrade-live; do docker inspect $o >/dev/null 2>&1 && echo $o; done); do
     [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = "true" ] || problems+=("$c container is not running")
   done
   # risk supervisor (per bot) and market monitor rewrite their state files every minute; stale = stuck

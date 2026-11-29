@@ -20,5 +20,17 @@
     "role": "challenger (risk-enforced)",
     "started": "2026-11-29",
     "starting_capital": 1000
+  },
+  {
+    "name": "volume-breakout-live",
+    "label": "Volume breakout LIVE (real money, Kraken)",
+    "api_url": "http://freqtrade-live:8083/api/v1",
+    "enforcement": "enforce",
+    "state_file": "/risk_state/volume-breakout-live.json",
+    "kind": "live",
+    "role": "live micro-pilot (owner-approved capital cap)",
+    "started": "",
+    "starting_capital": 100,
+    "active_if_exists": "/risk_state/live.enabled"
   }
 ]

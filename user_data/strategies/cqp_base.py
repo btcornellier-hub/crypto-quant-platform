@@ -17,6 +17,7 @@ from freqtrade.strategy import IStrategy, stoploss_from_open
 
 from cqp.risk import limits as cqp_limits
 from cqp.risk.gate import EntryContext, check_entry, position_size
+from cqp.risk.live import live_entry_check
 from cqp.risk.statefile import read_state
 
 log = logging.getLogger(__name__)
@@ -53,6 +54,8 @@ class RiskManagedStrategy(IStrategy):
 
     def bot_start(self, **kwargs) -> None:
         self.cqp_limits = cqp_limits.load(LIMITS_FILE)
+        # state-file name: per-bot config ("cqp_bot_name") so the same strategy can run as paper and live bots
+        self.cqp_name = self.config.get("cqp_bot_name", self.BOT_NAME)
         self.cqp_groups = {p["pair"]: p["group"] for p in json.loads(UNIVERSE_FILE.read_text())["pairs"]}
 
     def _group(self, pair: str) -> str:
@@ -109,7 +112,12 @@ class RiskManagedStrategy(IStrategy):
             return False
         if not self._live():
             return True                     # backtest: sizing + frequency/group limits only
-        mode, age, _ = read_state(STATE_DIR / f"{self.BOT_NAME}.json")
+        mode, age, payload = read_state(STATE_DIR / f"{self.cqp_name}.json")
+        ok, why = live_entry_check(bool(self.config.get("dry_run", True)), payload,
+                                   self.config.get("available_capital"))
+        if not ok:
+            log.info("%s: entry refused: %s", pair, why)
+            return False
         mkt_mode, mkt_age, mkt = read_state(STATE_DIR / "market.json")
         m = (mkt.get("pairs") or {}).get(pair, {}) if mkt_mode == "OK" else {}
         row = self._last_signal_row(pair)

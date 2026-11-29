@@ -153,3 +153,60 @@ def test_reconciliation_mismatch_blocks_entries(conn, tmp_path):
     assert out["mode"] == "RECONCILING" and out["reconciliation"][0]["currency"] == "BTC"
     fb.last_holdings = {"BTC": 0.01, "USD": 400.0}
     assert tick(conn, bot, fb, lim, {}, t0 + timedelta(minutes=2))["mode"] == NORMAL
+
+
+# ---------------- Phase 6: live safeguards ----------------
+from cqp.risk import supervisor as SUP
+from cqp.risk.live import live_entry_check
+
+
+def test_live_entry_check_rules():
+    assert live_entry_check(True, {}, None)[0]                                   # paper always passes
+    assert not live_entry_check(False, {}, 100)[0]                               # no authorization
+    assert not live_entry_check(False, {"live_authorized": True, "approved_capital": 100}, 250)[0]   # over cap
+    assert live_entry_check(False, {"live_authorized": True, "approved_capital": 100}, 100)[0]
+
+
+def test_live_bot_needs_code_approval_and_reconciles_with_exchange(conn, tmp_path, monkeypatch):
+    fb, lim = FakeBot(), L.load()
+    bot = Bot(name="live1", api_url="x", enforcement="enforce", state_file=str(tmp_path / "live1.json"), kind="live")
+    fb.trades = [{"trade_id": 1, "pair": "BTC/USD", "amount": 0.001, "current_rate": 60000.0}]
+
+    class Ex:
+        def __init__(self, h): self.h = h
+        def holdings(self): return self.h
+    monkeypatch.setattr(SUP, "exchange_reader", lambda: Ex({"USD": 300.0, "BTC": 0.001}))
+    t0 = datetime(2026, 12, 1, 1, tzinfo=UTC)
+    tick(conn, bot, fb, lim, {}, t0)
+    assert read_state(bot.state_file)[2]["live_authorized"] is False             # no approval yet
+
+    secret = pyotp.random_base32(); f = tmp_path / "totp"; f.write_text(secret)
+    monkeypatch.setattr(cli, "TOTP_FILE", f); monkeypatch.setenv("CQP_DSN", DSN)
+    assert cli.main(["approve-live", "--bot", "live1", "--capital", "100", "--code", pyotp.TOTP(secret).now()]) == 0
+    tick(conn, bot, fb, lim, {}, t0 + timedelta(minutes=1))
+    st = read_state(bot.state_file)[2]
+    assert st["live_authorized"] is True and st["approved_capital"] == 100.0
+
+    # someone buys ETH manually in the bot's Kraken account -> exchange no longer matches bot records
+    monkeypatch.setattr(SUP, "exchange_reader", lambda: Ex({"USD": 300.0, "BTC": 0.001, "ETH": 0.5}))
+    fb.trades[0]["current_rate"] = 60000.0
+    out = tick(conn, bot, fb, lim, {}, t0 + timedelta(minutes=2))
+    assert out["mode"] == "RECONCILING" and read_state(bot.state_file)[2]["live_authorized"] is False
+
+
+def test_inactive_live_bot_is_ignored_until_enabled(tmp_path, monkeypatch):
+    flag = tmp_path / "live.enabled"
+    reg = [{"name": "p", "api_url": "x", "enforcement": "enforce", "state_file": "s"},
+           {"name": "live", "api_url": "x", "enforcement": "enforce", "state_file": "s", "kind": "live",
+            "active_if_exists": str(flag)}]
+    f = tmp_path / "bots.json"; f.write_text(json.dumps(reg))
+    monkeypatch.setattr(SUP, "BOTS_FILE", f)
+    assert [b.name for b in SUP.load_bots()] == ["p"]
+    flag.touch()
+    assert [b.name for b in SUP.load_bots()] == ["p", "live"]
+
+
+def test_repo_live_config_stays_paper():
+    cfg = json.loads((L.DEFAULT_PATH.parent.parent / "user_data" / "config.live.json").read_text())
+    assert cfg["dry_run"] is True and cfg["available_capital"] == 100
+    assert cfg["order_types"]["stoploss_on_exchange"] is True

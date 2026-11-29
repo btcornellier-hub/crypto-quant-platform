@@ -4,6 +4,7 @@
   status                       show each bot's risk mode and metrics
   approve-limits --code N      approve the current config/risk_limits.json (records its hash)
   resume --bot NAME --code N   clear a lock/halt for one bot (baselines restart from now)
+  approve-live --bot B --capital USD --code N   approve live trading with a hard capital cap
   totp-setup                   create the authenticator secret (first time only)
 """
 from __future__ import annotations
@@ -81,6 +82,21 @@ def cmd_resume(conn, args):
     return 0
 
 
+def cmd_approve_live(conn, args):
+    """Record the owner's approval of live trading for a bot, with a hard capital cap (USD)."""
+    if args.capital <= 0 or args.capital > 100_000:
+        print("Capital must be between $1 and $100,000.")
+        return 1
+    if not verify_code(conn, args.code):
+        return 1
+    note = json.dumps({"capital_usd": float(args.capital), "reason": args.note or ""})
+    conn.execute("INSERT INTO approvals(kind, subject, note, verified_by) VALUES ('live_capital', %s, %s, 'totp')",
+                 (args.bot, note))
+    db.audit(conn, "owner", "approve_live_capital", {"bot": args.bot, "capital_usd": args.capital})
+    print(f"Live trading approved for {args.bot} with a cap of ${args.capital:,.2f}.")
+    return 0
+
+
 def cmd_totp_setup(_conn, args):
     if TOTP_FILE.exists() and TOTP_FILE.read_text().strip():
         print("An authenticator secret already exists; not replacing it.")
@@ -101,12 +117,15 @@ def main(argv=None) -> int:
     r = sub.add_parser("resume"); r.add_argument("--bot", required=True); r.add_argument("--code", required=True)
     r.add_argument("--reason")
     sub.add_parser("totp-setup")
+    lv = sub.add_parser("approve-live"); lv.add_argument("--bot", required=True); lv.add_argument("--capital", type=float, required=True)
+    lv.add_argument("--code", required=True); lv.add_argument("--note")
     args = p.parse_args(argv)
     if args.cmd == "totp-setup":
         return cmd_totp_setup(None, args)
     conn = db.connect()
     db.migrate(conn)
-    return {"status": cmd_status, "approve-limits": cmd_approve_limits, "resume": cmd_resume}[args.cmd](conn, args) or 0
+    return {"status": cmd_status, "approve-limits": cmd_approve_limits, "resume": cmd_resume,
+            "approve-live": cmd_approve_live}[args.cmd](conn, args) or 0
 
 
 if __name__ == "__main__":

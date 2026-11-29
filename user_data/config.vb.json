@@ -83,5 +83,6 @@
   "initial_state": "running",
   "internals": {
     "process_throttle_secs": 30
-  }
+  },
+  "cqp_bot_name": "volume-breakout-v1"
 }

@@ -45,6 +45,29 @@ services:
       --config /freqtrade/user_data/config.vb.private.json
       --strategy VolumeBreakoutV1
 
+  freqtrade-live:
+    # REAL MONEY (Phase 6). Started only by scripts/go-live.sh (profile "live"); never by a plain `docker compose up`.
+    profiles: ["live"]
+    image: freqtradeorg/freqtrade:2026.10
+    restart: unless-stopped
+    container_name: freqtrade-live
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+      - "./risk_state:/freqtrade/risk_state:ro"
+      - "./cqp:/freqtrade/cqp:ro"
+      - "./config:/freqtrade/cqp_config:ro"
+    environment:
+      - PYTHONPATH=/freqtrade
+    ports:
+      - "127.0.0.1:8083:8083"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade-live.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.live.sqlite
+      --config /freqtrade/user_data/config.live.json
+      --config /freqtrade/user_data/config.live.private.json
+      --strategy VolumeBreakoutV1
+
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -80,6 +103,7 @@ services:
       - "./config:/app/config:ro"
       - "./user_data/config.private.json:/app/user_data/config.private.json:ro"
       - "./risk_state:/risk_state"
+      - "./secrets_live:/app/secrets_live:ro"
 
   market:
     image: cqp-risk:local                      # same dependencies as the risk service
