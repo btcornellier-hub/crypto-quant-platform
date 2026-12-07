@@ -1,0 +1,23 @@
+{
+  "registered": "2026-12-07",
+  "protocol": "strategies/STOCKS_PROTOCOL_v1.md",
+  "families": {
+    "svb_v1": {"kind": "event", "defaults": {"N": 20, "vol_mult": 2.0}, "grid": {}},
+    "vbo_trail_v1": {"kind": "event", "defaults": {"vol_mult": 2.5, "init_stop": 0.08, "trail": 0.15},
+                     "grid": {"init_stop": [0.06, 0.08, 0.10], "trail": [0.10, 0.15, 0.20, 0.25]}},
+    "leader_bo_v1": {"kind": "event", "defaults": {"init_stop": 0.08, "trail": 0.20},
+                     "grid": {"init_stop": [0.06, 0.08, 0.10], "trail": [0.15, 0.20, 0.25]}},
+    "gap_go_v1": {"kind": "event", "defaults": {"gap": 0.05, "vol_mult": 3.0, "trail": 0.15},
+                  "grid": {"gap": [0.04, 0.06, 0.08], "trail": [0.10, 0.15, 0.20]}},
+    "xs_mom_v1": {"kind": "alloc", "defaults": {"k": 20}, "grid": {"k": [10, 20, 40]}},
+    "dual_mom_v1": {"kind": "alloc", "defaults": {"lookback": 12}, "grid": {"lookback": [6, 9, 12]}},
+    "idx_rsi2_v1": {"kind": "event", "defaults": {"thr": 10}, "grid": {"thr": [5, 10, 15]}},
+    "idx_rsi2_bear_v1": {"kind": "event", "defaults": {"thr": 5}, "grid": {"thr": [3, 5, 10]}}
+  },
+  "splits": {"dev": ["2000-01-01", "2012-12-31"], "validation": ["2013-01-01", "2022-12-31"],
+             "holdout": ["2023-01-01", null]},
+  "market_filter_families": ["svb_v1", "vbo_trail_v1", "leader_bo_v1", "gap_go_v1"],
+  "risk_sweep": [0.0075, 0.01, 0.015, 0.02],
+  "capital": 10000,
+  "stress_cost_mult": 2.0
+}

@@ -32,6 +32,14 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | D20 | If B: should risk per trade be raised from 0.3% to test whether more capital deployment helps (e.g. 0.75%, still under the 10%/30% caps)? Owner risk decision; requires authenticator re-approval of limits | Owner's call. 0.3% makes even good signals immaterial at $1,000 | **0.75% for research (owner asked for "slightly less risk aversion")**; live use needs authenticator re-approval |
 | D21 | Should strategies be benchmarked against Bitcoin at the strategy's **actual** average exposure (instead of a fixed 30%), applied only to new pre-registered versions? | Yes, for v2 of the protocol, declared before testing | **Adopted in PROTOCOL_v2 (owner did not object; can be revisited)** |
 
+### Stocks pivot (2026-12-07; see strategies/STOCKS_PROTOCOL_v1.md)
+| ID | Question | Recommendation | Owner answer |
+|---|---|---|---|
+| D25 | Should the crypto paper bots keep running while stock research runs, or be stopped? | Keep them running (cost ≈ $0 extra, evidence keeps accruing) until stock results exist | _pending_ |
+| D26 | Approve the proposed stock limits (1.5% risk/trade, 20% position, 100% exposure, 4%/8% daily/weekly, 25% drawdown halt) for paper use? | Decide after the holdout results; values may be lowered if drawdowns are large | _pending_ |
+| D27 | Which broker for stock paper/live trading (needs an API with a paper account, fractional shares, no commissions)? | Decide after results; evaluate options then | _pending_ |
+| D28 | Owner's federal tax bracket for after-tax comparisons (24% short-term assumed) | Owner to confirm | _pending_ |
+
 ## Decided
 
 | Date | ID | Decision | Rationale | Approved by |
@@ -63,3 +71,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-29 | D23 | Owner chose a faster path: open a Kraken account now; build Phase 6 live plumbing; candidate live micro-pilot (~$250 at 1% risk) after ~4 weeks of clean operation, replacing the 60-day/30-trade precondition for the *pilot only* (scaling still evidence-based). Go-live still needs the owner's explicit approval + authenticator code | Owner wants real-world progress sooner; worst realistic pilot loss ≈ $25–50 | Owner (to confirm at go-live) |
 | 2026-11-29 | D24 | Monthly automatic coin-list refresh (Option 1): rule-based additions/removals, minimum 60 days listed; no day-one launches | Catch coins that become established | Owner |
 | 2026-11-29 | — | Live pilot capital starts at $100 (owner deposited $100). Extra deposits are ignored until the owner approves a higher cap with an authenticator code (`set-live-capital.sh`) | No automatic capital increases | Owner |
+| 2026-12-07 | — | Owner asked to pivot from crypto to a US stock portfolio, accepting somewhat more risk, focused on volume breakouts with stop-losses; Stocks Protocol v1 pre-registered before any stock data was downloaded; existing rules (no leverage/shorting/derivatives, risk gate, trial registry, holdout once) carried over | Crypto too volatile; owner expects a bear market | Owner (brief) |

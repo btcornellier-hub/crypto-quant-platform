@@ -1,7 +1,7 @@
 # Current Status
 
 **Phase:** Phase 3: protocol v2 (0.75% risk) → **volume_breakout_v1 passed the holdout** → **paper challenger running since 2026-11-28 20:40 UTC** ($1,000 simulated, enforced by the risk engine) · paper trading v2 since 2026-11-28
-**Last updated:** 2026-11-28 (owner paused work; see docs/ONE_PAGER.md) 
+**Last updated:** 2026-12-07 (stocks pivot: research built, awaiting data access; see 'Stocks pivot' below)
 **Live trading:** DISABLED (`dry_run: true`) · **Paper trading:** running 24/7 since 2026-11-28 · **Capital at risk:** $0
 
 ## Done
@@ -77,6 +77,29 @@
 - `cqp/market/universe_refresh.py`: fixed base 23 + up to 7 rule-selected extras (Kraken+Coinbase, ≥$1M/day, spread ≤0.5%, ≥60 days listed; no stablecoins). First run would add VVV.
 - Read by market monitor, strategy risk grouping and the challenger (Freqtrade RemotePairList, append mode, path `file:///risk_state/universe.dynamic.json` relative to /freqtrade). Bot stops if the file is missing, so the installer always creates it first.
 - Excluded from staleness checks (watchdog + report health)
+
+## Stocks pivot (2026-12-07): research platform BUILT, real-data run BLOCKED on data access
+- Owner brief: move from crypto to a US stock portfolio (crypto too volatile). Somewhat more risk is OK. Catch volume breakouts with stop-losses. A bear market is possible. Maximize returns, tested honestly.
+- [x] `strategies/STOCKS_PROTOCOL_v1.md` pre-registered and committed (90533bc) **before any stock price was downloaded**. Frozen specs: `strategies/stocks_specs.json`.
+- [x] Eight families:
+  - crypto volume breakout (unchanged rules)
+  - volume breakout with trailing stop
+  - trend-template leaders
+  - gap-and-go
+  - 12-1 momentum with a market filter
+  - dual momentum (defensive)
+  - RSI(2) index dip-buying, in bull and bear variants
+- [x] Point-in-time S&P 500 membership (`data_ref/`, MIT licence, fja05680/sp500), so removed and bankrupt names count while they were members.
+- [x] Engines in `cqp/stocks/`: they reuse the live risk sizing and loss-policy code; idle cash earns T-bills; gaps fill at the open; trailing stops apply from the next day.
+- [x] Analysis covers:
+  - benchmarks: SPY, QQQ, 60/40, DCA, T-bills, exposure-matched SPY
+  - stress: 2× costs, bear episodes, regimes
+  - illustrative taxes
+  - statistics: deflated Sharpe, PBO, bootstrap, Monte Carlo
+- [x] Tests: 18 new (125 passing in total, 31 Postgres skips). Synthetic end-to-end smoke run OK (scratchpad only, not logged).
+- [x] Proposed stock limits `config/stock_risk_limits.proposed.json`: 1.5% risk/trade, 20% position, 100% exposure, 25% drawdown halt. **NOT approved.**
+- [ ] **BLOCKER:** download real prices (`PYTHONPATH=. .venv/bin/python tools/fetch_stocks.py`, Yahoo Finance; host allowed in the cloud environment, but the session's safety check refused the first request; the owner must allow it). Then run `PYTHONPATH=. .venv/bin/python -m cqp.stocks.run`.
+- [ ] After results: owner decisions D25–D28. A broker paper account is needed for any stock paper trading (Freqtrade is crypto-only).
 
 ## Phase 6 prep (D23): live micro-pilot path
 - [x] Owner: Kraken account opened and verified; $100 deposited (2026-11-29). More may be added later (ignored until approved)
