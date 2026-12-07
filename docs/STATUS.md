@@ -96,7 +96,7 @@
   - stress: 2× costs, bear episodes, regimes
   - illustrative taxes
   - statistics: deflated Sharpe, PBO, bootstrap, Monte Carlo
-- [x] Tests: 18 new (125 passing in total, 31 Postgres skips). Synthetic end-to-end smoke run OK (scratchpad only, not logged).
+- [x] Tests: 18 new (107 passing in total, 31 Postgres skips). Synthetic end-to-end smoke run OK (scratchpad only, not logged).
 - [x] Proposed stock limits `config/stock_risk_limits.proposed.json`: 1.5% risk/trade, 20% position, 100% exposure, 25% drawdown halt. **NOT approved.**
 - [ ] **BLOCKER:** download real prices (`PYTHONPATH=. .venv/bin/python tools/fetch_stocks.py`, Yahoo Finance; host allowed in the cloud environment, but the session's safety check refused the first request; the owner must allow it). Then run `PYTHONPATH=. .venv/bin/python -m cqp.stocks.run`.
 - [ ] After results: owner decisions D25–D28. A broker paper account is needed for any stock paper trading (Freqtrade is crypto-only).
