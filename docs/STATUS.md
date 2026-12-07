@@ -92,6 +92,7 @@
   - Only 5.6% of volume breakouts rose 30%+ within 3 months; 45% hit an 8% stop first.
   - Volume breakouts flagged only 4–11% of the ~51 S&P stocks/yr that rose 50%+ within 3 months.
 - **Registry:** 112 stock runs logged; the holdout is now used for these eight families.
+- **Options (D30, owner allowed defined-risk options 2026-12-07): study S2 (modeled).** Buying calls on breakouts averaged −10% to −28% per trade, and was break-even at best under the cheapest assumptions. No real option price history is available yet.
 - [ ] Owner decisions D25–D29 (decision log). Nothing is deployed; live trading is still disabled. Crypto paper bots unchanged.
 
 ## Phase 6 prep (D23): live micro-pilot path

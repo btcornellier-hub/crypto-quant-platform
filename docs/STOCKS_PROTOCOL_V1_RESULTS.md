@@ -132,3 +132,22 @@ Coverage of member-days with data: 2001 49%, 2004 52%, 2007 58%, 2010 65%, 2013 
 | Gap-and-go (news/earnings gaps) | +4.0% CAGR / -12% drop | +4.3% CAGR / -13% drop | +4.7% CAGR / -17% drop | +4.7% CAGR / -18% drop |
 
 Core/satellite combination: "not evaluated: pre-registered condition (dual_mom_v1 and a breakout family both pass) not met"
+
+## Study S2: buying calls on volume breakouts (MODELED, not real option prices; after owner decision D30)
+- **Setup:** the same 8,573 breakout signals (2001–2026).
+- **Pricing:** Black-Scholes with implied volatility 1.2× the trailing 60-day realized volatility, plus 3% of the premium per side for the spread.
+- **Sensitivity check:** implied volatility = realized volatility and 1% cost (best case).
+- Files: `research/results/stocks_study_S2_calls_modeled*.json`.
+
+| Call bought at the next open | Avg return per trade | Trades profitable | Lost >90% | Best case (cheap options) avg |
+|---|---|---|---|---|
+| 2-month, at the money, held to expiry | −16% | 33% | 46% | +3% |
+| 2-month, 5% out of the money, held to expiry | −28% | 22% | 66% | −1% |
+| 2-month, at the money, sold after 20 days | −10% | 35% | 6% | +0% |
+| *Same trades in the stock itself* | *+1.2% avg move* | | | |
+
+**Reading:** a 2-month at-the-money call costs roughly 6–10% of the stock price. The average breakout moves only about 1% in that time.
+- Calls amplify the same weak signal and add time decay. The rare runners pay 2–10×, but about 2 in 3 calls lose money.
+- Even with the cheapest plausible prices, the result is break-even.
+- Real options on stocks that have just broken out on heavy volume are usually *more* expensive than this model assumes.
+- **Verdict: no edge; not worth a paper test without a better signal.**

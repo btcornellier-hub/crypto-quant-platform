@@ -1,0 +1,32 @@
+{
+ "2-month call, at the money, hold to expiry": {
+  "trades": 8573,
+  "avg_return_per_trade": -0.161,
+  "median": -0.746,
+  "lost_over_90pct": 0.463,
+  "profitable": 0.326,
+  "doubled_or_better": 0.15,
+  "best_5pct_share_of_gains": 0.422,
+  "same_trades_in_stock_avg": 0.012
+ },
+ "2-month call, 5% out of the money, hold to expiry": {
+  "trades": 8573,
+  "avg_return_per_trade": -0.278,
+  "median": -1.0,
+  "lost_over_90pct": 0.663,
+  "profitable": 0.218,
+  "doubled_or_better": 0.13,
+  "best_5pct_share_of_gains": 0.586,
+  "same_trades_in_stock_avg": 0.012
+ },
+ "2-month call, at the money, sell after 20 days": {
+  "trades": 8573,
+  "avg_return_per_trade": -0.102,
+  "median": -0.251,
+  "lost_over_90pct": 0.064,
+  "profitable": 0.346,
+  "doubled_or_better": 0.07,
+  "best_5pct_share_of_gains": 0.435,
+  "same_trades_in_stock_avg": 0.0052
+ }
+}
