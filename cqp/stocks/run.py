@@ -101,6 +101,7 @@ def load_all():
             frames[t.replace("-", ".") if t not in D.ETFS and not t.startswith("^") else t] = df
     mem = D.load_membership()
     cal = frames["SPY"].loc[D.START:].index
+    cal = cal[cal < pd.Timestamp.now(tz="America/New_York").normalize().tz_localize(None)]   # drop today's incomplete bar
     panel = D.build_panel(frames, mem, cal)
     stocks = set(mem["ticker"]) & set(frames)
     return panel, frames, mem, cal, stocks
