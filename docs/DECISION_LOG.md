@@ -39,6 +39,7 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | D26 | Approve the proposed stock limits (1.5% risk/trade, 20% position, 100% exposure, 4%/8% daily/weekly, 25% drawdown halt) for paper use? | Decide after the holdout results; values may be lowered if drawdowns are large | _pending_ |
 | D27 | Which broker for stock paper/live trading (needs an API with a paper account, fractional shares, no commissions)? | Decide after results; evaluate options then | _pending_ |
 | D28 | Owner's federal tax bracket for after-tax comparisons (24% short-term assumed) | Owner to confirm | _pending_ |
+| D29 | After Stocks Protocol v1 (no active strategy beat SPY; breakouts mainly cut bear-market losses): (A) passive core (SPY/QQQ, optionally a trend rule) + no active trading; (B) passive core + small paper-only breakout satellite with the market filter, judged on new data; (C) a v2 breakout protocol (new rules, forward/paper data only, since the holdout is used) | A or B; C only with point-in-time small/mid-cap data, where big runners mostly occur | _pending_ |
 
 ## Decided
 
@@ -72,3 +73,4 @@ Every material decision is recorded here: date, decision, rationale, and who app
 | 2026-11-29 | D24 | Monthly automatic coin-list refresh (Option 1): rule-based additions/removals, minimum 60 days listed; no day-one launches | Catch coins that become established | Owner |
 | 2026-11-29 | — | Live pilot capital starts at $100 (owner deposited $100). Extra deposits are ignored until the owner approves a higher cap with an authenticator code (`set-live-capital.sh`) | No automatic capital increases | Owner |
 | 2026-12-07 | — | Owner asked to pivot from crypto to a US stock portfolio, accepting somewhat more risk, focused on volume breakouts with stop-losses; Stocks Protocol v1 pre-registered before any stock data was downloaded; existing rules (no leverage/shorting/derivatives, risk gate, trial registry, holdout once) carried over | Crypto too volatile; owner expects a bear market | Owner (brief) |
+| 2026-12-07 | — | Stocks Protocol v1 executed on real data: 8 families, holdout opened once each; only idx_rsi2_v1 passed (low value: +1.3%/yr over T-bills); all breakout/momentum families REJECTED vs exposure-matched SPY | Evidence | Protocol |

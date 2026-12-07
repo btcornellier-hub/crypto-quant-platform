@@ -1,0 +1,3875 @@
+{
+ "data": {
+  "first": "2000-01-03",
+  "last": "2026-12-04",
+  "tickers_with_data": 761,
+  "membership_tickers": 1209,
+  "coverage_by_year": {
+   "2000": 0.4685,
+   "2001": 0.487,
+   "2002": 0.5006,
+   "2003": 0.5147,
+   "2004": 0.5224,
+   "2005": 0.5304,
+   "2006": 0.5557,
+   "2007": 0.5799,
+   "2008": 0.6072,
+   "2009": 0.6299,
+   "2010": 0.6532,
+   "2011": 0.662,
+   "2012": 0.6832,
+   "2013": 0.7045,
+   "2014": 0.7151,
+   "2015": 0.7327,
+   "2016": 0.7636,
+   "2017": 0.7927,
+   "2018": 0.8109,
+   "2019": 0.8388,
+   "2020": 0.8698,
+   "2021": 0.8881,
+   "2022": 0.9133,
+   "2023": 0.9375,
+   "2024": 0.9511,
+   "2025": 0.9647,
+   "2026": 0.9832
+  }
+ },
+ "holdout_period": [
+  "2023-01-01",
+  "2026-12-04"
+ ],
+ "families": {
+  "svb_v1": {
+   "dev_default": {
+    "total_return": 0.6511,
+    "cagr": 0.0393,
+    "max_drawdown": -0.4665,
+    "sharpe": 0.1907,
+    "sortino": 0.2513,
+    "trades": 1201,
+    "rebalances": 0,
+    "win_rate": 0.4654,
+    "profit_factor": 1.1156,
+    "expectancy_r": 0.0427,
+    "avg_exposure": 0.684,
+    "fees_usd": 1996.3961,
+    "avg_days_held": 11.8293,
+    "same_day_stops": 20,
+    "top5_share_of_profit": 0.5099,
+    "best_trade_ret": 0.5556,
+    "worst_trade_ret": -0.2766
+   },
+   "dev_grid_pbo": null,
+   "dev_grid": [
+    {
+     "p": {
+      "N": 20,
+      "vol_mult": 2.0
+     },
+     "cagr": 0.0393,
+     "max_drawdown": -0.4665,
+     "sharpe": 0.1907,
+     "trades": 1201
+    }
+   ],
+   "val_default": {
+    "total_return": 0.1208,
+    "cagr": 0.0115,
+    "max_drawdown": -0.4102,
+    "sharpe": 0.0996,
+    "sortino": 0.1344,
+    "trades": 1171,
+    "rebalances": 0,
+    "win_rate": 0.4406,
+    "profit_factor": 1.0179,
+    "expectancy_r": -0.0065,
+    "avg_exposure": 0.8148,
+    "fees_usd": 2332.3576,
+    "avg_days_held": 11.2878,
+    "same_day_stops": 23,
+    "top5_share_of_profit": 3.1512,
+    "best_trade_ret": 0.2637,
+    "worst_trade_ret": -0.1346
+   },
+   "val_stress": {
+    "total_return": -0.1902,
+    "cagr": -0.0209,
+    "max_drawdown": -0.5172,
+    "sharpe": -0.1211,
+    "sortino": -0.1637,
+    "trades": 1170,
+    "rebalances": 0,
+    "win_rate": 0.4368,
+    "profit_factor": 0.9567,
+    "expectancy_r": -0.0394,
+    "avg_exposure": 0.815,
+    "fees_usd": 4018.5905,
+    "avg_days_held": 11.2581,
+    "same_day_stops": 24,
+    "top5_share_of_profit": null,
+    "best_trade_ret": 0.2636,
+    "worst_trade_ret": -0.135
+   },
+   "mkt_filter": {
+    "val_with_filter": {
+     "total_return": 0.2589,
+     "cagr": 0.0233,
+     "max_drawdown": -0.3398,
+     "sharpe": 0.1815,
+     "sortino": 0.2265,
+     "trades": 1029,
+     "rebalances": 0,
+     "win_rate": 0.4441,
+     "profit_factor": 1.0453,
+     "expectancy_r": -0.0004,
+     "avg_exposure": 0.7264,
+     "fees_usd": 2144.046,
+     "avg_days_held": 11.4208,
+     "same_day_stops": 20,
+     "top5_share_of_profit": 1.5093,
+     "best_trade_ret": 0.2637,
+     "worst_trade_ret": -0.1346
+    },
+    "val_with_filter_stress": {
+     "total_return": 0.0285,
+     "cagr": 0.0028,
+     "max_drawdown": -0.3891,
+     "sharpe": 0.0325,
+     "sortino": 0.0405,
+     "trades": 1033,
+     "rebalances": 0,
+     "win_rate": 0.4405,
+     "profit_factor": 0.9984,
+     "expectancy_r": -0.0268,
+     "avg_exposure": 0.7256,
+     "fees_usd": 3863.8804,
+     "avg_days_held": 11.3698,
+     "same_day_stops": 21,
+     "top5_share_of_profit": null,
+     "best_trade_ret": 0.2636,
+     "worst_trade_ret": -0.1351
+    },
+    "adopted": true
+   },
+   "risk_sweep_dev_val": {
+    "0.0075": {
+     "total_return": 1.5387,
+     "cagr": 0.0414,
+     "max_drawdown": -0.2442,
+     "sharpe": 0.2879,
+     "sortino": 0.3573,
+     "trades": 2292,
+     "rebalances": 0,
+     "win_rate": 0.4625,
+     "profit_factor": 1.1003,
+     "expectancy_r": 0.0451,
+     "avg_exposure": 0.5727,
+     "fees_usd": 6143.3966,
+     "avg_days_held": 11.6003,
+     "same_day_stops": 44,
+     "top5_share_of_profit": 0.3317,
+     "best_trade_ret": 0.3137,
+     "worst_trade_ret": -0.1529
+    },
+    "0.01": {
+     "total_return": 1.9236,
+     "cagr": 0.0478,
+     "max_drawdown": -0.2917,
+     "sharpe": 0.3269,
+     "sortino": 0.4067,
+     "trades": 2100,
+     "rebalances": 0,
+     "win_rate": 0.4657,
+     "profit_factor": 1.1149,
+     "expectancy_r": 0.0464,
+     "avg_exposure": 0.587,
+     "fees_usd": 6827.6216,
+     "avg_days_held": 11.6338,
+     "same_day_stops": 41,
+     "top5_share_of_profit": 0.3656,
+     "best_trade_ret": 0.2996,
+     "worst_trade_ret": -0.1529
+    },
+    "0.015": {
+     "total_return": 2.1547,
+     "cagr": 0.0512,
+     "max_drawdown": -0.3125,
+     "sharpe": 0.3384,
+     "sortino": 0.4177,
+     "trades": 1955,
+     "rebalances": 0,
+     "win_rate": 0.466,
+     "profit_factor": 1.1147,
+     "expectancy_r": 0.0505,
+     "avg_exposure": 0.5948,
+     "fees_usd": 7494.3723,
+     "avg_days_held": 11.6875,
+     "same_day_stops": 34,
+     "top5_share_of_profit": 0.4254,
+     "best_trade_ret": 0.2995,
+     "worst_trade_ret": -0.1529
+    },
+    "0.02": {
+     "total_return": 2.3009,
+     "cagr": 0.0533,
+     "max_drawdown": -0.3125,
+     "sharpe": 0.3489,
+     "sortino": 0.4281,
+     "trades": 1921,
+     "rebalances": 0,
+     "win_rate": 0.4664,
+     "profit_factor": 1.1178,
+     "expectancy_r": 0.0532,
+     "avg_exposure": 0.5967,
+     "fees_usd": 7776.5816,
+     "avg_days_held": 11.6746,
+     "same_day_stops": 33,
+     "top5_share_of_profit": 0.4169,
+     "best_trade_ret": 0.2994,
+     "worst_trade_ret": -0.1529
+    }
+   },
+   "holdout_result": {
+    "params": {
+     "N": 20,
+     "vol_mult": 2.0,
+     "mkt_filter": true
+    },
+    "base": {
+     "total_return": 0.0949,
+     "cagr": 0.0234,
+     "max_drawdown": -0.163,
+     "sharpe": -0.0214,
+     "sortino": -0.034,
+     "trades": 448,
+     "rebalances": 0,
+     "win_rate": 0.4286,
+     "profit_factor": 1.0305,
+     "expectancy_r": 0.0124,
+     "avg_exposure": 0.7936,
+     "fees_usd": 704.9402,
+     "avg_days_held": 11.1027,
+     "same_day_stops": 18,
+     "top5_share_of_profit": 4.3839,
+     "best_trade_ret": 0.372,
+     "worst_trade_ret": -0.1424
+    },
+    "stress_2x": {
+     "total_return": 0.0115,
+     "cagr": 0.0029,
+     "max_drawdown": -0.1815,
+     "sharpe": -0.1301,
+     "sortino": -0.2069,
+     "trades": 453,
+     "rebalances": 0,
+     "win_rate": 0.4305,
+     "profit_factor": 0.9877,
+     "expectancy_r": -0.0036,
+     "avg_exposure": 0.7934,
+     "fees_usd": 1355.2765,
+     "avg_days_held": 11.128,
+     "same_day_stops": 18,
+     "top5_share_of_profit": null,
+     "best_trade_ret": 0.3718,
+     "worst_trade_ret": -0.1424
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 0.8354,
+      "cagr": 0.1677,
+      "max_drawdown": -0.1587,
+      "sharpe": 0.9258,
+      "sortino": 1.2488,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8401,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": false,
+     "max_dd_ge_-30%": true,
+     "enough_evidence": true
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": false,
+     "dev_pbo_lt_0.5": true
+    },
+    "verdict": "REJECT",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.08079168829593075,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.0653314097816744
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.36576403683333925
+     }
+    },
+    "exit_reasons": {
+     "time": 202,
+     "stop": 185,
+     "signal": 57,
+     "end_of_test": 4
+    },
+    "top_trades": [
+     {
+      "ticker": "AVGO",
+      "entry_date": "2024-12-12 00:00:00",
+      "exit_date": "2025-01-07 00:00:00",
+      "ret": 0.3271830416539603,
+      "pnl": 640.92719702804
+     },
+     {
+      "ticker": "DELL",
+      "entry_date": "2026-05-26 00:00:00",
+      "exit_date": "2026-06-17 00:00:00",
+      "ret": 0.37200303425870707,
+      "pnl": 591.7230886673348
+     },
+     {
+      "ticker": "NVDA",
+      "entry_date": "2023-05-19 00:00:00",
+      "exit_date": "2023-06-13 00:00:00",
+      "ret": 0.27438087636381714,
+      "pnl": 512.6122709797731
+     },
+     {
+      "ticker": "TPL",
+      "entry_date": "2026-02-11 00:00:00",
+      "exit_date": "2026-03-06 00:00:00",
+      "ret": 0.28697836085079853,
+      "pnl": 442.0106496492261
+     },
+     {
+      "ticker": "COIN",
+      "entry_date": "2025-06-20 00:00:00",
+      "exit_date": "2025-07-15 00:00:00",
+      "ret": 0.2896149831261059,
+      "pnl": 399.0651494698751
+     }
+    ],
+    "stats": {
+     "expectancy_r_ci90": [
+      -0.079407772588025,
+      0.10827048949413208
+     ],
+     "mc_drawdown": {
+      "p50": -0.21382041116846418,
+      "p95": -0.31878620737317565
+     },
+     "sharpe_ci90": [
+      -0.6691485132463082,
+      0.6594026566190109
+     ],
+     "deflated_sharpe_prob": 0.10324130155336592,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 2.5013,
+     "cagr": 0.0477,
+     "max_drawdown": -0.3481,
+     "sharpe": 0.267,
+     "sortino": 0.3446,
+     "trades": 2447,
+     "rebalances": 0,
+     "win_rate": 0.461,
+     "profit_factor": 1.0938,
+     "expectancy_r": 0.0456,
+     "avg_exposure": 0.6238,
+     "fees_usd": 9737.8919,
+     "avg_days_held": 11.6003,
+     "same_day_stops": 53,
+     "top5_share_of_profit": 0.4379,
+     "best_trade_ret": 0.3719,
+     "worst_trade_ret": -0.1529
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": -0.0733,
+      "strategy_worst": -0.1507
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.07,
+      "strategy_worst": -0.0875
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1123,
+      "strategy_worst": -0.1154
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.0563,
+      "strategy_worst": -0.0843
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.0259,
+      "strategy_worst": -0.0862
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1002,
+      "strategy_worst": -0.1071
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.1110778624958162
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.0979297888230426
+     }
+    }
+   }
+  },
+  "vbo_trail_v1": {
+   "dev_default": {
+    "total_return": 0.7601,
+    "cagr": 0.0445,
+    "max_drawdown": -0.4329,
+    "sharpe": 0.2324,
+    "sortino": 0.3084,
+    "trades": 188,
+    "rebalances": 0,
+    "win_rate": 0.3564,
+    "profit_factor": 1.5252,
+    "expectancy_r": 0.5414,
+    "avg_exposure": 0.772,
+    "fees_usd": 254.3562,
+    "avg_days_held": 103.734,
+    "same_day_stops": 4,
+    "top5_share_of_profit": 1.0615,
+    "best_trade_ret": 1.2918,
+    "worst_trade_ret": -0.2768
+   },
+   "dev_grid_pbo": 0.5285714285714286,
+   "dev_grid": [
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.06,
+      "trail": 0.1
+     },
+     "cagr": -0.0001,
+     "max_drawdown": -0.46,
+     "sharpe": -0.105,
+     "trades": 253
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.06,
+      "trail": 0.15
+     },
+     "cagr": 0.0182,
+     "max_drawdown": -0.5021,
+     "sharpe": 0.0495,
+     "trades": 189
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.06,
+      "trail": 0.2
+     },
+     "cagr": 0.063,
+     "max_drawdown": -0.4095,
+     "sharpe": 0.3442,
+     "trades": 150
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.06,
+      "trail": 0.25
+     },
+     "cagr": 0.0447,
+     "max_drawdown": -0.5256,
+     "sharpe": 0.2273,
+     "trades": 168
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.08,
+      "trail": 0.1
+     },
+     "cagr": -0.0103,
+     "max_drawdown": -0.4535,
+     "sharpe": -0.1776,
+     "trades": 257
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.08,
+      "trail": 0.15
+     },
+     "cagr": 0.0445,
+     "max_drawdown": -0.4329,
+     "sharpe": 0.2324,
+     "trades": 188
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.08,
+      "trail": 0.2
+     },
+     "cagr": 0.0629,
+     "max_drawdown": -0.4355,
+     "sharpe": 0.3391,
+     "trades": 143
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.08,
+      "trail": 0.25
+     },
+     "cagr": 0.0722,
+     "max_drawdown": -0.4547,
+     "sharpe": 0.3885,
+     "trades": 150
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.1,
+      "trail": 0.1
+     },
+     "cagr": -0.0002,
+     "max_drawdown": -0.4482,
+     "sharpe": -0.1124,
+     "trades": 279
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.1,
+      "trail": 0.15
+     },
+     "cagr": 0.0282,
+     "max_drawdown": -0.417,
+     "sharpe": 0.1204,
+     "trades": 192
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.1,
+      "trail": 0.2
+     },
+     "cagr": 0.0715,
+     "max_drawdown": -0.4414,
+     "sharpe": 0.3968,
+     "trades": 144
+    },
+    {
+     "p": {
+      "vol_mult": 2.5,
+      "init_stop": 0.1,
+      "trail": 0.25
+     },
+     "cagr": 0.0679,
+     "max_drawdown": -0.4587,
+     "sharpe": 0.3699,
+     "trades": 129
+    }
+   ],
+   "val_default": {
+    "total_return": 0.7447,
+    "cagr": 0.0573,
+    "max_drawdown": -0.2126,
+    "sharpe": 0.4084,
+    "sortino": 0.5367,
+    "trades": 173,
+    "rebalances": 0,
+    "win_rate": 0.3584,
+    "profit_factor": 1.4947,
+    "expectancy_r": 0.384,
+    "avg_exposure": 0.9241,
+    "fees_usd": 327.4645,
+    "avg_days_held": 112.0405,
+    "same_day_stops": 2,
+    "top5_share_of_profit": 1.0179,
+    "best_trade_ret": 1.3282,
+    "worst_trade_ret": -0.1172
+   },
+   "val_stress": {
+    "total_return": 0.7058,
+    "cagr": 0.0549,
+    "max_drawdown": -0.2155,
+    "sharpe": 0.3926,
+    "sortino": 0.5157,
+    "trades": 174,
+    "rebalances": 0,
+    "win_rate": 0.3506,
+    "profit_factor": 1.4664,
+    "expectancy_r": 0.391,
+    "avg_exposure": 0.9244,
+    "fees_usd": 647.1674,
+    "avg_days_held": 113.7931,
+    "same_day_stops": 2,
+    "top5_share_of_profit": 1.0684,
+    "best_trade_ret": 1.3277,
+    "worst_trade_ret": -0.1173
+   },
+   "mkt_filter": {
+    "val_with_filter": {
+     "total_return": 1.169,
+     "cagr": 0.0806,
+     "max_drawdown": -0.1932,
+     "sharpe": 0.5955,
+     "sortino": 0.7711,
+     "trades": 123,
+     "rebalances": 0,
+     "win_rate": 0.374,
+     "profit_factor": 1.9426,
+     "expectancy_r": 0.7523,
+     "avg_exposure": 0.8864,
+     "fees_usd": 277.3912,
+     "avg_days_held": 132.1707,
+     "same_day_stops": 1,
+     "top5_share_of_profit": 0.7263,
+     "best_trade_ret": 1.3282,
+     "worst_trade_ret": -0.1172
+    },
+    "val_with_filter_stress": {
+     "total_return": 1.1172,
+     "cagr": 0.078,
+     "max_drawdown": -0.1952,
+     "sharpe": 0.5789,
+     "sortino": 0.7505,
+     "trades": 127,
+     "rebalances": 0,
+     "win_rate": 0.3858,
+     "profit_factor": 1.8752,
+     "expectancy_r": 0.8628,
+     "avg_exposure": 0.8858,
+     "fees_usd": 559.1361,
+     "avg_days_held": 134.0709,
+     "same_day_stops": 1,
+     "top5_share_of_profit": 0.7556,
+     "best_trade_ret": 1.3277,
+     "worst_trade_ret": -0.1173
+    },
+    "adopted": true
+   },
+   "risk_sweep_dev_val": {
+    "0.0075": {
+     "total_return": 3.6569,
+     "cagr": 0.0692,
+     "max_drawdown": -0.186,
+     "sharpe": 0.5221,
+     "sortino": 0.6281,
+     "trades": 482,
+     "rebalances": 0,
+     "win_rate": 0.4046,
+     "profit_factor": 1.7993,
+     "expectancy_r": 0.7207,
+     "avg_exposure": 0.6862,
+     "fees_usd": 950.3274,
+     "avg_days_held": 134.973,
+     "same_day_stops": 3,
+     "top5_share_of_profit": 0.4069,
+     "best_trade_ret": 1.8202,
+     "worst_trade_ret": -0.3368
+    },
+    "0.01": {
+     "total_return": 3.3603,
+     "cagr": 0.0661,
+     "max_drawdown": -0.1986,
+     "sharpe": 0.4864,
+     "sortino": 0.5918,
+     "trades": 382,
+     "rebalances": 0,
+     "win_rate": 0.4005,
+     "profit_factor": 1.7298,
+     "expectancy_r": 0.7044,
+     "avg_exposure": 0.6972,
+     "fees_usd": 940.9562,
+     "avg_days_held": 133.8325,
+     "same_day_stops": 3,
+     "top5_share_of_profit": 0.5552,
+     "best_trade_ret": 1.8202,
+     "worst_trade_ret": -0.1577
+    },
+    "0.015": {
+     "total_return": 4.0484,
+     "cagr": 0.073,
+     "max_drawdown": -0.2424,
+     "sharpe": 0.5101,
+     "sortino": 0.6293,
+     "trades": 280,
+     "rebalances": 0,
+     "win_rate": 0.4214,
+     "profit_factor": 1.8475,
+     "expectancy_r": 0.8275,
+     "avg_exposure": 0.7175,
+     "fees_usd": 1044.01,
+     "avg_days_held": 140.125,
+     "same_day_stops": 2,
+     "top5_share_of_profit": 0.6263,
+     "best_trade_ret": 1.8202,
+     "worst_trade_ret": -0.1495
+    },
+    "0.02": {
+     "total_return": 3.974,
+     "cagr": 0.0723,
+     "max_drawdown": -0.249,
+     "sharpe": 0.4954,
+     "sortino": 0.6129,
+     "trades": 262,
+     "rebalances": 0,
+     "win_rate": 0.416,
+     "profit_factor": 1.8322,
+     "expectancy_r": 0.7895,
+     "avg_exposure": 0.7208,
+     "fees_usd": 1051.4173,
+     "avg_days_held": 138.9313,
+     "same_day_stops": 2,
+     "top5_share_of_profit": 0.6811,
+     "best_trade_ret": 1.8202,
+     "worst_trade_ret": -0.1495
+    }
+   },
+   "holdout_result": {
+    "params": {
+     "vol_mult": 2.5,
+     "init_stop": 0.08,
+     "trail": 0.15,
+     "mkt_filter": true
+    },
+    "base": {
+     "total_return": 0.1439,
+     "cagr": 0.0349,
+     "max_drawdown": -0.1675,
+     "sharpe": 0.0021,
+     "sortino": 0.0029,
+     "trades": 82,
+     "rebalances": 0,
+     "win_rate": 0.3171,
+     "profit_factor": 1.2043,
+     "expectancy_r": 0.2811,
+     "avg_exposure": 0.9062,
+     "fees_usd": 121.2515,
+     "avg_days_held": 75.2927,
+     "same_day_stops": 2,
+     "top5_share_of_profit": 3.6393,
+     "best_trade_ret": 0.8913,
+     "worst_trade_ret": -0.0849
+    },
+    "stress_2x": {
+     "total_return": 0.1306,
+     "cagr": 0.0318,
+     "max_drawdown": -0.1734,
+     "sharpe": -0.0186,
+     "sortino": -0.0252,
+     "trades": 82,
+     "rebalances": 0,
+     "win_rate": 0.3171,
+     "profit_factor": 1.1812,
+     "expectancy_r": 0.2645,
+     "avg_exposure": 0.9064,
+     "fees_usd": 240.8429,
+     "avg_days_held": 75.2927,
+     "same_day_stops": 2,
+     "top5_share_of_profit": 4.0367,
+     "best_trade_ret": 0.8913,
+     "worst_trade_ret": -0.085
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 0.9277,
+      "cagr": 0.1824,
+      "max_drawdown": -0.1749,
+      "sharpe": 0.9367,
+      "sortino": 1.2678,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.9299,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": false,
+     "max_dd_ge_-30%": true,
+     "enough_evidence": true
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": true,
+     "dev_pbo_lt_0.5": false
+    },
+    "verdict": "REJECT",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.11397296021799841,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.08061222773012822
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.38151715731235525
+     }
+    },
+    "exit_reasons": {
+     "stop": 40,
+     "trail_stop": 34,
+     "end_of_test": 8
+    },
+    "top_trades": [
+     {
+      "ticker": "BRO",
+      "entry_date": "2023-04-24 00:00:00",
+      "exit_date": "2025-04-29 00:00:00",
+      "ret": 0.7431471492104913,
+      "pnl": 1295.6519236777353
+     },
+     {
+      "ticker": "APH",
+      "entry_date": "2025-06-02 00:00:00",
+      "exit_date": "2026-01-28 00:00:00",
+      "ret": 0.5824170586655506,
+      "pnl": 1287.7963893874712
+     },
+     {
+      "ticker": "AXON",
+      "entry_date": "2024-08-09 00:00:00",
+      "exit_date": "2025-01-06 00:00:00",
+      "ret": 0.5961114600488673,
+      "pnl": 896.9717062818186
+     },
+     {
+      "ticker": "FDX",
+      "entry_date": "2025-12-19 00:00:00",
+      "exit_date": "2026-09-24 00:00:00",
+      "ret": 0.3259645292429332,
+      "pnl": 571.0756769778505
+     },
+     {
+      "ticker": "LLY",
+      "entry_date": "2023-05-04 00:00:00",
+      "exit_date": "2024-07-25 00:00:00",
+      "ret": 0.8913381037072825,
+      "pnl": 538.3404178769256
+     }
+    ],
+    "stats": {
+     "expectancy_r_ci90": [
+      -0.11664268733971517,
+      0.7212102944231145
+     ],
+     "mc_drawdown": {
+      "p50": -0.1609101388952029,
+      "p95": -0.24930421154783503
+     },
+     "sharpe_ci90": [
+      -0.6883841419751494,
+      0.7512576323652935
+     ],
+     "deflated_sharpe_prob": 0.11165617883712942,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 5.2156,
+     "cagr": 0.0702,
+     "max_drawdown": -0.2424,
+     "sharpe": 0.4465,
+     "sortino": 0.5576,
+     "trades": 383,
+     "rebalances": 0,
+     "win_rate": 0.3969,
+     "profit_factor": 1.6378,
+     "expectancy_r": 0.6886,
+     "avg_exposure": 0.7443,
+     "fees_usd": 1669.2915,
+     "avg_days_held": 122.8538,
+     "same_day_stops": 4,
+     "top5_share_of_profit": 0.7058,
+     "best_trade_ret": 1.8202,
+     "worst_trade_ret": -0.1495
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": -0.0213,
+      "strategy_worst": -0.0999
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.1243,
+      "strategy_worst": -0.1577
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1595,
+      "strategy_worst": -0.1605
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.1221,
+      "strategy_worst": -0.1221
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.0385,
+      "strategy_worst": -0.1316
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.0614,
+      "strategy_worst": -0.0794
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.16363011229708024
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.13505893207268294
+     }
+    }
+   }
+  },
+  "leader_bo_v1": {
+   "dev_default": {
+    "total_return": 0.1149,
+    "cagr": 0.0084,
+    "max_drawdown": -0.3684,
+    "sharpe": -0.0028,
+    "sortino": -0.0037,
+    "trades": 543,
+    "rebalances": 0,
+    "win_rate": 0.3683,
+    "profit_factor": 1.0084,
+    "expectancy_r": 0.0632,
+    "avg_exposure": 0.7535,
+    "fees_usd": 828.9461,
+    "avg_days_held": 34.5267,
+    "same_day_stops": 3,
+    "top5_share_of_profit": 18.5894,
+    "best_trade_ret": 0.7015,
+    "worst_trade_ret": -0.1529
+   },
+   "dev_grid_pbo": 0.38571428571428573,
+   "dev_grid": [
+    {
+     "p": {
+      "init_stop": 0.06,
+      "trail": 0.15
+     },
+     "cagr": 0.01,
+     "max_drawdown": -0.3873,
+     "sharpe": 0.0076,
+     "trades": 493
+    },
+    {
+     "p": {
+      "init_stop": 0.06,
+      "trail": 0.2
+     },
+     "cagr": 0.0183,
+     "max_drawdown": -0.3603,
+     "sharpe": 0.0617,
+     "trades": 495
+    },
+    {
+     "p": {
+      "init_stop": 0.06,
+      "trail": 0.25
+     },
+     "cagr": 0.0182,
+     "max_drawdown": -0.3605,
+     "sharpe": 0.0612,
+     "trades": 496
+    },
+    {
+     "p": {
+      "init_stop": 0.08,
+      "trail": 0.15
+     },
+     "cagr": 0.0063,
+     "max_drawdown": -0.3508,
+     "sharpe": -0.0194,
+     "trades": 542
+    },
+    {
+     "p": {
+      "init_stop": 0.08,
+      "trail": 0.2
+     },
+     "cagr": 0.0084,
+     "max_drawdown": -0.3684,
+     "sharpe": -0.0028,
+     "trades": 543
+    },
+    {
+     "p": {
+      "init_stop": 0.08,
+      "trail": 0.25
+     },
+     "cagr": 0.0074,
+     "max_drawdown": -0.3734,
+     "sharpe": -0.0092,
+     "trades": 544
+    },
+    {
+     "p": {
+      "init_stop": 0.1,
+      "trail": 0.15
+     },
+     "cagr": 0.02,
+     "max_drawdown": -0.3362,
+     "sharpe": 0.0677,
+     "trades": 607
+    },
+    {
+     "p": {
+      "init_stop": 0.1,
+      "trail": 0.2
+     },
+     "cagr": 0.0254,
+     "max_drawdown": -0.3324,
+     "sharpe": 0.1044,
+     "trades": 598
+    },
+    {
+     "p": {
+      "init_stop": 0.1,
+      "trail": 0.25
+     },
+     "cagr": 0.0251,
+     "max_drawdown": -0.3324,
+     "sharpe": 0.102,
+     "trades": 598
+    }
+   ],
+   "val_default": {
+    "total_return": -0.3248,
+    "cagr": -0.0386,
+    "max_drawdown": -0.4702,
+    "sharpe": -0.2158,
+    "sortino": -0.2734,
+    "trades": 484,
+    "rebalances": 0,
+    "win_rate": 0.3657,
+    "profit_factor": 0.8386,
+    "expectancy_r": -0.0425,
+    "avg_exposure": 0.9023,
+    "fees_usd": 612.7964,
+    "avg_days_held": 34.9463,
+    "same_day_stops": 5,
+    "top5_share_of_profit": null,
+    "best_trade_ret": 0.4476,
+    "worst_trade_ret": -0.1216
+   },
+   "val_stress": {
+    "total_return": -0.3787,
+    "cagr": -0.0465,
+    "max_drawdown": -0.4989,
+    "sharpe": -0.2684,
+    "sortino": -0.3399,
+    "trades": 496,
+    "rebalances": 0,
+    "win_rate": 0.371,
+    "profit_factor": 0.8075,
+    "expectancy_r": -0.0467,
+    "avg_exposure": 0.9022,
+    "fees_usd": 1170.1479,
+    "avg_days_held": 35.0927,
+    "same_day_stops": 5,
+    "top5_share_of_profit": null,
+    "best_trade_ret": 0.4474,
+    "worst_trade_ret": -0.1217
+   },
+   "mkt_filter": {
+    "val_with_filter": {
+     "total_return": -0.1579,
+     "cagr": -0.0171,
+     "max_drawdown": -0.3965,
+     "sharpe": -0.0995,
+     "sortino": -0.1251,
+     "trades": 434,
+     "rebalances": 0,
+     "win_rate": 0.3733,
+     "profit_factor": 0.9033,
+     "expectancy_r": -0.0392,
+     "avg_exposure": 0.8159,
+     "fees_usd": 600.4408,
+     "avg_days_held": 34.7857,
+     "same_day_stops": 2,
+     "top5_share_of_profit": null,
+     "best_trade_ret": 0.5143,
+     "worst_trade_ret": -0.1216
+    },
+    "val_with_filter_stress": {
+     "total_return": -0.2232,
+     "cagr": -0.025,
+     "max_drawdown": -0.4176,
+     "sharpe": -0.1555,
+     "sortino": -0.1958,
+     "trades": 443,
+     "rebalances": 0,
+     "win_rate": 0.3747,
+     "profit_factor": 0.866,
+     "expectancy_r": -0.0468,
+     "avg_exposure": 0.8159,
+     "fees_usd": 1154.3626,
+     "avg_days_held": 34.8397,
+     "same_day_stops": 2,
+     "top5_share_of_profit": null,
+     "best_trade_ret": 0.5141,
+     "worst_trade_ret": -0.1217
+    },
+    "adopted": true
+   },
+   "risk_sweep_dev_val": {
+    "0.0075": {
+     "total_return": 1.1341,
+     "cagr": 0.0335,
+     "max_drawdown": -0.3247,
+     "sharpe": 0.2082,
+     "sortino": 0.2459,
+     "trades": 1360,
+     "rebalances": 0,
+     "win_rate": 0.4051,
+     "profit_factor": 1.1521,
+     "expectancy_r": 0.0909,
+     "avg_exposure": 0.6558,
+     "fees_usd": 1921.0316,
+     "avg_days_held": 37.7007,
+     "same_day_stops": 3,
+     "top5_share_of_profit": 0.4747,
+     "best_trade_ret": 0.9231,
+     "worst_trade_ret": -0.1529
+    },
+    "0.01": {
+     "total_return": 1.2571,
+     "cagr": 0.036,
+     "max_drawdown": -0.367,
+     "sharpe": 0.2229,
+     "sortino": 0.2652,
+     "trades": 1110,
+     "rebalances": 0,
+     "win_rate": 0.409,
+     "profit_factor": 1.1671,
+     "expectancy_r": 0.1107,
+     "avg_exposure": 0.6685,
+     "fees_usd": 1997.3324,
+     "avg_days_held": 37.5928,
+     "same_day_stops": 1,
+     "top5_share_of_profit": 0.5676,
+     "best_trade_ret": 0.7499,
+     "worst_trade_ret": -0.1221
+    },
+    "0.015": {
+     "total_return": 0.5394,
+     "cagr": 0.0189,
+     "max_drawdown": -0.3451,
+     "sharpe": 0.096,
+     "sortino": 0.1156,
+     "trades": 876,
+     "rebalances": 0,
+     "win_rate": 0.4007,
+     "profit_factor": 1.0639,
+     "expectancy_r": 0.0847,
+     "avg_exposure": 0.6842,
+     "fees_usd": 1732.9014,
+     "avg_days_held": 36.9795,
+     "same_day_stops": 2,
+     "top5_share_of_profit": 1.5749,
+     "best_trade_ret": 0.8405,
+     "worst_trade_ret": -0.128
+    },
+    "0.02": {
+     "total_return": 0.5034,
+     "cagr": 0.0179,
+     "max_drawdown": -0.4101,
+     "sharpe": 0.0898,
+     "sortino": 0.1083,
+     "trades": 790,
+     "rebalances": 0,
+     "win_rate": 0.3911,
+     "profit_factor": 1.0554,
+     "expectancy_r": 0.0562,
+     "avg_exposure": 0.6864,
+     "fees_usd": 1761.5234,
+     "avg_days_held": 36.7215,
+     "same_day_stops": 2,
+     "top5_share_of_profit": 1.9967,
+     "best_trade_ret": 0.6752,
+     "worst_trade_ret": -0.128
+    }
+   },
+   "holdout_result": {
+    "params": {
+     "init_stop": 0.08,
+     "trail": 0.2,
+     "mkt_filter": true
+    },
+    "base": {
+     "total_return": 0.4766,
+     "cagr": 0.1046,
+     "max_drawdown": -0.2633,
+     "sharpe": 0.3631,
+     "sortino": 0.5084,
+     "trades": 242,
+     "rebalances": 0,
+     "win_rate": 0.3884,
+     "profit_factor": 1.3741,
+     "expectancy_r": 0.1845,
+     "avg_exposure": 0.8881,
+     "fees_usd": 329.346,
+     "avg_days_held": 30.6736,
+     "same_day_stops": 4,
+     "top5_share_of_profit": 1.1266,
+     "best_trade_ret": 0.773,
+     "worst_trade_ret": -0.1392
+    },
+    "stress_2x": {
+     "total_return": 0.429,
+     "cagr": 0.0954,
+     "max_drawdown": -0.2667,
+     "sharpe": 0.3244,
+     "sortino": 0.4541,
+     "trades": 243,
+     "rebalances": 0,
+     "win_rate": 0.3827,
+     "profit_factor": 1.3344,
+     "expectancy_r": 0.1636,
+     "avg_exposure": 0.8882,
+     "fees_usd": 646.7733,
+     "avg_days_held": 30.5761,
+     "same_day_stops": 4,
+     "top5_share_of_profit": 1.2301,
+     "best_trade_ret": 0.7729,
+     "worst_trade_ret": -0.1392
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 0.9128,
+      "cagr": 0.18,
+      "max_drawdown": -0.1724,
+      "sharpe": 0.935,
+      "sortino": 1.2648,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.9158,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": false,
+     "max_dd_ge_-30%": true,
+     "enough_evidence": true
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": false,
+     "dev_pbo_lt_0.5": true
+    },
+    "verdict": "REJECT",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.3556987675659935,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.13791173873001927
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.22217186868471528
+     }
+    },
+    "exit_reasons": {
+     "signal": 136,
+     "stop": 62,
+     "risk_weekly_reduce": 18,
+     "trail_stop": 17,
+     "end_of_test": 8,
+     "risk_halt": 1
+    },
+    "top_trades": [
+     {
+      "ticker": "INTC",
+      "entry_date": "2026-04-09 00:00:00",
+      "exit_date": "2026-05-19 00:00:00",
+      "ret": 0.7730075375957224,
+      "pnl": 1918.9052286922802
+     },
+     {
+      "ticker": "WDC",
+      "entry_date": "2025-09-04 00:00:00",
+      "exit_date": "2025-11-20 00:00:00",
+      "ret": 0.6131552820249229,
+      "pnl": 1066.448010718217
+     },
+     {
+      "ticker": "NVDA",
+      "entry_date": "2024-01-09 00:00:00",
+      "exit_date": "2024-04-19 00:00:00",
+      "ret": 0.45043065292957074,
+      "pnl": 855.485481679258
+     },
+     {
+      "ticker": "AMD",
+      "entry_date": "2023-12-08 00:00:00",
+      "exit_date": "2024-03-26 00:00:00",
+      "ret": 0.38593934846879985,
+      "pnl": 691.1002577475631
+     },
+     {
+      "ticker": "GLW",
+      "entry_date": "2025-07-30 00:00:00",
+      "exit_date": "2025-11-14 00:00:00",
+      "ret": 0.3146211916661543,
+      "pnl": 592.3405164432709
+     }
+    ],
+    "stats": {
+     "expectancy_r_ci90": [
+      0.019005701134621494,
+      0.3510505841829745
+     ],
+     "mc_drawdown": {
+      "p50": -0.14545530074923269,
+      "p95": -0.24444529893595307
+     },
+     "sharpe_ci90": [
+      -0.47361052501786843,
+      1.133168605963286
+     ],
+     "deflated_sharpe_prob": 0.30710457489839615,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 1.4877,
+     "cagr": 0.0344,
+     "max_drawdown": -0.3593,
+     "sharpe": 0.172,
+     "sortino": 0.2126,
+     "trades": 1128,
+     "rebalances": 0,
+     "win_rate": 0.391,
+     "profit_factor": 1.176,
+     "expectancy_r": 0.0886,
+     "avg_exposure": 0.7162,
+     "fees_usd": 2226.4658,
+     "avg_days_held": 35.5691,
+     "same_day_stops": 5,
+     "top5_share_of_profit": 0.6684,
+     "best_trade_ret": 0.8405,
+     "worst_trade_ret": -0.1392
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": 0.0322,
+      "strategy_worst": -0.0879
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.0959,
+      "strategy_worst": -0.1506
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1282,
+      "strategy_worst": -0.1405
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.1604,
+      "strategy_worst": -0.1604
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.0898,
+      "strategy_worst": -0.1626
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.115,
+      "strategy_worst": -0.1151
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.10987893101631618
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.13538419441710015
+     }
+    }
+   }
+  },
+  "gap_go_v1": {
+   "dev_default": {
+    "total_return": 0.3743,
+    "cagr": 0.0248,
+    "max_drawdown": -0.3362,
+    "sharpe": 0.0917,
+    "sortino": 0.1127,
+    "trades": 254,
+    "rebalances": 0,
+    "win_rate": 0.3031,
+    "profit_factor": 1.0601,
+    "expectancy_r": 0.1,
+    "avg_exposure": 0.3806,
+    "fees_usd": 620.8721,
+    "avg_days_held": 25.5709,
+    "same_day_stops": 24,
+    "top5_share_of_profit": 3.7677,
+    "best_trade_ret": 0.5469,
+    "worst_trade_ret": -0.2051
+   },
+   "dev_grid_pbo": 0.5857142857142857,
+   "dev_grid": [
+    {
+     "p": {
+      "gap": 0.04,
+      "vol_mult": 3.0,
+      "trail": 0.1
+     },
+     "cagr": 0.0073,
+     "max_drawdown": -0.4081,
+     "sharpe": -0.0584,
+     "trades": 320
+    },
+    {
+     "p": {
+      "gap": 0.04,
+      "vol_mult": 3.0,
+      "trail": 0.15
+     },
+     "cagr": 0.0251,
+     "max_drawdown": -0.3762,
+     "sharpe": 0.097,
+     "trades": 313
+    },
+    {
+     "p": {
+      "gap": 0.04,
+      "vol_mult": 3.0,
+      "trail": 0.2
+     },
+     "cagr": 0.0319,
+     "max_drawdown": -0.3981,
+     "sharpe": 0.1464,
+     "trades": 312
+    },
+    {
+     "p": {
+      "gap": 0.06,
+      "vol_mult": 3.0,
+      "trail": 0.1
+     },
+     "cagr": 0.0222,
+     "max_drawdown": -0.2561,
+     "sharpe": 0.0606,
+     "trades": 210
+    },
+    {
+     "p": {
+      "gap": 0.06,
+      "vol_mult": 3.0,
+      "trail": 0.15
+     },
+     "cagr": 0.032,
+     "max_drawdown": -0.2814,
+     "sharpe": 0.1529,
+     "trades": 206
+    },
+    {
+     "p": {
+      "gap": 0.06,
+      "vol_mult": 3.0,
+      "trail": 0.2
+     },
+     "cagr": 0.0425,
+     "max_drawdown": -0.2867,
+     "sharpe": 0.2366,
+     "trades": 204
+    },
+    {
+     "p": {
+      "gap": 0.08,
+      "vol_mult": 3.0,
+      "trail": 0.1
+     },
+     "cagr": 0.0225,
+     "max_drawdown": -0.1594,
+     "sharpe": 0.0575,
+     "trades": 124
+    },
+    {
+     "p": {
+      "gap": 0.08,
+      "vol_mult": 3.0,
+      "trail": 0.15
+     },
+     "cagr": 0.0247,
+     "max_drawdown": -0.1944,
+     "sharpe": 0.0858,
+     "trades": 124
+    },
+    {
+     "p": {
+      "gap": 0.08,
+      "vol_mult": 3.0,
+      "trail": 0.2
+     },
+     "cagr": 0.0252,
+     "max_drawdown": -0.2331,
+     "sharpe": 0.0916,
+     "trades": 124
+    }
+   ],
+   "val_default": {
+    "total_return": 0.7183,
+    "cagr": 0.0557,
+    "max_drawdown": -0.1832,
+    "sharpe": 0.4432,
+    "sortino": 0.5952,
+    "trades": 272,
+    "rebalances": 0,
+    "win_rate": 0.3456,
+    "profit_factor": 1.2892,
+    "expectancy_r": 0.2395,
+    "avg_exposure": 0.5829,
+    "fees_usd": 712.0057,
+    "avg_days_held": 29.3603,
+    "same_day_stops": 20,
+    "top5_share_of_profit": 0.9396,
+    "best_trade_ret": 0.7317,
+    "worst_trade_ret": -0.1388
+   },
+   "val_stress": {
+    "total_return": 0.6172,
+    "cagr": 0.0493,
+    "max_drawdown": -0.1933,
+    "sharpe": 0.3931,
+    "sortino": 0.5272,
+    "trades": 271,
+    "rebalances": 0,
+    "win_rate": 0.3469,
+    "profit_factor": 1.2489,
+    "expectancy_r": 0.2101,
+    "avg_exposure": 0.5831,
+    "fees_usd": 1378.3235,
+    "avg_days_held": 29.4649,
+    "same_day_stops": 20,
+    "top5_share_of_profit": 1.0629,
+    "best_trade_ret": 0.7308,
+    "worst_trade_ret": -0.139
+   },
+   "mkt_filter": {
+    "val_with_filter": {
+     "total_return": 0.833,
+     "cagr": 0.0625,
+     "max_drawdown": -0.1686,
+     "sharpe": 0.5519,
+     "sortino": 0.6954,
+     "trades": 219,
+     "rebalances": 0,
+     "win_rate": 0.3607,
+     "profit_factor": 1.4493,
+     "expectancy_r": 0.3091,
+     "avg_exposure": 0.4979,
+     "fees_usd": 580.5819,
+     "avg_days_held": 31.3379,
+     "same_day_stops": 14,
+     "top5_share_of_profit": 0.7802,
+     "best_trade_ret": 0.7317,
+     "worst_trade_ret": -0.1241
+    },
+    "val_with_filter_stress": {
+     "total_return": 0.7465,
+     "cagr": 0.0574,
+     "max_drawdown": -0.1739,
+     "sharpe": 0.5063,
+     "sortino": 0.6375,
+     "trades": 218,
+     "rebalances": 0,
+     "win_rate": 0.3624,
+     "profit_factor": 1.4002,
+     "expectancy_r": 0.279,
+     "avg_exposure": 0.498,
+     "fees_usd": 1130.9642,
+     "avg_days_held": 31.4771,
+     "same_day_stops": 14,
+     "top5_share_of_profit": 0.8511,
+     "best_trade_ret": 0.7308,
+     "worst_trade_ret": -0.1243
+    },
+    "adopted": true
+   },
+   "risk_sweep_dev_val": {
+    "0.0075": {
+     "total_return": 1.4625,
+     "cagr": 0.04,
+     "max_drawdown": -0.1192,
+     "sharpe": 0.3516,
+     "sortino": 0.4143,
+     "trades": 404,
+     "rebalances": 0,
+     "win_rate": 0.3441,
+     "profit_factor": 1.3813,
+     "expectancy_r": 0.2698,
+     "avg_exposure": 0.3127,
+     "fees_usd": 1041.2234,
+     "avg_days_held": 30.4554,
+     "same_day_stops": 26,
+     "top5_share_of_profit": 0.534,
+     "best_trade_ret": 0.7318,
+     "worst_trade_ret": -0.153
+    },
+    "0.01": {
+     "total_return": 1.6081,
+     "cagr": 0.0426,
+     "max_drawdown": -0.1348,
+     "sharpe": 0.3486,
+     "sortino": 0.4113,
+     "trades": 393,
+     "rebalances": 0,
+     "win_rate": 0.3435,
+     "profit_factor": 1.3677,
+     "expectancy_r": 0.2699,
+     "avg_exposure": 0.343,
+     "fees_usd": 1176.7771,
+     "avg_days_held": 30.2952,
+     "same_day_stops": 25,
+     "top5_share_of_profit": 0.5765,
+     "best_trade_ret": 0.7317,
+     "worst_trade_ret": -0.153
+    },
+    "0.015": {
+     "total_return": 1.8856,
+     "cagr": 0.0472,
+     "max_drawdown": -0.1689,
+     "sharpe": 0.3694,
+     "sortino": 0.437,
+     "trades": 379,
+     "rebalances": 0,
+     "win_rate": 0.3377,
+     "profit_factor": 1.3777,
+     "expectancy_r": 0.2634,
+     "avg_exposure": 0.3654,
+     "fees_usd": 1343.1215,
+     "avg_days_held": 30.0422,
+     "same_day_stops": 24,
+     "top5_share_of_profit": 0.6414,
+     "best_trade_ret": 0.7314,
+     "worst_trade_ret": -0.153
+    },
+    "0.02": {
+     "total_return": 1.8707,
+     "cagr": 0.0469,
+     "max_drawdown": -0.1809,
+     "sharpe": 0.3603,
+     "sortino": 0.4258,
+     "trades": 370,
+     "rebalances": 0,
+     "win_rate": 0.3378,
+     "profit_factor": 1.3641,
+     "expectancy_r": 0.2685,
+     "avg_exposure": 0.3708,
+     "fees_usd": 1365.2967,
+     "avg_days_held": 30.0189,
+     "same_day_stops": 23,
+     "top5_share_of_profit": 0.6526,
+     "best_trade_ret": 0.7314,
+     "worst_trade_ret": -0.153
+    }
+   },
+   "holdout_result": {
+    "params": {
+     "gap": 0.05,
+     "vol_mult": 3.0,
+     "trail": 0.15,
+     "mkt_filter": true
+    },
+    "base": {
+     "total_return": 0.0516,
+     "cagr": 0.0129,
+     "max_drawdown": -0.2174,
+     "sharpe": -0.1354,
+     "sortino": -0.1912,
+     "trades": 130,
+     "rebalances": 0,
+     "win_rate": 0.2846,
+     "profit_factor": 0.9877,
+     "expectancy_r": -0.106,
+     "avg_exposure": 0.6393,
+     "fees_usd": 218.5296,
+     "avg_days_held": 27.5846,
+     "same_day_stops": 11,
+     "top5_share_of_profit": null,
+     "best_trade_ret": 0.642,
+     "worst_trade_ret": -0.1215
+    },
+    "stress_2x": {
+     "total_return": 0.0256,
+     "cagr": 0.0065,
+     "max_drawdown": -0.2228,
+     "sharpe": -0.1778,
+     "sortino": -0.2507,
+     "trades": 130,
+     "rebalances": 0,
+     "win_rate": 0.2846,
+     "profit_factor": 0.9572,
+     "expectancy_r": -0.1219,
+     "avg_exposure": 0.6395,
+     "fees_usd": 431.4159,
+     "avg_days_held": 27.5846,
+     "same_day_stops": 11,
+     "top5_share_of_profit": null,
+     "best_trade_ret": 0.6418,
+     "worst_trade_ret": -0.1229
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 0.7091,
+      "cagr": 0.1466,
+      "max_drawdown": -0.1341,
+      "sharpe": 0.9096,
+      "sortino": 1.2205,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.708,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": false,
+     "max_dd_ge_-30%": true,
+     "enough_evidence": true
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": true,
+     "dev_pbo_lt_0.5": false
+    },
+    "verdict": "REJECT",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.0479241827164123,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.034530511312551804
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.21240740887943022
+     }
+    },
+    "exit_reasons": {
+     "stop": 69,
+     "time": 28,
+     "trail_stop": 26,
+     "end_of_test": 7
+    },
+    "top_trades": [
+     {
+      "ticker": "ORCL",
+      "entry_date": "2025-06-13 00:00:00",
+      "exit_date": "2025-09-11 00:00:00",
+      "ret": 0.6420145178597547,
+      "pnl": 1173.4311664186137
+     },
+     {
+      "ticker": "GLW",
+      "entry_date": "2025-07-30 00:00:00",
+      "exit_date": "2025-10-24 00:00:00",
+      "ret": 0.41332381695129383,
+      "pnl": 787.3387622347785
+     },
+     {
+      "ticker": "EXPE",
+      "entry_date": "2023-11-06 00:00:00",
+      "exit_date": "2024-02-05 00:00:00",
+      "ret": 0.3174153556401689,
+      "pnl": 517.661516333474
+     },
+     {
+      "ticker": "TT",
+      "entry_date": "2023-11-02 00:00:00",
+      "exit_date": "2024-02-01 00:00:00",
+      "ret": 0.2499625525826612,
+      "pnl": 448.2547467445841
+     },
+     {
+      "ticker": "HAL",
+      "entry_date": "2025-10-22 00:00:00",
+      "exit_date": "2026-01-21 00:00:00",
+      "ret": 0.24863313251057195,
+      "pnl": 424.4905502055831
+     }
+    ],
+    "stats": {
+     "expectancy_r_ci90": [
+      -0.3259182668008826,
+      0.1373830973208574
+     ],
+     "mc_drawdown": {
+      "p50": -0.19951852585071667,
+      "p95": -0.29095891424586023
+     },
+     "sharpe_ci90": [
+      -0.9188223831637086,
+      0.6325190812109893
+     ],
+     "deflated_sharpe_prob": 0.06854017682450518,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 2.0293,
+     "cagr": 0.042,
+     "max_drawdown": -0.2174,
+     "sharpe": 0.2589,
+     "sortino": 0.3126,
+     "trades": 513,
+     "rebalances": 0,
+     "win_rate": 0.3236,
+     "profit_factor": 1.2311,
+     "expectancy_r": 0.1633,
+     "avg_exposure": 0.4053,
+     "fees_usd": 1973.2216,
+     "avg_days_held": 29.4873,
+     "same_day_stops": 35,
+     "top5_share_of_profit": 0.8308,
+     "best_trade_ret": 0.7314,
+     "worst_trade_ret": -0.153
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": 0.081,
+      "strategy_worst": -0.0135
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": 0.0233,
+      "strategy_worst": -0.0358
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.0532,
+      "strategy_worst": -0.0593
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.0225,
+      "strategy_worst": -0.0226
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.0308,
+      "strategy_worst": -0.0814
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.061,
+      "strategy_worst": -0.0659
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.07165670708747718
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.029608058501376378
+     }
+    }
+   }
+  },
+  "xs_mom_v1": {
+   "dev_default": {
+    "total_return": 2.9575,
+    "cagr": 0.1117,
+    "max_drawdown": -0.2226,
+    "sharpe": 0.5897,
+    "sortino": 0.6858,
+    "trades": 0,
+    "rebalances": 96,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 0.5911,
+    "fees_usd": 0.0
+   },
+   "dev_grid_pbo": 0.9285714285714286,
+   "dev_grid": [
+    {
+     "p": {
+      "k": 10
+     },
+     "cagr": 0.1241,
+     "max_drawdown": -0.2532,
+     "sharpe": 0.6031,
+     "trades": 0
+    },
+    {
+     "p": {
+      "k": 20
+     },
+     "cagr": 0.1117,
+     "max_drawdown": -0.2226,
+     "sharpe": 0.5897,
+     "trades": 0
+    },
+    {
+     "p": {
+      "k": 40
+     },
+     "cagr": 0.0989,
+     "max_drawdown": -0.2336,
+     "sharpe": 0.57,
+     "trades": 0
+    }
+   ],
+   "val_default": {
+    "total_return": 0.6198,
+    "cagr": 0.0495,
+    "max_drawdown": -0.3311,
+    "sharpe": 0.3122,
+    "sortino": 0.3794,
+    "trades": 0,
+    "rebalances": 108,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 0.8338,
+    "fees_usd": 0.0
+   },
+   "val_stress": {
+    "total_return": 0.5538,
+    "cagr": 0.0451,
+    "max_drawdown": -0.3321,
+    "sharpe": 0.2897,
+    "sortino": 0.3523,
+    "trades": 0,
+    "rebalances": 108,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 0.8343,
+    "fees_usd": 0.0
+   },
+   "holdout_result": {
+    "params": {
+     "k": 20
+    },
+    "base": {
+     "total_return": 0.3133,
+     "cagr": 0.072,
+     "max_drawdown": -0.4734,
+     "sharpe": 0.2464,
+     "sortino": 0.2973,
+     "trades": 0,
+     "rebalances": 46,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 0.8946,
+     "fees_usd": 0.0
+    },
+    "stress_2x": {
+     "total_return": 0.2889,
+     "cagr": 0.0669,
+     "max_drawdown": -0.4741,
+     "sharpe": 0.2325,
+     "sortino": 0.2804,
+     "trades": 0,
+     "rebalances": 46,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 0.8951,
+     "fees_usd": 0.0
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 0.9182,
+      "cagr": 0.1809,
+      "max_drawdown": -0.1733,
+      "sharpe": 0.9356,
+      "sortino": 1.2659,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.9209,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": false,
+     "max_dd_ge_-30%": false,
+     "enough_evidence": true
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": true,
+     "dev_pbo_lt_0.5": false
+    },
+    "verdict": "REJECT",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.21689906852198582,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.14962178874575716
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.5333363758366589
+     }
+    },
+    "exit_reasons": null,
+    "top_trades": [],
+    "stats": {
+     "sharpe_ci90": [
+      -0.42517757610820306,
+      0.8992613259398224
+     ],
+     "deflated_sharpe_prob": 0.2318586990452418,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 7.5952,
+     "cagr": 0.0832,
+     "max_drawdown": -0.4735,
+     "sharpe": 0.395,
+     "sortino": 0.4566,
+     "trades": 0,
+     "rebalances": 251,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 0.7255,
+     "fees_usd": 0.0
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": 0.095,
+      "strategy_worst": -0.0368
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": 0.006,
+      "strategy_worst": -0.1123
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.3051,
+      "strategy_worst": -0.3112
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.1256,
+      "strategy_worst": -0.1411
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.1104,
+      "strategy_worst": -0.1359
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1663,
+      "strategy_worst": -0.199
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.20691346697993263
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.17750459970163057
+     }
+    }
+   }
+  },
+  "dual_mom_v1": {
+   "dev_default": {
+    "total_return": 2.0,
+    "cagr": 0.0882,
+    "max_drawdown": -0.201,
+    "sharpe": 0.5359,
+    "sortino": 0.652,
+    "trades": 0,
+    "rebalances": 9,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 0.7324,
+    "fees_usd": 0.0
+   },
+   "dev_grid_pbo": 0.05714285714285714,
+   "dev_grid": [
+    {
+     "p": {
+      "lookback": 6
+     },
+     "cagr": 0.1051,
+     "max_drawdown": -0.1756,
+     "sharpe": 0.6931,
+     "trades": 0
+    },
+    {
+     "p": {
+      "lookback": 9
+     },
+     "cagr": 0.0682,
+     "max_drawdown": -0.2664,
+     "sharpe": 0.4088,
+     "trades": 0
+    },
+    {
+     "p": {
+      "lookback": 12
+     },
+     "cagr": 0.0882,
+     "max_drawdown": -0.201,
+     "sharpe": 0.5359,
+     "trades": 0
+    }
+   ],
+   "val_default": {
+    "total_return": 0.7517,
+    "cagr": 0.0577,
+    "max_drawdown": -0.3372,
+    "sharpe": 0.3876,
+    "sortino": 0.4498,
+    "trades": 0,
+    "rebalances": 17,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 1.0005,
+    "fees_usd": 0.0
+   },
+   "val_stress": {
+    "total_return": 0.7228,
+    "cagr": 0.056,
+    "max_drawdown": -0.3372,
+    "sharpe": 0.377,
+    "sortino": 0.4375,
+    "trades": 0,
+    "rebalances": 17,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 1.001,
+    "fees_usd": 0.0
+   },
+   "holdout_result": {
+    "params": {
+     "lookback": 12
+    },
+    "base": {
+     "total_return": 0.5895,
+     "cagr": 0.1256,
+     "max_drawdown": -0.1876,
+     "sharpe": 0.5621,
+     "sortino": 0.7843,
+     "trades": 0,
+     "rebalances": 11,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0005,
+     "fees_usd": 0.0
+    },
+    "stress_2x": {
+     "total_return": 0.5731,
+     "cagr": 0.1226,
+     "max_drawdown": -0.1876,
+     "sharpe": 0.5445,
+     "sortino": 0.76,
+     "trades": 0,
+     "rebalances": 11,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.001,
+     "fees_usd": 0.0
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": false,
+     "max_dd_ge_-30%": true,
+     "enough_evidence": false
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": true,
+     "dev_pbo_lt_0.5": true
+    },
+    "verdict": "REJECT",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.43353419857779785,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.12060250248649629
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": 0.19276745534301165
+     }
+    },
+    "exit_reasons": null,
+    "top_trades": [],
+    "stats": {
+     "sharpe_ci90": [
+      -0.1544148854374193,
+      1.285928461275452
+     ],
+     "deflated_sharpe_prob": 0.4551847170675763,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 7.5709,
+     "cagr": 0.0831,
+     "max_drawdown": -0.3372,
+     "sharpe": 0.4861,
+     "sortino": 0.5887,
+     "trades": 0,
+     "rebalances": 36,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 0.8711,
+     "fees_usd": 0.0
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": 0.0333,
+      "strategy_worst": -0.0673
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.0293,
+      "strategy_worst": -0.1746
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1935,
+      "strategy_worst": -0.1935
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.3372,
+      "strategy_worst": -0.3372
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.1877,
+      "strategy_worst": -0.1948
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1876,
+      "strategy_worst": -0.1876
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.20654205563077643
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.17716623406420473
+     }
+    }
+   }
+  },
+  "idx_rsi2_v1": {
+   "dev_default": {
+    "total_return": 0.3966,
+    "cagr": 0.026,
+    "max_drawdown": -0.0398,
+    "sharpe": 0.2921,
+    "sortino": 0.3104,
+    "trades": 180,
+    "rebalances": 0,
+    "win_rate": 0.6556,
+    "profit_factor": 1.3147,
+    "expectancy_r": 0.0612,
+    "avg_exposure": 0.0311,
+    "fees_usd": 461.5312,
+    "avg_days_held": 2.8222,
+    "same_day_stops": 4,
+    "top5_share_of_profit": 0.5674,
+    "best_trade_ret": 0.0471,
+    "worst_trade_ret": -0.0524
+   },
+   "dev_grid_pbo": 0.04285714285714286,
+   "dev_grid": [
+    {
+     "p": {
+      "thr": 5
+     },
+     "cagr": 0.0227,
+     "max_drawdown": -0.0461,
+     "sharpe": 0.148,
+     "trades": 88
+    },
+    {
+     "p": {
+      "thr": 10
+     },
+     "cagr": 0.026,
+     "max_drawdown": -0.0398,
+     "sharpe": 0.2921,
+     "trades": 180
+    },
+    {
+     "p": {
+      "thr": 15
+     },
+     "cagr": 0.026,
+     "max_drawdown": -0.0452,
+     "sharpe": 0.2494,
+     "trades": 251
+    }
+   ],
+   "val_default": {
+    "total_return": 0.1302,
+    "cagr": 0.0123,
+    "max_drawdown": -0.0296,
+    "sharpe": 0.2273,
+    "sortino": 0.2289,
+    "trades": 188,
+    "rebalances": 0,
+    "win_rate": 0.6223,
+    "profit_factor": 1.1718,
+    "expectancy_r": 0.0441,
+    "avg_exposure": 0.0375,
+    "fees_usd": 400.6402,
+    "avg_days_held": 2.5053,
+    "same_day_stops": 7,
+    "top5_share_of_profit": 1.0471,
+    "best_trade_ret": 0.093,
+    "worst_trade_ret": -0.0442
+   },
+   "val_stress": {
+    "total_return": 0.0881,
+    "cagr": 0.0085,
+    "max_drawdown": -0.033,
+    "sharpe": 0.048,
+    "sortino": 0.0477,
+    "trades": 188,
+    "rebalances": 0,
+    "win_rate": 0.6117,
+    "profit_factor": 1.0328,
+    "expectancy_r": 0.0011,
+    "avg_exposure": 0.0375,
+    "fees_usd": 786.1169,
+    "avg_days_held": 2.5053,
+    "same_day_stops": 7,
+    "top5_share_of_profit": 5.0773,
+    "best_trade_ret": 0.0929,
+    "worst_trade_ret": -0.0442
+   },
+   "holdout_result": {
+    "params": {
+     "thr": 10
+    },
+    "base": {
+     "total_return": 0.2476,
+     "cagr": 0.0581,
+     "max_drawdown": -0.0161,
+     "sharpe": 0.5338,
+     "sortino": 0.6311,
+     "trades": 94,
+     "rebalances": 0,
+     "win_rate": 0.6915,
+     "profit_factor": 1.5379,
+     "expectancy_r": 0.1145,
+     "avg_exposure": 0.0513,
+     "fees_usd": 215.5446,
+     "avg_days_held": 2.6915,
+     "same_day_stops": 0,
+     "top5_share_of_profit": 0.5332,
+     "best_trade_ret": 0.0318,
+     "worst_trade_ret": -0.0417
+    },
+    "stress_2x": {
+     "total_return": 0.2242,
+     "cagr": 0.053,
+     "max_drawdown": -0.0167,
+     "sharpe": 0.3222,
+     "sortino": 0.3736,
+     "trades": 94,
+     "rebalances": 0,
+     "win_rate": 0.6915,
+     "profit_factor": 1.331,
+     "expectancy_r": 0.074,
+     "avg_exposure": 0.0514,
+     "fees_usd": 426.9343,
+     "avg_days_held": 2.6915,
+     "same_day_stops": 0,
+     "top5_share_of_profit": 0.7915,
+     "best_trade_ret": 0.0318,
+     "worst_trade_ret": -0.0417
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 0.2317,
+      "cagr": 0.0546,
+      "max_drawdown": -0.0086,
+      "sharpe": 0.8265,
+      "sortino": 1.0791,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.07,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": true,
+     "max_dd_ge_-30%": true,
+     "enough_evidence": true
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": true,
+     "dev_pbo_lt_0.5": true
+    },
+    "verdict": "PAPER CANDIDATE",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.22733622967902867,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.06332575806308571
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -5.910268656417195e-05
+     }
+    },
+    "exit_reasons": {
+     "signal": 81,
+     "stop": 13
+    },
+    "top_trades": [
+     {
+      "ticker": "SPY",
+      "entry_date": "2024-11-01 00:00:00",
+      "exit_date": "2024-11-06 00:00:00",
+      "ret": 0.03129095500603052,
+      "pnl": 67.93104174972866
+     },
+     {
+      "ticker": "QQQ",
+      "entry_date": "2024-11-01 00:00:00",
+      "exit_date": "2024-11-06 00:00:00",
+      "ret": 0.031010513248884264,
+      "pnl": 67.30210762290251
+     },
+     {
+      "ticker": "QQQ",
+      "entry_date": "2024-12-20 00:00:00",
+      "exit_date": "2024-12-24 00:00:00",
+      "ret": 0.029838979717289993,
+      "pnl": 66.02959319358712
+     },
+     {
+      "ticker": "QQQ",
+      "entry_date": "2023-08-18 00:00:00",
+      "exit_date": "2023-08-22 00:00:00",
+      "ret": 0.03177286811697222,
+      "pnl": 63.53476415629721
+     },
+     {
+      "ticker": "QQQ",
+      "entry_date": "2026-07-30 00:00:00",
+      "exit_date": "2026-07-31 00:00:00",
+      "ret": 0.025703389110357078,
+      "pnl": 61.12301227986807
+     }
+    ],
+    "stats": {
+     "expectancy_r_ci90": [
+      0.021286738749111387,
+      0.20454459617168624
+     ],
+     "mc_drawdown": {
+      "p50": -0.02280168943667993,
+      "p95": -0.036552133861661985
+     },
+     "sharpe_ci90": [
+      -0.07649815126112683,
+      1.2562915557222778
+     ],
+     "deflated_sharpe_prob": 0.4331620963651134,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 0.9769,
+     "cagr": 0.0256,
+     "max_drawdown": -0.0398,
+     "sharpe": 0.3123,
+     "sortino": 0.3297,
+     "trades": 462,
+     "rebalances": 0,
+     "win_rate": 0.6494,
+     "profit_factor": 1.3003,
+     "expectancy_r": 0.0669,
+     "avg_exposure": 0.0364,
+     "fees_usd": 1364.902,
+     "avg_days_held": 2.6688,
+     "same_day_stops": 10,
+     "top5_share_of_profit": 0.2842,
+     "best_trade_ret": 0.093,
+     "worst_trade_ret": -0.0524
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": 0.096,
+      "strategy_worst": 0.0
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": 0.0203,
+      "strategy_worst": -0.0085
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.0063,
+      "strategy_worst": -0.0214
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.0043,
+      "strategy_worst": -0.0227
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.0088,
+      "strategy_worst": -0.0201
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.0082,
+      "strategy_worst": -0.0161
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.0329406417205369
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": 0.007424842411845711
+     }
+    }
+   }
+  },
+  "idx_rsi2_bear_v1": {
+   "dev_default": {
+    "total_return": 0.4235,
+    "cagr": 0.0275,
+    "max_drawdown": -0.0761,
+    "sharpe": 0.2324,
+    "sortino": 0.2452,
+    "trades": 117,
+    "rebalances": 0,
+    "win_rate": 0.6752,
+    "profit_factor": 1.3489,
+    "expectancy_r": 0.0728,
+    "avg_exposure": 0.0193,
+    "fees_usd": 263.8775,
+    "avg_days_held": 2.8547,
+    "same_day_stops": 3,
+    "top5_share_of_profit": 0.8407,
+    "best_trade_ret": 0.2068,
+    "worst_trade_ret": -0.1087
+   },
+   "dev_grid_pbo": 0.0,
+   "dev_grid": [
+    {
+     "p": {
+      "thr": 3
+     },
+     "cagr": 0.0347,
+     "max_drawdown": -0.023,
+     "sharpe": 0.6547,
+     "trades": 61
+    },
+    {
+     "p": {
+      "thr": 5
+     },
+     "cagr": 0.0275,
+     "max_drawdown": -0.0761,
+     "sharpe": 0.2324,
+     "trades": 117
+    },
+    {
+     "p": {
+      "thr": 10
+     },
+     "cagr": 0.0266,
+     "max_drawdown": -0.0991,
+     "sharpe": 0.1671,
+     "trades": 192
+    }
+   ],
+   "val_default": {
+    "total_return": 0.1024,
+    "cagr": 0.0098,
+    "max_drawdown": -0.0467,
+    "sharpe": 0.1223,
+    "sortino": 0.1352,
+    "trades": 43,
+    "rebalances": 0,
+    "win_rate": 0.6047,
+    "profit_factor": 1.2529,
+    "expectancy_r": 0.0243,
+    "avg_exposure": 0.0082,
+    "fees_usd": 88.3552,
+    "avg_days_held": 2.3953,
+    "same_day_stops": 2,
+    "top5_share_of_profit": 2.0696,
+    "best_trade_ret": 0.072,
+    "worst_trade_ret": -0.0706
+   },
+   "val_stress": {
+    "total_return": 0.0929,
+    "cagr": 0.0089,
+    "max_drawdown": -0.0475,
+    "sharpe": 0.0755,
+    "sortino": 0.0822,
+    "trades": 43,
+    "rebalances": 0,
+    "win_rate": 0.5581,
+    "profit_factor": 1.1556,
+    "expectancy_r": 0.0004,
+    "avg_exposure": 0.0082,
+    "fees_usd": 175.9506,
+    "avg_days_held": 2.3953,
+    "same_day_stops": 2,
+    "top5_share_of_profit": 3.1728,
+    "best_trade_ret": 0.072,
+    "worst_trade_ret": -0.0706
+   },
+   "holdout_result": {
+    "params": {
+     "thr": 5
+    },
+    "base": {
+     "total_return": 0.2258,
+     "cagr": 0.0533,
+     "max_drawdown": -0.0138,
+     "sharpe": 0.3067,
+     "sortino": 0.7003,
+     "trades": 8,
+     "rebalances": 0,
+     "win_rate": 0.5,
+     "profit_factor": 2.6333,
+     "expectancy_r": 0.3285,
+     "avg_exposure": 0.0029,
+     "fees_usd": 18.9056,
+     "avg_days_held": 1.75,
+     "same_day_stops": 1,
+     "top5_share_of_profit": 1.6123,
+     "best_trade_ret": 0.1098,
+     "worst_trade_ret": -0.0312
+    },
+    "stress_2x": {
+     "total_return": 0.2238,
+     "cagr": 0.0529,
+     "max_drawdown": -0.0144,
+     "sharpe": 0.2909,
+     "sortino": 0.6573,
+     "trades": 8,
+     "rebalances": 0,
+     "win_rate": 0.5,
+     "profit_factor": 2.4682,
+     "expectancy_r": 0.2986,
+     "avg_exposure": 0.0029,
+     "fees_usd": 37.7854,
+     "avg_days_held": 1.75,
+     "same_day_stops": 1,
+     "top5_share_of_profit": 1.6811,
+     "best_trade_ret": 0.1098,
+     "worst_trade_ret": -0.0312
+    },
+    "benchmarks": {
+     "SPY buy & hold": {
+      "total_return": 1.0044,
+      "cagr": 0.1942,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.9451,
+      "sortino": 1.2825,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "T-bills (cash)": {
+      "total_return": 0.1903,
+      "cagr": 0.0455,
+      "max_drawdown": 0.0,
+      "sharpe": -2.4936,
+      "sortino": -4.8728,
+      "trades": 0,
+      "rebalances": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.0,
+      "fees_usd": 0.0
+     },
+     "QQQ buy & hold": {
+      "total_return": 1.5275,
+      "cagr": 0.267,
+      "max_drawdown": -0.2277,
+      "sharpe": 1.02,
+      "sortino": 1.419,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "60/40 SPY/IEF": {
+      "total_return": 0.5746,
+      "cagr": 0.1229,
+      "max_drawdown": -0.1058,
+      "sharpe": 0.791,
+      "sortino": 1.1394,
+      "trades": 0,
+      "rebalances": 44,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 1.0005,
+      "fees_usd": 0.0
+     },
+     "DCA into SPY (12 months)": {
+      "total_return": 0.8105,
+      "cagr": 0.1636,
+      "max_drawdown": -0.1876,
+      "sharpe": 0.8245,
+      "sortino": 1.0482,
+      "trades": 0,
+      "rebalances": 12,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.8638,
+      "fees_usd": 0.0
+     },
+     "SPY at strategy exposure": {
+      "total_return": 0.1926,
+      "cagr": 0.046,
+      "max_drawdown": -0.0001,
+      "sharpe": 0.8174,
+      "sortino": 1.0641,
+      "trades": 0,
+      "rebalances": 1,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_r": null,
+      "avg_exposure": 0.004,
+      "fees_usd": 0.0
+     }
+    },
+    "gates": {
+     "cagr_gt_0_at_2x_costs": true,
+     "beats_exposure_matched_spy": true,
+     "max_dd_ge_-30%": true,
+     "enough_evidence": false
+    },
+    "secondary": {
+     "val_cagr_gt_0_at_2x": true,
+     "dev_pbo_lt_0.5": true
+    },
+    "verdict": "REJECT",
+    "return_label": "LOWER RETURN THAN SPY",
+    "after_tax_total_return_24pct": 0.21452180046098568,
+    "spy_after_tax_15pct_lt": 0.8537815271844214,
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.046791816178765266
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": 0.13744076630430246
+     }
+    },
+    "exit_reasons": {
+     "signal": 7,
+     "stop": 1
+    },
+    "top_trades": [
+     {
+      "ticker": "QQQ",
+      "entry_date": "2025-04-07 00:00:00",
+      "exit_date": "2025-04-10 00:00:00",
+      "ret": 0.1098487198518654,
+      "pnl": 243.39992373509466
+     },
+     {
+      "ticker": "SPY",
+      "entry_date": "2025-04-07 00:00:00",
+      "exit_date": "2025-04-10 00:00:00",
+      "ret": 0.08784520680943175,
+      "pnl": 194.19697474770572
+     },
+     {
+      "ticker": "QQQ",
+      "entry_date": "2026-03-31 00:00:00",
+      "exit_date": "2026-04-01 00:00:00",
+      "ret": 0.030456100292288513,
+      "pnl": 70.93266422250443
+     },
+     {
+      "ticker": "SPY",
+      "entry_date": "2023-03-13 00:00:00",
+      "exit_date": "2023-03-15 00:00:00",
+      "ret": 0.010680924089596866,
+      "pnl": 19.518005389947657
+     },
+     {
+      "ticker": "SPY",
+      "entry_date": "2026-03-23 00:00:00",
+      "exit_date": "2026-03-26 00:00:00",
+      "ret": -0.009136112485363945,
+      "pnl": -24.44081105949871
+     }
+    ],
+    "stats": {
+     "expectancy_r_ci90": [
+      -0.2416298752988019,
+      0.9351156326083303
+     ],
+     "mc_drawdown": {
+      "p50": -0.011837033899679883,
+      "p95": -0.019208821328939862
+     },
+     "sharpe_ci90": [
+      -0.660083416867403,
+      0.7340646359967549
+     ],
+     "deflated_sharpe_prob": 0.21768215319002066,
+     "n_trials_for_dsr": 246
+    }
+   },
+   "full_period": {
+    "metrics": {
+     "total_return": 0.9335,
+     "cagr": 0.0248,
+     "max_drawdown": -0.0761,
+     "sharpe": 0.2158,
+     "sortino": 0.2472,
+     "trades": 168,
+     "rebalances": 0,
+     "win_rate": 0.6488,
+     "profit_factor": 1.4135,
+     "expectancy_r": 0.0778,
+     "avg_exposure": 0.0128,
+     "fees_usd": 420.1591,
+     "avg_days_held": 2.6905,
+     "same_day_stops": 6,
+     "top5_share_of_profit": 0.6715,
+     "best_trade_ret": 0.2068,
+     "worst_trade_ret": -0.1087
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": 0.0445,
+      "strategy_worst": -0.0761
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": 0.0318,
+      "strategy_worst": -0.0583
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.0332,
+      "strategy_worst": -0.0467
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": 0.0148,
+      "strategy_worst": 0.0
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": 0.0351,
+      "strategy_worst": -0.0147
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": 0.0118,
+      "strategy_worst": -0.0068
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.023773965202599
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": 0.02757402659526531
+     }
+    }
+   }
+  }
+ },
+ "bear_episodes": [
+  {
+   "from": "2000-03-24",
+   "to": "2002-10-09",
+   "spy": -0.4752
+  },
+  {
+   "from": "2007-10-09",
+   "to": "2009-03-09",
+   "spy": -0.5519
+  },
+  {
+   "from": "2018-09-20",
+   "to": "2018-12-24",
+   "spy": -0.1935
+  },
+  {
+   "from": "2020-02-19",
+   "to": "2020-03-23",
+   "spy": -0.3372
+  },
+  {
+   "from": "2022-01-03",
+   "to": "2022-10-12",
+   "spy": -0.245
+  },
+  {
+   "from": "2025-02-19",
+   "to": "2025-04-08",
+   "spy": -0.1876
+  }
+ ],
+ "full_period_benchmarks": {
+  "SPY buy & hold": {
+   "metrics": {
+    "total_return": 7.1074,
+    "cagr": 0.0808,
+    "max_drawdown": -0.5519,
+    "sharpe": 0.4002,
+    "sortino": 0.5107,
+    "trades": 0,
+    "rebalances": 1,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 1.0004,
+    "fees_usd": 0.0
+   },
+   "bear_episodes": [
+    {
+     "from": "2000-03-24",
+     "to": "2002-10-09",
+     "spy": -0.4752,
+     "strategy": -0.4752,
+     "strategy_worst": -0.4752
+    },
+    {
+     "from": "2007-10-09",
+     "to": "2009-03-09",
+     "spy": -0.5519,
+     "strategy": -0.5519,
+     "strategy_worst": -0.5519
+    },
+    {
+     "from": "2018-09-20",
+     "to": "2018-12-24",
+     "spy": -0.1935,
+     "strategy": -0.1935,
+     "strategy_worst": -0.1935
+    },
+    {
+     "from": "2020-02-19",
+     "to": "2020-03-23",
+     "spy": -0.3372,
+     "strategy": -0.3372,
+     "strategy_worst": -0.3372
+    },
+    {
+     "from": "2022-01-03",
+     "to": "2022-10-12",
+     "spy": -0.245,
+     "strategy": -0.245,
+     "strategy_worst": -0.245
+    },
+    {
+     "from": "2025-02-19",
+     "to": "2025-04-08",
+     "spy": -0.1876,
+     "strategy": -0.1876,
+     "strategy_worst": -0.1876
+    }
+   ]
+  },
+  "T-bills (cash)": {
+   "metrics": {
+    "total_return": 0.6828,
+    "cagr": 0.0195,
+    "max_drawdown": 0.0,
+    "sharpe": -0.5475,
+    "sortino": -1.1296,
+    "trades": 0,
+    "rebalances": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 0.0,
+    "fees_usd": 0.0
+   },
+   "bear_episodes": [
+    {
+     "from": "2000-03-24",
+     "to": "2002-10-09",
+     "spy": -0.4752,
+     "strategy": 0.096,
+     "strategy_worst": 0.0
+    },
+    {
+     "from": "2007-10-09",
+     "to": "2009-03-09",
+     "spy": -0.5519,
+     "strategy": 0.0215,
+     "strategy_worst": 0.0
+    },
+    {
+     "from": "2018-09-20",
+     "to": "2018-12-24",
+     "spy": -0.1935,
+     "strategy": 0.0059,
+     "strategy_worst": 0.0
+    },
+    {
+     "from": "2020-02-19",
+     "to": "2020-03-23",
+     "spy": -0.3372,
+     "strategy": 0.0006,
+     "strategy_worst": 0.0
+    },
+    {
+     "from": "2022-01-03",
+     "to": "2022-10-12",
+     "spy": -0.245,
+     "strategy": 0.011,
+     "strategy_worst": 0.0
+    },
+    {
+     "from": "2025-02-19",
+     "to": "2025-04-08",
+     "spy": -0.1876,
+     "strategy": 0.0057,
+     "strategy_worst": 0.0
+    }
+   ]
+  },
+  "QQQ buy & hold": {
+   "metrics": {
+    "total_return": 7.442,
+    "cagr": 0.0825,
+    "max_drawdown": -0.8296,
+    "sharpe": 0.3578,
+    "sortino": 0.4701,
+    "trades": 0,
+    "rebalances": 1,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 1.0004,
+    "fees_usd": 0.0
+   },
+   "bear_episodes": [
+    {
+     "from": "2000-03-24",
+     "to": "2002-10-09",
+     "spy": -0.4752,
+     "strategy": -0.8294,
+     "strategy_worst": -0.8296
+    },
+    {
+     "from": "2007-10-09",
+     "to": "2009-03-09",
+     "spy": -0.5519,
+     "strategy": -0.5156,
+     "strategy_worst": -0.534
+    },
+    {
+     "from": "2018-09-20",
+     "to": "2018-12-24",
+     "spy": -0.1935,
+     "strategy": -0.2195,
+     "strategy_worst": -0.227
+    },
+    {
+     "from": "2020-02-19",
+     "to": "2020-03-23",
+     "spy": -0.3372,
+     "strategy": -0.2792,
+     "strategy_worst": -0.2856
+    },
+    {
+     "from": "2022-01-03",
+     "to": "2022-10-12",
+     "spy": -0.245,
+     "strategy": -0.3429,
+     "strategy_worst": -0.3429
+    },
+    {
+     "from": "2025-02-19",
+     "to": "2025-04-08",
+     "spy": -0.1876,
+     "strategy": -0.2277,
+     "strategy_worst": -0.2277
+    }
+   ]
+  },
+  "DCA into SPY (12 months)": {
+   "metrics": {
+    "total_return": 7.3985,
+    "cagr": 0.0823,
+    "max_drawdown": -0.5519,
+    "sharpe": 0.4116,
+    "sortino": 0.5196,
+    "trades": 0,
+    "rebalances": 12,
+    "win_rate": null,
+    "profit_factor": null,
+    "expectancy_r": null,
+    "avg_exposure": 0.9803,
+    "fees_usd": 0.0
+   },
+   "bear_episodes": [
+    {
+     "from": "2000-03-24",
+     "to": "2002-10-09",
+     "spy": -0.4752,
+     "strategy": -0.4344,
+     "strategy_worst": -0.4527
+    },
+    {
+     "from": "2007-10-09",
+     "to": "2009-03-09",
+     "spy": -0.5519,
+     "strategy": -0.5519,
+     "strategy_worst": -0.5519
+    },
+    {
+     "from": "2018-09-20",
+     "to": "2018-12-24",
+     "spy": -0.1935,
+     "strategy": -0.1935,
+     "strategy_worst": -0.1935
+    },
+    {
+     "from": "2020-02-19",
+     "to": "2020-03-23",
+     "spy": -0.3372,
+     "strategy": -0.3372,
+     "strategy_worst": -0.3372
+    },
+    {
+     "from": "2022-01-03",
+     "to": "2022-10-12",
+     "spy": -0.245,
+     "strategy": -0.245,
+     "strategy_worst": -0.245
+    },
+    {
+     "from": "2025-02-19",
+     "to": "2025-04-08",
+     "spy": -0.1876,
+     "strategy": -0.1876,
+     "strategy_worst": -0.1876
+    }
+   ]
+  }
+ },
+ "core_sat_v1": "not evaluated: pre-registered condition (dual_mom_v1 and a breakout family both pass) not met",
+ "n_trials_total": 246
+}

@@ -1,0 +1,26 @@
+{
+ "svb_v1 (20-day, 2x vol)": {
+  "signals": 8573,
+  "went_up_30pct_within_60d": 0.056,
+  "went_up_20pct_within_60d": 0.145,
+  "hit_-8%_stop_before_+20%": 0.449,
+  "price_60d_later_median": 0.0225,
+  "price_60d_later_below_entry": 0.424
+ },
+ "vbo (50-day, 2.5x vol)": {
+  "signals": 3030,
+  "went_up_30pct_within_60d": 0.047,
+  "went_up_20pct_within_60d": 0.138,
+  "hit_-8%_stop_before_+20%": 0.44,
+  "price_60d_later_median": 0.0222,
+  "price_60d_later_below_entry": 0.422
+ },
+ "big_runners": {
+  "definition": "S&P member gains >=50% within 3 months",
+  "episodes": 1308,
+  "per_year": 51.0,
+  "flagged_by_svb_within_first_month": 0.108,
+  "flagged_by_vbo50_within_first_month": 0.038,
+  "eligible_stock_days_per_runner_start": 1696.0
+ }
+}
