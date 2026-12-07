@@ -188,3 +188,27 @@ def test_parse_chart_adjusts_for_dividends():
     assert list(df.index.strftime("%Y-%m-%d")) == ["2024-01-02", "2024-01-03"]
     assert df["close"].iloc[0] == pytest.approx(10.0) and df["raw_close"].iloc[0] == 11
     assert df["open"].iloc[0] == pytest.approx(10 * 10 / 11)
+
+
+# ---------------- covered calls (STOCKS_OPTIONS_PROTOCOL_v1) ----------------
+def _cc_inputs(path):
+    idx = pd.bdate_range("2020-01-01", periods=len(path))
+    spy = pd.DataFrame({"close": path, "raw_close": path}, index=idx)
+    return spy, pd.Series(20.0, index=idx), pd.Series(0.0, index=idx)
+
+
+def test_covered_call_beats_flat_market_and_caps_rally():
+    from cqp.stocks.covered_calls import simulate
+    spy, vix, rf = _cc_inputs(np.full(300, 100.0))
+    res = simulate(spy, vix, rf, "2020-01-01", "2021-12-31", 0.02, False)
+    assert res.equity.iloc[-1] > 10_000 * 1.02            # premium income in a flat market
+    spy, vix, rf = _cc_inputs(100 * 1.003 ** np.arange(300))  # ~+2.5%/month rally
+    res = simulate(spy, vix, rf, "2020-01-01", "2021-12-31", 0.0, False)
+    assert res.equity.iloc[-1] < 10_000 * spy["close"].iloc[-1] / 100   # upside given up
+
+
+def test_covered_call_conditional_sells_nothing_in_uptrend():
+    from cqp.stocks.covered_calls import simulate
+    spy, vix, rf = _cc_inputs(100 * 1.001 ** np.arange(400))
+    res = simulate(spy, vix, rf, "2020-11-01", "2021-07-31", 0.02, True)
+    assert dict(res.events)["months_with_call_sold"] == 0

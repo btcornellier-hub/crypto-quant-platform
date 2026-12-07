@@ -93,6 +93,7 @@
   - Volume breakouts flagged only 4–11% of the ~51 S&P stocks/yr that rose 50%+ within 3 months.
 - **Registry:** 112 stock runs logged; the holdout is now used for these eight families.
 - **Options (D30, owner allowed defined-risk options 2026-12-07): study S2 (modeled).** Buying calls on breakouts averaged −10% to −28% per trade, and was break-even at best under the cheapest assumptions. No real option price history is available yet.
+- **Covered calls on SPY (modeled, `docs/STOCKS_COVERED_CALLS_RESULTS.md`):** worst drop about one-third smaller in long bear markets. The modeled extra return comes from pricing calls at the VIX and is not validated. Under realistic pricing (0.8× VIX) return ≈ SPY over 2000–26, lagging about 5 pts/yr in 2023–26. Verdict: UNVALIDATED; validate in a broker paper account.
 - [ ] Owner decisions D25–D29 (decision log). Nothing is deployed; live trading is still disabled. Crypto paper bots unchanged.
 
 ## Phase 6 prep (D23): live micro-pilot path

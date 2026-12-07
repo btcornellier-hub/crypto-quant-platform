@@ -1,0 +1,629 @@
+{
+ "pricing": "MODELED: Black-Scholes, IV = VIX x skew; not validated against real option prices",
+ "data_last": "2026-12-04",
+ "bear_episodes": [
+  {
+   "from": "2000-03-24",
+   "to": "2002-10-09",
+   "spy": -0.4752
+  },
+  {
+   "from": "2007-10-09",
+   "to": "2009-03-09",
+   "spy": -0.5519
+  },
+  {
+   "from": "2018-09-20",
+   "to": "2018-12-24",
+   "spy": -0.1935
+  },
+  {
+   "from": "2020-02-19",
+   "to": "2020-03-23",
+   "spy": -0.3372
+  },
+  {
+   "from": "2022-01-03",
+   "to": "2022-10-12",
+   "spy": -0.245
+  },
+  {
+   "from": "2025-02-19",
+   "to": "2025-04-08",
+   "spy": -0.1876
+  }
+ ],
+ "periods": {
+  "full": {
+   "SPY buy & hold": {
+    "metrics": {
+     "total_return": 7.0091,
+     "cagr": 0.0804,
+     "max_drawdown": -0.5519,
+     "sharpe": 0.3977,
+     "sortino": 0.5072,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": -0.4752,
+      "strategy_worst": -0.4752
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.5519,
+      "strategy_worst": -0.5519
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1935,
+      "strategy_worst": -0.1935
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.3372,
+      "strategy_worst": -0.3372
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.245,
+      "strategy_worst": -0.245
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1876,
+      "strategy_worst": -0.1876
+     }
+    ]
+   },
+   "A_atm_monthly": {
+    "metrics": {
+     "total_return": 32.3386,
+     "cagr": 0.1391,
+     "max_drawdown": -0.3409,
+     "sharpe": 0.8408,
+     "sortino": 0.8926,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.1321,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.1084,
+     "iv_x1.1": 0.1706
+    },
+    "net_option_income_usd": 622340.0,
+    "months_with_call_sold": 323,
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": -0.0407,
+      "strategy_worst": -0.2253
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.2314,
+      "strategy_worst": -0.3409
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.146,
+      "strategy_worst": -0.1552
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.27,
+      "strategy_worst": -0.27
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.1199,
+      "strategy_worst": -0.1309
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1378,
+      "strategy_worst": -0.1378
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.24057479972696516
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.08282020328425577
+     }
+    }
+   },
+   "B_2pct_otm_monthly": {
+    "metrics": {
+     "total_return": 27.574,
+     "cagr": 0.1326,
+     "max_drawdown": -0.3739,
+     "sharpe": 0.7432,
+     "sortino": 0.8319,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.1286,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.1061,
+     "iv_x1.1": 0.1601
+    },
+    "net_option_income_usd": 290498.0,
+    "months_with_call_sold": 323,
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": -0.2108,
+      "strategy_worst": -0.2969
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.3277,
+      "strategy_worst": -0.3739
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1637,
+      "strategy_worst": -0.1652
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.2921,
+      "strategy_worst": -0.2921
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.1693,
+      "strategy_worst": -0.1733
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1619,
+      "strategy_worst": -0.1619
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.271003367950742
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.15518428336363144
+     }
+    }
+   },
+   "C_5pct_otm_monthly": {
+    "metrics": {
+     "total_return": 12.6587,
+     "cagr": 0.102,
+     "max_drawdown": -0.4479,
+     "sharpe": 0.5313,
+     "sortino": 0.6439,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.1007,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.0879,
+     "iv_x1.1": 0.1176
+    },
+    "net_option_income_usd": 45563.0,
+    "months_with_call_sold": 323,
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": -0.3741,
+      "strategy_worst": -0.4071
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.4479,
+      "strategy_worst": -0.4479
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1868,
+      "strategy_worst": -0.1868
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.3187,
+      "strategy_worst": -0.3187
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.2203,
+      "strategy_worst": -0.2224
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1815,
+      "strategy_worst": -0.1815
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.2636036657054597
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.2221972267239143
+     }
+    }
+   },
+   "D_2pct_otm_only_below_200d": {
+    "metrics": {
+     "total_return": 10.4497,
+     "cagr": 0.0948,
+     "max_drawdown": -0.3936,
+     "sharpe": 0.4988,
+     "sortino": 0.6177,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.0932,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.0853,
+     "iv_x1.1": 0.1044
+    },
+    "net_option_income_usd": 10823.0,
+    "months_with_call_sold": 79,
+    "bear_episodes": [
+     {
+      "from": "2000-03-24",
+      "to": "2002-10-09",
+      "spy": -0.4752,
+      "strategy": -0.2908,
+      "strategy_worst": -0.3271
+     },
+     {
+      "from": "2007-10-09",
+      "to": "2009-03-09",
+      "spy": -0.5519,
+      "strategy": -0.3595,
+      "strategy_worst": -0.3936
+     },
+     {
+      "from": "2018-09-20",
+      "to": "2018-12-24",
+      "spy": -0.1935,
+      "strategy": -0.1812,
+      "strategy_worst": -0.1812
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "spy": -0.3372,
+      "strategy": -0.3142,
+      "strategy_worst": -0.3142
+     },
+     {
+      "from": "2022-01-03",
+      "to": "2022-10-12",
+      "spy": -0.245,
+      "strategy": -0.203,
+      "strategy_worst": -0.2068
+     },
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1808,
+      "strategy_worst": -0.1808
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 4864,
+      "ann_return": 0.22606039453695215
+     },
+     "SPY below 200d": {
+      "days": 1907,
+      "ann_return": -0.17935517735050188
+     }
+    }
+   }
+  },
+  "holdout": {
+   "SPY buy & hold": {
+    "metrics": {
+     "total_return": 1.0044,
+     "cagr": 0.1942,
+     "max_drawdown": -0.1876,
+     "sharpe": 0.9451,
+     "sortino": 1.2825,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "bear_episodes": [
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1876,
+      "strategy_worst": -0.1876
+     }
+    ]
+   },
+   "A_atm_monthly": {
+    "metrics": {
+     "total_return": 1.0409,
+     "cagr": 0.1997,
+     "max_drawdown": -0.1378,
+     "sharpe": 1.2546,
+     "sortino": 1.386,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.193,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.1724,
+     "iv_x1.1": 0.2276
+    },
+    "net_option_income_usd": 14851.0,
+    "months_with_call_sold": 47,
+    "bear_episodes": [
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1378,
+      "strategy_worst": -0.1378
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.22606362049651474
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.067209468655964
+     }
+    }
+   },
+   "B_2pct_otm_monthly": {
+    "metrics": {
+     "total_return": 1.0718,
+     "cagr": 0.2043,
+     "max_drawdown": -0.1619,
+     "sharpe": 1.1587,
+     "sortino": 1.3528,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.2008,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.1806,
+     "iv_x1.1": 0.2288
+    },
+    "net_option_income_usd": 8057.0,
+    "months_with_call_sold": 47,
+    "bear_episodes": [
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1619,
+      "strategy_worst": -0.1619
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.24428396147527742
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.1778888670741814
+     }
+    }
+   },
+   "C_5pct_otm_monthly": {
+    "metrics": {
+     "total_return": 0.9985,
+     "cagr": 0.1933,
+     "max_drawdown": -0.1815,
+     "sharpe": 0.9844,
+     "sortino": 1.2641,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.1925,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.1824,
+     "iv_x1.1": 0.2058
+    },
+    "net_option_income_usd": 1924.0,
+    "months_with_call_sold": 47,
+    "bear_episodes": [
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1815,
+      "strategy_worst": -0.1815
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.2387389193643501
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.23048004248089604
+     }
+    }
+   },
+   "D_2pct_otm_only_below_200d": {
+    "metrics": {
+     "total_return": 0.7829,
+     "cagr": 0.159,
+     "max_drawdown": -0.1808,
+     "sharpe": 0.7755,
+     "sortino": 1.0327,
+     "trades": 0,
+     "rebalances": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "expectancy_r": null,
+     "avg_exposure": 1.0,
+     "fees_usd": 0.0
+    },
+    "cagr_3x_costs": 0.1585,
+    "cagr_iv_sensitivity": {
+     "iv_x0.9": 0.1562,
+     "iv_x1.1": 0.1619
+    },
+    "net_option_income_usd": -1839.0,
+    "months_with_call_sold": 4,
+    "bear_episodes": [
+     {
+      "from": "2025-02-19",
+      "to": "2025-04-08",
+      "spy": -0.1876,
+      "strategy": -0.1808,
+      "strategy_worst": -0.1808
+     }
+    ],
+    "regimes": {
+     "SPY above 200d": {
+      "days": 908,
+      "ann_return": 0.1982913103473667
+     },
+     "SPY below 200d": {
+      "days": 76,
+      "ann_return": -0.21642417040506035
+     }
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "A_atm_monthly": {
+   "beats_spy_sharpe_both_periods": true,
+   "bear_episodes_lost_less": "6/6",
+   "verdict": "PAPER CANDIDATE",
+   "return_label": "BEATS SPY"
+  },
+  "B_2pct_otm_monthly": {
+   "beats_spy_sharpe_both_periods": true,
+   "bear_episodes_lost_less": "6/6",
+   "verdict": "PAPER CANDIDATE",
+   "return_label": "BEATS SPY"
+  },
+  "C_5pct_otm_monthly": {
+   "beats_spy_sharpe_both_periods": true,
+   "bear_episodes_lost_less": "6/6",
+   "verdict": "PAPER CANDIDATE",
+   "return_label": "LOWER RETURN THAN SPY"
+  },
+  "D_2pct_otm_only_below_200d": {
+   "beats_spy_sharpe_both_periods": false,
+   "bear_episodes_lost_less": "6/6",
+   "verdict": "REJECT",
+   "return_label": "LOWER RETURN THAN SPY"
+  }
+ }
+}
