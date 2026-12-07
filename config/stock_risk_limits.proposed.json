@@ -1,0 +1,30 @@
+{
+  "$comment": "PROPOSED stock risk limits (research only, NOT approved). Owner asked for 'a little more risky' than crypto (2026-12-07). Using these for paper or live requires an owner decision logged in DECISION_LOG and authenticator approval on the server. Values are within cqp/risk/limits.py HARD_CEILINGS.",
+  "version": 1,
+  "account": {
+    "max_position_pct": 0.2,
+    "max_exposure_pct": 1.0,
+    "risk_per_trade_pct": 0.015,
+    "daily_loss_pct": 0.04,
+    "weekly_loss_pct": 0.08,
+    "max_drawdown_pct": 0.25,
+    "weekly_breach_reduce_fraction": 0.5
+  },
+  "entry_filters": {
+    "max_entries_per_day": 4,
+    "max_spread_pct": 0.002,
+    "max_pct_of_24h_volume": 0.005,
+    "max_data_age_seconds": 300,
+    "flash_move_pct_1h": 0.15,
+    "max_positions_per_group": 10,
+    "allow_add_to_losing_position": false
+  },
+  "costs": {
+    "fee_per_side": 0.0005,
+    "slippage_allowance": 0.001
+  },
+  "supervisor": {
+    "poll_seconds": 60,
+    "state_file_max_age_seconds": 180
+  }
+}
