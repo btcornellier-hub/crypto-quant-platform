@@ -73,6 +73,11 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## 2026-12-28: no paper trades yet; kickstart research (Protocol v5)
+- v1.1 made 0 trades (2026-11-28 → 2026-12-27): no coin met the entry rule; 22/24 coins BEAR. Working as designed (stays in cash), not a bug
+- Variants that trade more were tested: the best by the daily engine (C: 10-day high, 1.5× volume) was worse in Freqtrade (+53% vs +90%) and would have lost ~2% in December. Recommendation: keep v1.1
+- Correction: v1.1 Freqtrade 2023–2026-10 = +90.3% (earlier report said +68.1%; not reproducible)
+
 ## Monthly coin-list refresh (D24): built 2026-11-29, pending install (`docs/DEPLOY.md` §L)
 - `cqp/market/universe_refresh.py`: fixed base 23 + up to 7 rule-selected extras (Kraken+Coinbase, ≥$1M/day, spread ≤0.5%, ≥60 days listed; no stablecoins). First run would add VVV.
 - Read by market monitor, strategy risk grouping and the challenger (Freqtrade RemotePairList, append mode, path `file:///risk_state/universe.dynamic.json` relative to /freqtrade). Bot stops if the file is missing, so the installer always creates it first.

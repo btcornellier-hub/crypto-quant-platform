@@ -77,3 +77,18 @@ Pre-registered rule: break-even stop once the price is +10%; trail 10% below the
 - The trailing stop sells on normal crypto pullbacks (daily swings of 5–10%) before the big runs continue.
 - **Lesson:** the profit "given back" (study B3) is the price of catching the big runs that pay for the whole strategy. Tightening exits raises the win rate but destroys the edge.
 - Not deployed, so no server upgrade needed. Any future exit idea must be a new pre-registered hypothesis (e.g. much wider trails), tested on new paper data.
+
+## Protocol v5 (2026-12-28): "kickstart" variants: research engine PASS, Freqtrade check FAIL → **not adopted**
+Context: v1.1 made 0 paper trades from 2026-11-28 to 2026-12-27. Kraken data confirms no coin met the entry rule; 22 of 24 coins were BEAR; the high-volume days were sell-offs.
+
+| Variant | Engine 2020 → 2026-10 | Trades/yr | Freqtrade 2023-01 → 2026-11 (hourly stops) |
+|---|---|---|---|
+| base v1.1 (20d, 2.0×) | +101%, DD −16.6% | 30 | **+90%**, PF 1.84, DD −11.5%, 43/yr |
+| A (10d, 2.0×) | +117%, DD −16.7% | 34 | — (failed engine gate) |
+| B (20d, 1.5×) | +146%, DD −19.3% | 40 | — |
+| C (10d, 1.5×), selected by the engine rule | +183%, DD −18.8% | 49 | **+53%**, PF 1.40, DD −12.7%, 63/yr |
+
+- November 2026 (fresh data): 0 trades for every variant.
+- December 2026 (Kraken data): C would have taken 3 trades (2 stop-outs, 1 flat), about **−2% of the account** after risk sizing.
+- **Decision recommended:** keep v1.1. The daily engine flatters faster-signal variants; the hourly-stop engine, which matches live behaviour more closely, contradicts it.
+- **Reproducibility note:** the v4 Freqtrade figure for v1.1 (+68.1%, 169 trades) does not reproduce. Both the current code and the v4 commit give **+90.3% / 168 trades** for the same period on today's data. v1.2 reproduces (−22.4% vs −22.1%), so the v4 rejection stands. The +68% likely came from a local data difference in the earlier workspace, which no longer exists.
