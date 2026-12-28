@@ -14,7 +14,8 @@ PAIRS = {
     "DOGE/USD": "DOGEUSDT", "PEPE/USD": "PEPEUSDT", "SHIB/USD": "SHIBUSDT",
     "BONK/USD": "BONKUSDT", "PENGU/USD": "PENGUUSDT", "TRUMP/USD": "TRUMPUSDT",
 }
-START, END = "2020-01", "2026-10"
+START = "2020-01"
+END = (pd.Timestamp.now(tz="UTC").to_period("M") - 1).strftime("%Y-%m")   # last complete month
 OUT = Path(__file__).resolve().parents[1] / "user_data" / "data" / "kraken"
 import json as _json
 for _p in _json.loads((Path(__file__).resolve().parents[1] / "config" / "universe.json").read_text())["pairs"]:
