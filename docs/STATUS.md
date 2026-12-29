@@ -75,7 +75,7 @@
 
 ## 2026-12-29: derivatives (D26, research/paper, 1x)
 - Kraken US perps: CFTC-regulated via Bitnomial; ~15% margin floor (~6.5x max), 8h funding, $0.0113/contract/side (fees waived to 2027-03-04)
-- Freqtrade 2026.10 supports `krakenfutures` (isolated futures). US perp compatibility unverified; futures.kraken.com not yet reachable from the dev environment
+- Freqtrade 2026.10 + `krakenfutures` verified 2026-12-29 in the dev environment: 194 USD perp pairs listed (PF_XBTUSD, PF_ETHUSD, PF_SOLUSD, PF_XRPUSD), live tickers and funding readable. This is Kraken's international futures venue; whether the same API serves US (Bitnomial) accounts is unverified. Exchange shows up to 100x/50x leverage: any paper futures bot must pin leverage to 1x
 - Funding carry: FAILED (holdout −1.9%; 2020–24 +4.9%/yr). Real funding barely changes the v6 short results
 
 ## 2026-12-29: Protocol v7 maker entries PASSED (+94.1% vs +90.3%, PF 1.91 vs 1.84); v1.4 deployment awaiting owner approval
