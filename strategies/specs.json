@@ -171,6 +171,14 @@
         "slip": 0.001
       },
       "grid": {}
+    },
+    "adaptive_selector_v1": {
+      "description": "Monthly walk-forward pick among candidate books by trailing-365d Sharpe (PROTOCOL_v9).",
+      "defaults": {
+        "lookback_days": 365,
+        "switch_cost": 0.01
+      },
+      "grid": {}
     }
   }
 }
