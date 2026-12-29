@@ -51,12 +51,14 @@ def _cost_frac(row, group, notional, cost_mult):
 
 def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, capital: float = 1000.0,
         cost_mult: float = 1.0, delay: int = 0, limits=None, protect: dict | None = None,
-        short_fee: float | None = None, short_funding_annual: float = 0.0) -> Result:
+        short_fee: float | None = None, short_funding_annual: float = 0.0,
+        short_funding_series: dict | None = None) -> Result:
     """protect (PROTOCOL_v4), e.g. {"breakeven_at": .10, "breakeven_stop": .018, "trail_at": .20, "trail_pct": .10}:
     raised stops are computed at the day's close from the day's high and apply from the NEXT day (pessimistic).
     Shorts (PROTOCOL_v6): a signal tuple with a 5th element -1 is a short. Collateral model: no cash is spent at
     entry (fees only), P&L = qty * (entry - exit). short_fee overrides the per-side fee for shorts (x cost_mult);
-    short_funding_annual is charged daily on short notional (positive = cost to shorts)."""
+    short_funding_annual is charged daily on short notional (positive = cost to shorts).
+    short_funding_series: {pair: daily funding rate Series}; shorts receive positive funding (PROTOCOL_v8 B)."""
     limits = limits or L.load()
     fee = limits.costs["fee_per_side"] * cost_mult
     sfee = fee if short_fee is None else short_fee * cost_mult
@@ -171,6 +173,11 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
             for p in positions.values():
                 if p.side < 0 and (r := row(p.pair, d)) is not None:
                     cash -= p.qty * r["close"] * short_funding_annual / 365.0
+        if short_funding_series:
+            for p in positions.values():
+                fs = short_funding_series.get(p.pair.split("|")[0])
+                if p.side < 0 and fs is not None and d in fs.index and (r := row(p.pair, d)) is not None:
+                    cash += p.qty * r["close"] * float(fs.loc[d])      # shorts RECEIVE positive funding
         value, gross_notional = 0.0, 0.0
         for p in positions.values():
             r = row(p.pair, d)

@@ -155,6 +155,22 @@
         "atr_mult": 2.5
       },
       "grid": {}
+    },
+    "funding_carry_v1": {
+      "description": "Cash-and-carry: long spot + equal short perp when 7d mean funding (annualised) > 10%; exit < 0% (PROTOCOL_v8).",
+      "rationale": "Perp funding is persistently positive in crypto (leveraged long demand); delta-neutral collection of it.",
+      "entry": "7-day mean daily funding * 365 > 0.10 (signal at close, execute next open)",
+      "exit": "7-day mean daily funding * 365 < 0",
+      "defaults": {
+        "enter_ann": 0.1,
+        "exit_ann": 0.0,
+        "window_days": 7,
+        "sleeve": 0.25,
+        "spot_fee": 0.008,
+        "perp_fee": 0.0005,
+        "slip": 0.001
+      },
+      "grid": {}
     }
   }
 }

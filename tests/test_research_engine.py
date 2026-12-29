@@ -216,3 +216,26 @@ def test_short_entry_rule_mirrors_long():
     df["atr20"] = 1.0; df["btc_regime"] = "BEAR"
     e, x, sf, mh, side = volume_breakdown_short_v1({"X": df}, {"N": 20, "vol_mult": 2.0})["X"]
     assert bool(e.iloc[-1]) and side == -1 and mh == 15
+
+
+def test_short_funding_series_paid_to_shorts():
+    df = synth([100] * 60)
+    fs = pd.Series(0.001, index=df.index)                     # 0.1% per day, positive -> shorts receive
+    a = E.run({"BTC/USD": df}, {"BTC/USD": ssig(df, [5], stop_frac=0.10)}, "2024-01-01", "2024-02-29", short_fee=0.0005)
+    b = E.run({"BTC/USD": df}, {"BTC/USD": ssig(df, [5], stop_frac=0.10)}, "2024-01-01", "2024-02-29", short_fee=0.0005,
+              short_funding_series={"BTC/USD": fs})
+    t = a.trades.iloc[0]
+    held = (t.exit_date - t.entry_date).days + 1
+    assert b.equity.iloc[-1] - a.equity.iloc[-1] == pytest.approx(t.qty * 100 * 0.001 * held, rel=0.02)
+
+
+def test_carry_simulator_accrues_funding_and_costs(tmp_path, monkeypatch):
+    from cqp.research import carry
+    idx = pd.date_range("2024-01-01", periods=42, freq="8h", tz="UTC")       # 14 full days
+    pd.DataFrame({"time": idx, "rate": 0.0005}).to_feather(tmp_path / "TST_funding.feather")   # 0.15%/day = 54.75%/yr
+    monkeypatch.setattr(carry, "FUND", tmp_path)
+    p = {"enter_ann": 0.10, "exit_ann": 0.0, "window_days": 2, "sleeve": 1.0, "spot_fee": 0.008, "perp_fee": 0.0005, "slip": 0.001}
+    total, trades, _ = carry.simulate(["TST"], "2024-01-01", "2024-01-14", p, capital=1000.0)
+    # enters on day 3 (signal day 2 close), notional 500; earns 0.75/day for 12 days (days 3..14); costs 2 x 500 x 1.05%
+    assert len(trades) == 1 and trades.iloc[0].get("open")
+    assert total.iloc[-1] == pytest.approx(1000 + 500 * 0.0015 * 12 - 2 * 500 * 0.0105, rel=1e-6)
