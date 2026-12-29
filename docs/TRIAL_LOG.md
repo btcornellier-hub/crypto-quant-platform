@@ -169,3 +169,28 @@ Failed gates: holdout net, holdout > 3%/yr, holdout at 1.5× costs. Funding comp
 - By year (adaptive / L2): 2021 +56.8% / +13.0%; 2022 −3.7% / −11.5%; 2023 −9.5% / −5.2%; 2024 +14.9% / +66.4%; 2025 +15.3% / +15.3%; 2026 +8.4% / +28.4%.
 - The adaptive book beat L1 on return and Sharpe but trailed L2, T1 and LS2 on return, and T1 on Sharpe. Trailing-Sharpe switching lagged regime turns (it missed most of 2024's rise).
 - Note: T1 (trend_breakout_v3) at 1% risk: +117.7%, Sharpe 0.88. It was rejected at 0.3% risk in Phase 3 and never re-tested at 1% with an untouched holdout.
+
+## Risk grid, descriptive (2026-12-29): 15 configurations, research engine, 2020-01 → 2026-11, $1,000
+Caps scale with risk: position = 10× risk (max 25%), exposure = 30× risk (max 100%).
+
+| Book | Risk | Total | Per yr | Max DD | Sharpe | 2020–23 / 2024–26 per yr | Halts |
+|---|---|---|---|---|---|---|---|
+| VB | 1.0% | +101.3% | +10.7% | −16.6% | 0.85 | +4.8% / +18.9% | 3 |
+| VB | 1.5% | +170.3% | +15.5% | −22.5% | 0.85 | +5.3% / +30.4% | 8 |
+| VB | 2.0% | +241.6% | +19.4% | −27.7% | 0.86 | +8.5% / +36.2% | 9 |
+| VB | 2.5% | +339.7% | +23.9% | −34.3% | 0.88 | +11.4% / +42.5% | 14 |
+| VB | 3.0% | +139.2% | +13.4% | −54.8% | 0.55 | −0.8% / +35.7% | 21 |
+| T1 | 1.0% | +221.0% | +18.4% | −27.2% | 1.10 | +25.1% / +8.7% | 6 |
+| T1 | 1.5% | +488.2% | +29.2% | −33.9% | 1.25 | +38.6% / +16.7% | 12 |
+| T1 | 2.0% | +961.6% | +40.7% | −35.3% | 1.38 | +53.1% / +24.5% | 15 |
+| T1 | 2.5% | +644.5% | +33.7% | −43.9% | 1.07 | +45.3% / +18.1% | 20 |
+| T1 | 3.0% | +889.1% | +39.3% | −53.4% | 1.09 | +45.4% / +29.7% | 23 |
+| VB+T1 | 1.0% | +393.6% | +26.0% | −28.1% | 1.30 | +31.6% / +17.6% | 8 |
+| VB+T1 | 1.5% | +906.0% | +39.6% | −37.8% | 1.39 | +46.1% / +30.6% | 14 |
+| VB+T1 | 2.0% | +911.6% | +39.8% | −47.6% | 1.19 | +48.6% / +27.6% | 20 |
+| VB+T1 | 2.5% | +741.6% | +36.1% | −53.2% | 1.02 | +31.8% / +40.8% | 22 |
+| VB+T1 | 3.0% | +760.8% | +36.5% | −64.0% | 0.93 | +25.6% / +51.2% | 34 |
+
+All in-sample: the best of 15 configurations is selected on the same data. T1 = trend_breakout_v3 (Phase 3 family, rejected at 0.3% risk).
+
+**$20k, 10-year projection (hypothetical):** bootstrap of the daily returns above (30-day blocks, 10,000 paths, $40/mo costs, pre-tax). Medians at year 10: VB 1% $45.8k; VB 2% $105k; T1 2% $571k (10th–90th: $154k–$2.27M); VB+T1 1.5% $535k; BTC hold $406k (99% of BTC paths fell ≥50% at some point vs 4% for T1 2%).
