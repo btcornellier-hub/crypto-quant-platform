@@ -74,9 +74,10 @@
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
 ## Server follow-ups (2026-12-29)
-- [ ] Reddit app + `scripts/set-reddit-key.sh`
-- [ ] Apply 29 pending Ubuntu updates and reboot (do NOT run do-release-upgrade to 26.04 without a snapshot and a plan)
-- [ ] Review cloud-init admin_pass notice on the droplet login banner
+- [x] Reddit: blocked: reddit.com/prefs/apps returns "Max clients have been reached" (Reddit gated new API apps in late 2026). Scout runs on news + CoinGecko; Reddit code path kept for later (owner choosing: skip / apply / Arctic Shift)
+- [x] 30 Ubuntu updates applied and rebooted 2026-12-29 19:59 UTC; all 7 containers back, all bots NORMAL (do NOT run do-release-upgrade to 26.04 without a snapshot and a plan)
+- [ ] cloud-init: a root password is stored in droplet setup data (SSH password login is disabled). Owner to run `passwd root` (new random password) and remove /etc/update-motd.d/93-cve-cloud-init
+- Leftover risk_state row for inactive volume-breakout-live (created 19:22 by the pre-update supervisor): status now shows it as INACTIVE and reports omit it
 - Phase 6 live plumbing code is now on the server (pulled 2026-12-29); live remains OFF (no keys, no live.enabled)
 
 ## 2026-12-29: Trend breakout v3 paper bot at 2%: INSTALLED on the server 2026-12-29 (limits v4 approved with TOTP; all bots NORMAL; D28)

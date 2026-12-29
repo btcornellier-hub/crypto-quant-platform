@@ -120,7 +120,9 @@ def all_bots(auth=None) -> list[dict]:
 
 # ---------------- risk, market, health ----------------
 def risk_status(conn, days: int = 1) -> dict:
-    rows = conn.execute("SELECT bot, mode, reason, since FROM risk_state ORDER BY bot").fetchall()
+    active = {b.name for b in load_bots()}
+    rows = [r for r in conn.execute("SELECT bot, mode, reason, since FROM risk_state ORDER BY bot").fetchall()
+            if r[0] in active]                         # inactive bots (e.g. live before go-live) are not reported
     events = conn.execute("SELECT ts, bot, enforcement, from_mode, to_mode, reason FROM risk_events "
                           "WHERE ts > now() - make_interval(days => %s) ORDER BY ts", (days,)).fetchall()
     limits = json.loads((CONFIG_DIR / "risk_limits.json").read_text())

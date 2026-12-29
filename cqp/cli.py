@@ -41,7 +41,12 @@ def cmd_status(conn, _args):
     current = limits_mod.load(LIMITS_FILE).sha256
     print(f"Risk limits file: {'APPROVED' if approved and approved[0] == current else 'NOT APPROVED'}"
           f" (hash {current[:12]})")
+    from cqp.risk.supervisor import load_bots
+    active = {b.name for b in load_bots()}
     for bot, mode, reason, since, reset_at in rows:
+        if bot not in active:
+            print(f"- {bot}: INACTIVE (not enabled; old record from {since:%Y-%m-%d %H:%M} UTC, ignored)")
+            continue
         eq = conn.execute("SELECT equity, ts FROM equity_snapshots WHERE bot=%s ORDER BY ts DESC LIMIT 1", (bot,)).fetchone()
         print(f"- {bot}: {mode} ({reason}) since {since:%Y-%m-%d %H:%M} UTC"
               + (f"; equity ${float(eq[0]):,.2f} at {eq[1]:%H:%M} UTC" if eq else ""))
