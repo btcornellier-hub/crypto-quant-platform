@@ -73,7 +73,7 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
-## 2026-12-29: v1.4 (limit-order entries) for the paper challenger: built, pending server install `scripts/install-v14.sh` (D29)
+## 2026-12-29: v1.4 (limit-order entries) for the paper challenger: INSTALLED on the server 2026-12-29 (D29)
 - Deployed config reproduces PROTOCOL_v7 primary exactly: +94.1%, PF 1.91, DD −11.4%, 162 trades (2023-01 → 2026-11, accounting A).
 - Live bot (off) keeps v1.1 execution; a live switch to v1.4 would be a separate decision after paper fill evidence.
 
