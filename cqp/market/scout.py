@@ -1,6 +1,6 @@
 """Trend scout (owner request 2026-12-29). Research leads only: it never trades, changes lists or approves anything.
 
-Every SCOUT_INTERVAL_H hours:
+Every SCOUT_MINUTES minutes (default 10, env CQP_SCOUT_MINUTES, minimum 5):
   1. Mentions: counts coin mentions in headlines from crypto news RSS feeds (CoinDesk, Cointelegraph, Decrypt) and, if
      Reddit credentials exist on the server, in new posts of a few crypto subreddits.
   2. Attention: CoinGecko trending list.
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -35,7 +36,7 @@ RSS = {"coindesk": "https://www.coindesk.com/arc/outboundfeeds/rss/",
 SUBREDDITS = ["CryptoCurrency", "CryptoMarkets", "altcoin"]
 TRENDING_URL = "https://api.coingecko.com/api/v3/search/trending"
 MARKETS_URL = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1"
-SCOUT_INTERVAL_H = 6
+SCOUT_MINUTES = max(5, int(os.environ.get("CQP_SCOUT_MINUTES", "10")))   # one pass takes ~15s; >= 5 min keeps free feeds happy
 SURGE_RATIO, SURGE_MIN = 3.0, 3            # mentions in 24h >= 3x the prior daily average and >= 3
 TRENDING_TOP = 7
 VOLUME_RATIO = 1.5                         # Kraken 24h volume >= 1.5x the 7-day average

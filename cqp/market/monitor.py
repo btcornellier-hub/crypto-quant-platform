@@ -232,7 +232,7 @@ def main() -> None:
                 log.info("coin-list refresh: %s", mon.monthly_refresh())
             if time.time() - mon.last_regime_run > 3600:
                 mon.update_regimes()
-            if time.time() - mon.last_scout > scout.SCOUT_INTERVAL_H * 3600:
+            if time.time() - mon.last_scout > scout.SCOUT_MINUTES * 60:
                 mon.last_scout = time.time()
                 try:
                     creds = json.loads(REDDIT_CREDS.read_text()) if REDDIT_CREDS.is_file() else None

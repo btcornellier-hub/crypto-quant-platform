@@ -74,7 +74,7 @@
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
 ## 2026-12-29: Trend scout built (pending server install: `scripts/install-scout.sh`)
-- Every 6h: CoinDesk/Cointelegraph/Decrypt RSS + CoinGecko trending (+ Reddit if `set-reddit-key.sh` run); verified against Kraken+Coinbase listing, ≥$1M volume, ≤0.5% spread, ≥60 days listed, volume ≥1.5× 7-day avg. Telegram alert = research lead only; 7-day cooldown per coin. First live dry run: VVV (trending #1, 2.8× volume), PUMP (#5, 2.1×).
+- Every 10 min (env CQP_SCOUT_MINUTES, min 5): CoinDesk/Cointelegraph/Decrypt RSS + CoinGecko trending (+ Reddit if `set-reddit-key.sh` run); verified against Kraken+Coinbase listing, ≥$1M volume, ≤0.5% spread, ≥60 days listed, volume ≥1.5× 7-day avg. Telegram alert = research lead only; 7-day cooldown per coin. First live dry run: VVV (trending #1, 2.8× volume), PUMP (#5, 2.1×).
 - Reddit: environment tool cannot allowlist reddit.com for this dev workspace; server code path is unit-tested only.
 - Risk grid (15 configs) + $20k bootstrap projection logged in TRIAL_LOG (in-sample, hypothetical).
 

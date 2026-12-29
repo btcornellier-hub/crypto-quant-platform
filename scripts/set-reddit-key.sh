@@ -15,4 +15,4 @@ mkdir -p secrets_scout
 TMP=$(mktemp); jq -n --arg i "$ID" --arg s "$SEC" '{client_id:$i, client_secret:$s}' > "$TMP"
 install -m 400 -o 1000 -g 1000 "$TMP" secrets_scout/reddit.json; shred -u "$TMP" 2>/dev/null || true
 docker compose restart market >/dev/null
-echo "Saved. The scout will include Reddit from its next pass (within 6 hours; restarted now, so within a minute)."
+echo "Saved. The scout will include Reddit from its next pass (restarted now, so within a minute)."

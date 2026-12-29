@@ -17,4 +17,4 @@ else
   echo "Scout has not finished its first pass yet; check again in a few minutes: jq . risk_state/scout.json"
 fi
 docker compose ps --format '{{.Name}}: {{.Status}}' | grep -E "risk|market"
-echo "DONE. The scout runs every 6 hours. Alerts arrive in Telegram. Optional Reddit: bash scripts/set-reddit-key.sh"
+echo "DONE. The scout runs every 10 minutes. Alerts arrive in Telegram. Optional Reddit: bash scripts/set-reddit-key.sh"
