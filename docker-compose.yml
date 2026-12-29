@@ -123,6 +123,7 @@ services:
       - "./cqp:/app/cqp:ro"
       - "./config:/app/config:ro"
       - "./user_data/config.private.json:/app/user_data/config.private.json:ro"
+      - "./secrets_scout:/run/cqp_scout:ro"          # optional Reddit app credentials (scripts/set-reddit-key.sh)
       - "./risk_state:/risk_state"
 
   assistant:

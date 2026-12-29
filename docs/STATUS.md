@@ -73,6 +73,11 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## 2026-12-29: Trend scout built (pending server install: `scripts/install-scout.sh`)
+- Every 6h: CoinDesk/Cointelegraph/Decrypt RSS + CoinGecko trending (+ Reddit if `set-reddit-key.sh` run); verified against Kraken+Coinbase listing, ≥$1M volume, ≤0.5% spread, ≥60 days listed, volume ≥1.5× 7-day avg. Telegram alert = research lead only; 7-day cooldown per coin. First live dry run: VVV (trending #1, 2.8× volume), PUMP (#5, 2.1×).
+- Reddit: environment tool cannot allowlist reddit.com for this dev workspace; server code path is unit-tested only.
+- Risk grid (15 configs) + $20k bootstrap projection logged in TRIAL_LOG (in-sample, hypothetical).
+
 ## 2026-12-29: Protocol v9 adaptive selector: passed vs L1 (+96% vs +62%, 2021–26) but trailed fixed L2 (+134%), T1 (+118%), LS2 (+128%)
 
 ## 2026-12-29: derivatives (D26, research/paper, 1x)

@@ -19,13 +19,14 @@ from cqp.risk.statefile import write_state
 from . import sources
 from .quality import assess, blocking_flags
 from .regime import VERSION, classify_series
-from . import universe_refresh
+from . import scout, universe_refresh
 
 log = logging.getLogger("market-monitor")
 UNIVERSE_FILE = Path(os.environ.get("CQP_UNIVERSE_FILE", "/app/config/universe.json"))
 STATE_FILE = Path(os.environ.get("CQP_MARKET_STATE", "/risk_state/market.json"))
 DYNAMIC_FILE = Path(os.environ.get("CQP_DYNAMIC_UNIVERSE", "/risk_state/universe.dynamic.json"))
 PRIVATE_CONFIG = Path(os.environ.get("CQP_PRIVATE_CONFIG", "/app/user_data/config.private.json"))
+REDDIT_CREDS = Path(os.environ.get("CQP_REDDIT_CREDS", "/run/cqp_scout/reddit.json"))
 POLL_S, ALERT_AFTER_CYCLES, SNAPSHOT_RETENTION_DAYS = 60, 3, 35
 
 
@@ -43,6 +44,7 @@ class Monitor:
         self.regime_cache: dict[str, dict] = {}
         self.last_regime_run = 0.0
         self.last_daily: date | None = None
+        self.last_scout = 0.0
 
     # ----- universe (fixed base + monthly dynamic additions, decision D24) -----
     def apply_universe(self) -> None:
@@ -230,6 +232,14 @@ def main() -> None:
                 log.info("coin-list refresh: %s", mon.monthly_refresh())
             if time.time() - mon.last_regime_run > 3600:
                 mon.update_regimes()
+            if time.time() - mon.last_scout > scout.SCOUT_INTERVAL_H * 3600:
+                mon.last_scout = time.time()
+                try:
+                    creds = json.loads(REDDIT_CREDS.read_text()) if REDDIT_CREDS.is_file() else None
+                    r = scout.run_once(DYNAMIC_FILE.parent, set(mon.pairs), notify, creds)
+                    log.info("trend scout: %d headlines, alerts %s, failed %s", r["headlines_24h"], r["alerts_sent"], r["sources_failed"])
+                except Exception:
+                    log.exception("trend scout failed")
             kr, cb = mon.fetch_quotes()
             mon.cycle(kr, cb)
         except Exception:

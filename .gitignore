@@ -26,3 +26,4 @@ user_data/config.vb.private.json
 secrets_live/*
 !secrets_live/README.txt
 user_data/config.live.private.json
+secrets_scout/

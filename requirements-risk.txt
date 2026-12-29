@@ -3,3 +3,4 @@ psycopg[binary]==3.3.9
 pyotp==2.9.0
 anthropic==2.14.0
 ccxt==4.5.94
+defusedxml==0.7.1

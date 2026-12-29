@@ -35,6 +35,7 @@ if docker inspect risk >/dev/null 2>&1; then
   for f in "$REPO"/risk_state/*.json; do
     [ -f "$f" ] || continue
     [ "$(basename "$f")" = "universe.dynamic.json" ] && continue      # updated monthly by design
+    case "$(basename "$f")" in scout.json|scout_history.json) continue ;; esac   # trend scout runs every 6h by design
     age=$(( $(date +%s) - $(stat -c %Y "$f") ))
     [ "$age" -gt 300 ] && problems+=("$(basename "$f" .json) state not updated for ${age}s (service stuck?)")
   done
