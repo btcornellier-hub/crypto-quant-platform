@@ -1,0 +1,82 @@
+{
+ "A": {
+  "dev": {
+   "total_return": 0.2725953337920848,
+   "annualised": 0.049399690930127305,
+   "max_drawdown": -0.03299415626792146,
+   "round_trips": 45,
+   "funding_usd": 407.604482050618,
+   "cost_usd": 135.00914825853351,
+   "days_in_market_avg": 107.35555555555555
+  },
+  "hold": {
+   "total_return": -0.018884895663585866,
+   "annualised": -0.009927005027518865,
+   "max_drawdown": -0.019427567102491716,
+   "round_trips": 12,
+   "funding_usd": 12.451542907164153,
+   "cost_usd": 31.336438570750722,
+   "days_in_market_avg": 54.583333333333336
+  },
+  "hold_1.5x": {
+   "total_return": -0.0343458204244248,
+   "annualised": -0.018122184923226592,
+   "max_drawdown": -0.03488203565016024,
+   "round_trips": 12,
+   "funding_usd": 12.391719159719287,
+   "cost_usd": 46.7375395841445,
+   "days_in_market_avg": 54.583333333333336
+  },
+  "hold_spot_maker": {
+   "total_return": -0.00698587171661369,
+   "annualised": -0.003661680654439392,
+   "max_drawdown": -0.007533493173401684,
+   "round_trips": 12,
+   "funding_usd": 12.497227740393654,
+   "cost_usd": 19.4830994570073,
+   "days_in_market_avg": 54.583333333333336
+  },
+  "dev_spot_maker": {
+   "total_return": 0.3290534018219742,
+   "annualised": 0.05855120081001486,
+   "max_drawdown": -0.01222999190482188,
+   "round_trips": 45,
+   "funding_usd": 414.4686844359233,
+   "cost_usd": 85.415282613942,
+   "days_in_market_avg": 107.35555555555555
+  },
+  "gates": {
+   "dev_positive": "True",
+   "hold_positive": "False",
+   "hold_annualised_gt_3pct": "False",
+   "hold_1.5x_positive": "False"
+  },
+  "passed": false
+ },
+ "B": {
+  "volume_breakdown_short_v1_dev": {
+   "total_return": -0.019526560076001842,
+   "max_drawdown": -0.06538841602050849,
+   "trades": 19,
+   "profit_factor": 0.838429327849496
+  },
+  "volume_breakdown_short_v1_hold": {
+   "total_return": 0.037721739089249695,
+   "max_drawdown": -0.03602708359137807,
+   "trades": 16,
+   "profit_factor": 1.6601515614354923
+  },
+  "trend_breakdown_short_v1_dev": {
+   "total_return": -0.06548595786501066,
+   "max_drawdown": -0.14675353727996088,
+   "trades": 63,
+   "profit_factor": 0.7619528188174247
+  },
+  "trend_breakdown_short_v1_hold": {
+   "total_return": 0.10388379189158692,
+   "max_drawdown": -0.07855191487296742,
+   "trades": 33,
+   "profit_factor": 2.2013078866027183
+  }
+ }
+}

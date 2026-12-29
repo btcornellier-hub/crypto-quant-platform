@@ -135,3 +135,18 @@ Freqtrade, 2023-01 → 2026-11, hourly fill checks, 23 coins, 1% risk. Buy limit
 | ETH buy-and-hold | +1173.6% | +44.5% | −79.3% | — | — | −67.5% / +463.1% |
 
 The 30% position size exceeds the code's hard cap (25%); it was used for research only.
+
+## Protocol v8 (2026-12-29): derivatives research (D26)
+**A. Funding carry (long spot + equal short perp, 1x), BTC/ETH/SOL/XRP, 25% sleeve each: FAILED**
+
+| Period | Total | Per year | Max DD | Round trips | Funding earned | Costs |
+|---|---|---|---|---|---|---|
+| Dev 2020–2024 | +27.3% | +4.9% | −3.3% | 45 | $407.60 | $135.01 |
+| Holdout 2025-01 → 2026-11 | **−1.9%** | −1.0% | −1.9% | 12 | $12.45 | $31.34 |
+| Holdout, 1.5× costs | −3.4% | −1.8% | −3.5% | 12 | $12.39 | $46.74 |
+| Holdout, spot maker fees (info) | −0.7% | −0.4% | −0.8% | 12 | $12.50 | $19.48 |
+| Dev, spot maker fees (info) | +32.9% | +5.9% | −1.2% | 45 | $414.47 | $85.42 |
+
+Failed gates: holdout net, holdout > 3%/yr, holdout at 1.5× costs. Funding compressed in 2025–2026; costs exceeded funding earned.
+
+**B. v6 shorts with actual funding (descriptive):** trend-short dev −6.5% (was −6.1% with 0 funding), holdout +10.4% (was +10.3%); volume-short dev −2.0%, holdout +3.8%. Funding changes results by less than 0.5 points; v6 verdicts stand.
