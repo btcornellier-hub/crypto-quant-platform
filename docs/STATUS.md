@@ -73,6 +73,12 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## 2026-12-29: short-side research (Protocol v6, D25 research-only)
+- Both short families failed the pre-registered gates (lost 2020–2024, gained 2025–2026). Trend-short: +14.1% in 2022, +12.4% in 2026, −5% to −8% in up years
+- Combined long+short (descriptive): +110% vs +101% long-only, same Sharpe (0.84 vs 0.85); smoother in bear years, worse in bull years
+- Fee research: limit orders (0.40%/side) lift v1.1 Freqtrade backtest from +90% to +117% (upper bound). Candidate next test
+- Kraken US perps exist since 2026-06-15 (BTC/ETH/SOL/XRP confirmed); Freqtrade compatibility unverified
+
 ## 2026-12-28: no paper trades yet; kickstart research (Protocol v5)
 - v1.1 made 0 trades (2026-11-28 → 2026-12-27): no coin met the entry rule; 22/24 coins BEAR. Working as designed (stays in cash), not a bug
 - Variants that trade more were tested: the best by the daily engine (C: 10-day high, 1.5× volume) was worse in Freqtrade (+53% vs +90%) and would have lost ~2% in December. Recommendation: keep v1.1

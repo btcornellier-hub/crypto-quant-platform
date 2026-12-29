@@ -92,3 +92,19 @@ Context: v1.1 made 0 paper trades from 2026-11-28 to 2026-12-27. Kraken data con
 - December 2026 (Kraken data): C would have taken 3 trades (2 stop-outs, 1 flat), about **−2% of the account** after risk sizing.
 - **Decision recommended:** keep v1.1. The daily engine flatters faster-signal variants; the hourly-stop engine, which matches live behaviour more closely, contradicts it.
 - **Reproducibility note:** the v4 Freqtrade figure for v1.1 (+68.1%, 169 trades) does not reproduce. Both the current code and the v4 commit give **+90.3% / 168 trades** for the same period on today's data. v1.2 reproduces (−22.4% vs −22.1%), so the v4 rejection stands. The +68% likely came from a local data difference in the earlier workspace, which no longer exists.
+
+## Protocol v6 (2026-12-29): short-side strategies via perpetual futures (D25, research only), **both FAILED**
+Base costs: 0.05%/side futures fee plus spread/impact, 1% risk, all limits. Primary universe BTC/ETH/SOL/XRP. Development 2020–2024; holdout 2025-01 → 2026-11 (opened once).
+
+| Family (primary 4) | Dev 2020–24 | Holdout | Holdout PF / DD / trades | 1.5× costs | 10%/yr funding | Spot fees |
+|---|---|---|---|---|---|---|
+| volume_breakdown_short_v1 | −1.2% | +3.7% | 1.66 / −3.6% / 16 | +3.7% | +3.3% | +1.9% |
+| trend_breakdown_short_v1 | −6.1% | **+10.3%** | 2.20 / −7.9% / 33 | +10.1% | +8.8% | +6.7% |
+
+Failed gate: development period negative (gate 4). The all-23-coin universe (information only) was weaker: trend-short holdout +2.1%, PF 1.08.
+
+**Descriptive (not a test), trend-short on the 4 coins by year:** 2020 −0.7%, 2021 −5.3%, **2022 +14.1%** (BTC −65%), 2023 −7.8%, 2024 −5.2%, 2025 −1.9%, **2026 +12.4%** (BTC −33%).
+
+**Descriptive combined book (long v1.1 23 coins + trend-short 4 coins), 2020-01 → 2026-11:** +110.3%, max DD −17.4%, Sharpe 0.84, 306 trades, vs long-only +101.3%, −16.6%, 0.85, 207. By year (combined vs long): 2022 +5.0% vs −7.6%; 2026 +28.4% vs +11.7%; 2021 +0.2% vs +6.0%; 2023 −7.2% vs −0.9%; 2024 +30.9% vs +40.2%.
+
+Implementation facts: Freqtrade has no Kraken spot-margin support; it has a `krakenfutures` connector (Kraken's international futures venue). Compatibility with Kraken's US perps (listed on Bitnomial) is unverified.
