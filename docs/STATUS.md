@@ -74,7 +74,7 @@
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
 ## Server follow-ups (2026-12-29)
-- [x] Reddit: blocked: reddit.com/prefs/apps returns "Max clients have been reached" (Reddit gated new API apps in late 2026). Scout runs on news + CoinGecko; Reddit code path kept for later (owner choosing: skip / apply / Arctic Shift)
+- [x] Reddit: blocked: reddit.com/prefs/apps returns "Max clients have been reached" (Reddit gated new API apps in late 2026). Scout runs on news + CoinGecko; Reddit code path kept for later (owner decision 2026-12-29: skip for now; revisit if Reddit reopens access)
 - [x] 30 Ubuntu updates applied and rebooted 2026-12-29 19:59 UTC; all 7 containers back, all bots NORMAL (do NOT run do-release-upgrade to 26.04 without a snapshot and a plan)
 - [x] cloud-init: root password was stored in droplet setup data (SSH password login disabled); owner changed it with `passwd root` on 2026-12-29, so the stored copy is void. Notice file removal: owner step
 - Leftover risk_state row for inactive volume-breakout-live (created 19:22 by the pre-update supervisor): status now shows it as INACTIVE and reports omit it
