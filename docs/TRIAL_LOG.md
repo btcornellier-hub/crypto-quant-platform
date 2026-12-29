@@ -123,3 +123,15 @@ Freqtrade, 2023-01 → 2026-11, hourly fill checks, 23 coins, 1% risk. Buy limit
 - Gates (primary): return > baseline ✔, PF ≥ baseline ✔, DD within 3 points ✔ → **pass**.
 - Exits in the baseline: 93 stops (always taker), 68 time, 7 signal.
 - The improvement is not monotonic in the offset (+3.8 to +21.2 points). Which trades get missed matters more than the fee saving.
+
+## Risk scaling, descriptive (2026-12-29): volume_breakout v1.1, research engine, 2020-01 → 2026-11, $1,000
+| Setting | Total | Per year | Max DD | Sharpe | Drawdown halts | Worst / best year |
+|---|---|---|---|---|---|---|
+| 1% risk, 10% pos, 30% exposure (current) | +101.3% | +10.7% | −16.6% | 0.85 | 3 | −7.6% / +40.2% |
+| 2% risk, 20% pos, 60% exposure | +241.6% | +19.4% | −27.7% | 0.86 | 9 | −11.5% / +66.4% |
+| 3% risk, 30% pos, 90% exposure | +66.0% | +7.6% | −59.7% | 0.39 | 21 | −24.1% / +71.2% |
+| 3% risk, same caps, no drawdown halt | +148.6% | +14.1% | −50.4% | 0.56 | 0 | −20.6% / +79.7% |
+| BTC buy-and-hold | +727.9% | +35.8% | −76.6% | — | — | −64.2% / +301.7% |
+| ETH buy-and-hold | +1173.6% | +44.5% | −79.3% | — | — | −67.5% / +463.1% |
+
+The 30% position size exceeds the code's hard cap (25%); it was used for research only.
