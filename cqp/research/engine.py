@@ -30,6 +30,7 @@ class Position:
     group: str
     peak: float = 0.0
     protected: bool = False
+    side: int = 1          # +1 long, -1 short (PROTOCOL_v6)
 
 
 @dataclass
@@ -49,11 +50,19 @@ def _cost_frac(row, group, notional, cost_mult):
 
 
 def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, capital: float = 1000.0,
-        cost_mult: float = 1.0, delay: int = 0, limits=None, protect: dict | None = None) -> Result:
+        cost_mult: float = 1.0, delay: int = 0, limits=None, protect: dict | None = None,
+        short_fee: float | None = None, short_funding_annual: float = 0.0) -> Result:
     """protect (PROTOCOL_v4), e.g. {"breakeven_at": .10, "breakeven_stop": .018, "trail_at": .20, "trail_pct": .10}:
-    raised stops are computed at the day's close from the day's high and apply from the NEXT day (pessimistic)."""
+    raised stops are computed at the day's close from the day's high and apply from the NEXT day (pessimistic).
+    Shorts (PROTOCOL_v6): a signal tuple with a 5th element -1 is a short. Collateral model: no cash is spent at
+    entry (fees only), P&L = qty * (entry - exit). short_fee overrides the per-side fee for shorts (x cost_mult);
+    short_funding_annual is charged daily on short notional (positive = cost to shorts)."""
     limits = limits or L.load()
     fee = limits.costs["fee_per_side"] * cost_mult
+    sfee = fee if short_fee is None else short_fee * cost_mult
+
+    def fee_of(side):
+        return fee if side > 0 else sfee
     dates = sorted(set().union(*[df.loc[start:end].index for df in frames.values()]))
     cash, positions, trades, eq_hist, expo, events = capital, {}, [], [], [], []
     mode, mode_since, reset_at = NORMAL, None, None
@@ -71,13 +80,20 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
         notional = qty * price
         r = row(pos.pair, d)
         slip = _cost_frac(r, pos.group, notional, cost_mult) if r is not None else 0.001
-        fill = price * (1 - slip)
-        proceeds = qty * fill
-        f = proceeds * fee
-        cash += proceeds - f
         entry_fee_share = pos.fees * fraction
-        pnl = proceeds - f - qty * pos.entry_price - entry_fee_share
-        trades.append({"pair": pos.pair, "group": pos.group, "entry_date": pos.entry_date, "exit_date": d,
+        if pos.side > 0:
+            fill = price * (1 - slip)
+            proceeds = qty * fill
+            f = proceeds * fee
+            cash += proceeds - f
+            pnl = proceeds - f - qty * pos.entry_price - entry_fee_share
+        else:
+            fill = price * (1 + slip)
+            f = qty * fill * sfee
+            gross = qty * (pos.entry_price - fill)
+            cash += gross - f
+            pnl = gross - f - entry_fee_share
+        trades.append({"pair": pos.pair, "side": "long" if pos.side > 0 else "short", "group": pos.group, "entry_date": pos.entry_date, "exit_date": d,
                        "entry": pos.entry_price, "exit": fill, "qty": qty, "pnl": pnl,
                        "fees": f + entry_fee_share, "r": pnl / (pos.risk_usd * fraction) if pos.risk_usd else 0.0,
                        "reason": reason, "days": (d - pos.entry_date).days})
@@ -100,6 +116,7 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
                 pending_exit.pop(pair)
         still_pending = []
         for pair, stop_frac, sig_date in pending_entry:
+            side = signals[pair][4] if len(signals[pair]) > 4 else 1
             if (d - sig_date).days < 1 + delay:
                 still_pending.append((pair, stop_frac, sig_date))
                 continue
@@ -109,29 +126,35 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
             equity_prev = eq_hist[-1][1] if eq_hist else capital
             open_exposure = sum(p.qty * row(p.pair, d)["open"] for p in positions.values() if row(p.pair, d) is not None)
             stake, _ = position_size(equity_prev, r["open"], r["open"] * (1 - stop_frac), limits, open_exposure)
-            stake = min(stake, cash / (1 + fee))
+            if side > 0:
+                stake = min(stake, cash / (1 + fee))
             if stake < MIN_STAKE_USD:
                 continue
-            fill = r["open"] * (1 + _cost_frac(r, r["group"], stake, cost_mult))
+            slip0 = _cost_frac(r, r["group"], stake, cost_mult)
+            fill = r["open"] * (1 + slip0 * side)
             qty = stake / fill
-            f = stake * fee
-            cash -= stake + f
-            stop = fill * (1 - stop_frac)
-            risk_usd = qty * (fill - stop) + 2 * f + qty * fill * limits.costs["slippage_allowance"]
-            positions[pair] = Position(pair, qty, fill, stop, d, risk_usd, f, r["group"])
+            f = stake * fee_of(side)
+            cash -= (stake + f) if side > 0 else f
+            stop = fill * (1 - stop_frac * side)
+            risk_usd = qty * abs(fill - stop) + 2 * f + qty * fill * limits.costs["slippage_allowance"]
+            positions[pair] = Position(pair, qty, fill, stop, d, risk_usd, f, r["group"], side=side)
         pending_entry = still_pending
 
         # 2) Intraday stops (pessimistic gap handling)
         for pair, pos in list(positions.items()):
             r = row(pair, d)
-            if r is not None and r["low"] <= pos.stop:
+            if r is None:
+                continue
+            if pos.side > 0 and r["low"] <= pos.stop:
                 close_position(pos, d, min(r["open"], pos.stop), "protect_stop" if pos.protected else "stop")
+            elif pos.side < 0 and r["high"] >= pos.stop:
+                close_position(pos, d, max(r["open"], pos.stop), "stop")
 
         # 2b) Gain protection: raise stops at today's close for tomorrow
         if protect:
             for pair, pos in positions.items():
                 r = row(pair, d)
-                if r is None:
+                if r is None or pos.side < 0:
                     continue
                 pos.peak = max(pos.peak or pos.entry_price, float(r["high"]))
                 gain = pos.peak / pos.entry_price - 1
@@ -144,10 +167,21 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
                     pos.stop, pos.protected = new, True
 
         # 3) Close: mark to market net of exit fee, record
-        mtm = sum(p.qty * row(p.pair, d)["close"] for p in positions.values() if row(p.pair, d) is not None)
-        equity = cash + mtm * (1 - fee)
+        if short_funding_annual:
+            for p in positions.values():
+                if p.side < 0 and (r := row(p.pair, d)) is not None:
+                    cash -= p.qty * r["close"] * short_funding_annual / 365.0
+        value, gross_notional = 0.0, 0.0
+        for p in positions.values():
+            r = row(p.pair, d)
+            if r is None:
+                continue
+            notional = p.qty * r["close"]
+            gross_notional += notional
+            value += notional * (1 - fee) if p.side > 0 else p.qty * (p.entry_price - r["close"]) - notional * sfee
+        equity = cash + value
         eq_hist.append((d, equity))
-        expo.append((d, mtm / equity if equity > 0 else 0))
+        expo.append((d, gross_notional / equity if equity > 0 else 0))
 
         # 4) Account loss policy (same code as the live supervisor)
         if mode in (HALTED, WEEKLY_LOCK) and mode_since is not None and (d - mode_since).days >= HALT_COOLOFF_DAYS:
@@ -166,7 +200,7 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
 
         # 5) Signals at today's close -> orders for a later open
         for pair, pos in positions.items():
-            entry_s, exit_s, _, max_hold = signals[pair]
+            entry_s, exit_s, _, max_hold = signals[pair][:4]
             if pair in pending_exit:
                 continue
             if d in exit_s.index and bool(exit_s.loc[d]):
@@ -175,12 +209,13 @@ def run(frames: dict[str, pd.DataFrame], signals: dict, start: str, end: str, ca
                 pending_exit[pair] = ("time", 1.0, d)
         if mode == NORMAL:
             cands = []
-            for pair, (entry_s, _, stop_frac, _) in signals.items():
+            for pair, sig in signals.items():
+                entry_s, stop_frac, side = sig[0], sig[2], (sig[4] if len(sig) > 4 else 1)
                 r = row(pair, d)
                 if r is None or pair in positions or not bool(r["eligible"]):
                     continue
                 if d in entry_s.index and bool(entry_s.loc[d]) and not math.isnan(stop_frac.loc[d]):
-                    cands.append((r["ret20"] if not math.isnan(r["ret20"]) else 0.0, pair, float(stop_frac.loc[d])))
+                    cands.append((side * (r["ret20"] if not math.isnan(r["ret20"]) else 0.0), pair, float(stop_frac.loc[d])))
             groups = {}
             for p in positions.values():
                 groups[p.group] = groups.get(p.group, 0) + 1

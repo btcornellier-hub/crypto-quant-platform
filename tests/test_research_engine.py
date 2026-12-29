@@ -158,3 +158,61 @@ def test_protect_cannot_beat_an_overnight_gap():
     t = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [], stop_frac=0.09)}, "2024-01-01", "2024-02-29",
               limits=limits_with_risk(0.01), protect=PROTECT).trades.iloc[0]
     assert t.reason == "protect_stop" and t.exit < 90 and t.pnl < 0    # gap risk remains (documented, D12)
+
+
+# ---------- shorts (PROTOCOL_v6) ----------
+def ssig(df, entry_days=(), exit_days=(), stop_frac=0.05, max_hold=None):
+    return sig(df, entry_days, exit_days, stop_frac, max_hold) + (-1,)
+
+
+def test_short_profits_when_price_falls_and_costs_are_charged():
+    df = synth([100] * 10 + list(np.linspace(100, 80, 20)) + [80] * 30)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": ssig(df, [5], [30], stop_frac=0.10)}, "2024-01-01", "2024-02-29",
+                short_fee=0.0005)
+    t = res.trades.iloc[0]
+    assert t.side == "short" and t.entry_date == df.index[6]
+    gross = t.qty * (t.entry - t.exit)
+    assert t.pnl > 0 and t.pnl == pytest.approx(gross - t.fees, rel=1e-9)
+    assert t.fees == pytest.approx(t.qty * t.entry * 0.0005 + t.qty * t.exit * 0.0005, rel=1e-6)
+    assert res.equity.iloc[-1] == pytest.approx(1000 + t.pnl, rel=1e-9)
+
+
+def test_short_stop_above_entry_and_gap_fills_at_open():
+    p = [100] * 10 + [130] * 50                      # gap up through the stop on day 10
+    df = synth(p)
+    res = E.run({"BTC/USD": df}, {"BTC/USD": ssig(df, [5], stop_frac=0.10)}, "2024-01-01", "2024-02-29", short_fee=0.0005)
+    t = res.trades.iloc[0]
+    assert t.reason == "stop" and t.exit_date == df.index[10]
+    assert t.exit == pytest.approx(130 * (1 + 0.0001), rel=0.01)   # filled at the gap open, worse than the 110 stop
+    assert t.pnl < 0
+
+
+def test_short_sizing_matches_long_and_uses_no_cash():
+    df = synth([100] * 60)
+    L3 = limits_with_risk(0.003)
+    rl = E.run({"BTC/USD": df}, {"BTC/USD": sig(df, [5], [10], stop_frac=0.03)}, "2024-01-01", "2024-02-29", limits=L3)
+    rs = E.run({"BTC/USD": df}, {"BTC/USD": ssig(df, [5], [10], stop_frac=0.03)}, "2024-01-01", "2024-02-29", limits=L3)
+    nl, ns = rl.trades.iloc[0], rs.trades.iloc[0]
+    assert ns.qty * ns.entry == pytest.approx(nl.qty * nl.entry, rel=0.01)   # same RiskGate stake
+    assert rs.exposure.max() <= 0.30 + 1e-9
+
+
+def test_short_funding_cost_reduces_equity():
+    df = synth([100] * 60)
+    a = E.run({"BTC/USD": df}, {"BTC/USD": ssig(df, [5], stop_frac=0.10)}, "2024-01-01", "2024-02-29", short_fee=0.0005)
+    b = E.run({"BTC/USD": df}, {"BTC/USD": ssig(df, [5], stop_frac=0.10)}, "2024-01-01", "2024-02-29", short_fee=0.0005,
+              short_funding_annual=0.10)
+    n = a.trades.iloc[0].qty * 100
+    held = (a.trades.iloc[0].exit_date - a.trades.iloc[0].entry_date).days + 1
+    assert a.equity.iloc[-1] - b.equity.iloc[-1] == pytest.approx(n * 0.10 / 365 * held, rel=0.05)
+
+
+def test_short_entry_rule_mirrors_long():
+    from cqp.research.signals import volume_breakdown_short_v1
+    p = [100.0] * 30 + [90.0]
+    df = synth(p)
+    df.loc[df.index[-1], ["open", "high", "low", "close"]] = [100.0, 100.0, 89.0, 90.0]
+    df.loc[df.index[-1], "volume"] = df["volume"].iloc[0] * 3
+    df["atr20"] = 1.0; df["btc_regime"] = "BEAR"
+    e, x, sf, mh, side = volume_breakdown_short_v1({"X": df}, {"N": 20, "vol_mult": 2.0})["X"]
+    assert bool(e.iloc[-1]) and side == -1 and mh == 15

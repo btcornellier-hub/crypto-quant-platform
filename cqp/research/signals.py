@@ -114,6 +114,31 @@ def range_reversion_v1(frames, p):
     return out
 
 
+# ---------- short families (PROTOCOL_v6): 5th tuple element -1 marks a short ----------
+def volume_breakdown_short_v1(frames, p):
+    out = {}
+    for pair, df in frames.items():
+        ll = df["low"].rolling(p["N"]).min().shift(1)
+        hh10 = df["high"].rolling(10).max().shift(1)
+        vavg = df["volume"].rolling(20).mean().shift(1)
+        rng = (df["high"] - df["low"]).replace(0, np.nan)
+        weak = (df["high"] - df["close"]) / rng >= 0.75
+        entry = (df["close"] < ll) & (df["volume"] > p["vol_mult"] * vavg) & weak
+        out[pair] = (entry, df["close"] > hh10, 2.0 * df["atr20"] / df["close"], 15, -1)
+    return out
+
+
+def trend_breakdown_short_v1(frames, p):
+    out = {}
+    for pair, df in frames.items():
+        ll = df["low"].rolling(p["N"]).min().shift(1)
+        hh = df["high"].rolling(p["M"]).max().shift(1)
+        e = df["close"].ewm(span=p["ema"], adjust=False).mean()
+        entry = (df["close"] < ll) & (df["close"] < e) & (df["btc_regime"] != "BULL")
+        out[pair] = (entry, df["close"] > hh, p["atr_mult"] * df["atr20"] / df["close"], None, -1)
+    return out
+
+
 FAMILIES = {
     "trend_breakout_v3": trend_breakout_v3,
     "regime_filter_test": regime_filter_test,
@@ -121,4 +146,6 @@ FAMILIES = {
     "squeeze_breakout_v1": squeeze_breakout_v1,
     "volume_breakout_v1": volume_breakout_v1,
     "range_reversion_v1": range_reversion_v1,
+    "volume_breakdown_short_v1": volume_breakdown_short_v1,
+    "trend_breakdown_short_v1": trend_breakdown_short_v1,
 }
