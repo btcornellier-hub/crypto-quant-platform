@@ -1,6 +1,7 @@
 """volume_breakout v1.4 candidate (PROTOCOL_v7): v1.1 signals/exits/stops/sizing with MAKER entries:
-buy limit rests at entry-day open x (1 - ENTRY_OFFSET) for up to 24h; unfilled = trade skipped.
-Research candidate; not deployed."""
+buy limit rests ENTRY_OFFSET (0.25%) below the proposed price for up to 24h (config.vb.json unfilledtimeout); unfilled =
+trade skipped. Exits are unchanged (instant). Passed PROTOCOL_v7: +94.1% vs +90.3% (2023-01 -> 2026-11, all exits taker).
+Deployed to the PAPER challenger 2026-12-29 (owner decision D29), replacing v1.1. Parameters frozen."""
 import os
 
 from VolumeBreakoutV1 import VolumeBreakoutV1

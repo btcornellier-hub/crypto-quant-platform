@@ -73,6 +73,10 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## 2026-12-29: v1.4 (limit-order entries) for the paper challenger: built, pending server install `scripts/install-v14.sh` (D29)
+- Deployed config reproduces PROTOCOL_v7 primary exactly: +94.1%, PF 1.91, DD −11.4%, 162 trades (2023-01 → 2026-11, accounting A).
+- Live bot (off) keeps v1.1 execution; a live switch to v1.4 would be a separate decision after paper fill evidence.
+
 ## Server follow-ups (2026-12-29)
 - [x] Reddit: blocked: reddit.com/prefs/apps returns "Max clients have been reached" (Reddit gated new API apps in late 2026). Scout runs on news + CoinGecko; Reddit code path kept for later (owner decision 2026-12-29: skip for now; revisit if Reddit reopens access)
 - [x] 30 Ubuntu updates applied and rebooted 2026-12-29 19:59 UTC; all 7 containers back, all bots NORMAL (do NOT run do-release-upgrade to 26.04 without a snapshot and a plan)

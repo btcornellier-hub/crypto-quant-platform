@@ -1,6 +1,6 @@
 {
-  "$comment": "PAPER CHALLENGER: volume_breakout v1.1 (protocol v3: 23 coins, 1% risk). dry_run must stay true. Private settings live in config.vb.private.json on the server only.",
-  "bot_name": "volume-breakout-v1.1",
+  "$comment": "PAPER CHALLENGER: volume_breakout v1.4 (protocol v7: v1.1 signals with resting limit-order entries 0.25% below price, up to 24h; owner decision D29). dry_run must stay true. Private settings live in config.vb.private.json on the server only.",
+  "bot_name": "volume-breakout-v1.4",
   "dry_run": true,
   "dry_run_wallet": 1000,
   "stake_currency": "USD",
@@ -10,7 +10,7 @@
   "timeframe": "1d",
   "cancel_open_orders_on_exit": false,
   "unfilledtimeout": {
-    "entry": 30,
+    "entry": 1440,
     "exit": 30,
     "unit": "minutes"
   },
