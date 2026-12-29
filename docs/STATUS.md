@@ -76,7 +76,7 @@
 ## Server follow-ups (2026-12-29)
 - [x] Reddit: blocked: reddit.com/prefs/apps returns "Max clients have been reached" (Reddit gated new API apps in late 2026). Scout runs on news + CoinGecko; Reddit code path kept for later (owner choosing: skip / apply / Arctic Shift)
 - [x] 30 Ubuntu updates applied and rebooted 2026-12-29 19:59 UTC; all 7 containers back, all bots NORMAL (do NOT run do-release-upgrade to 26.04 without a snapshot and a plan)
-- [ ] cloud-init: a root password is stored in droplet setup data (SSH password login is disabled). Owner to run `passwd root` (new random password) and remove /etc/update-motd.d/93-cve-cloud-init
+- [x] cloud-init: root password was stored in droplet setup data (SSH password login disabled); owner changed it with `passwd root` on 2026-12-29, so the stored copy is void. Notice file removal: owner step
 - Leftover risk_state row for inactive volume-breakout-live (created 19:22 by the pre-update supervisor): status now shows it as INACTIVE and reports omit it
 - Phase 6 live plumbing code is now on the server (pulled 2026-12-29); live remains OFF (no keys, no live.enabled)
 
