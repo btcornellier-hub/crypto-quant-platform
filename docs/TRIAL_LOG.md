@@ -150,3 +150,22 @@ The 30% position size exceeds the code's hard cap (25%); it was used for researc
 Failed gates: holdout net, holdout > 3%/yr, holdout at 1.5× costs. Funding compressed in 2025–2026; costs exceeded funding earned.
 
 **B. v6 shorts with actual funding (descriptive):** trend-short dev −6.5% (was −6.1% with 0 funding), holdout +10.4% (was +10.3%); volume-short dev −2.0%, holdout +3.8%. Funding changes results by less than 0.5 points; v6 verdicts stand.
+
+## Protocol v9 (2026-12-29): walk-forward adaptive selection: PASSED its gates (vs L1), but beaten by three fixed books
+2021-01 → 2026-11, $1,000, monthly pick by trailing-365d Sharpe, 1% switching cost.
+
+| Book | Total | Per year | Max DD | Sharpe |
+|---|---|---|---|---|
+| **Adaptive selector** | **+96.2%** | +12.1% | −27.5% | 0.76 |
+| L1 v1.1 long 1% (current) | +62.2% | +8.5% | −16.6% | 0.70 |
+| L2 v1.1 long 2% | +133.6% | +15.4% | −27.7% | 0.72 |
+| T1 trend_breakout_v3 long 1% | +117.7% | +14.1% | −27.2% | **0.88** |
+| S1 trend-short 4 perps 1% | +3.8% | +0.6% | −18.9% | 0.13 |
+| LS1 L1+S1 1% | +70.0% | +9.4% | −18.0% | 0.71 |
+| LS2 L2+S1 2% | +128.0% | +15.0% | −29.7% | 0.67 |
+| BTC buy-and-hold | +103.2% | +12.7% | −76.6% | 0.49 |
+
+- Months held: T1 22, S1 13, L1 12, L2 11, CASH 6, LS2 6, LS1 1. 12 switches. November 2026 pick: LS1.
+- By year (adaptive / L2): 2021 +56.8% / +13.0%; 2022 −3.7% / −11.5%; 2023 −9.5% / −5.2%; 2024 +14.9% / +66.4%; 2025 +15.3% / +15.3%; 2026 +8.4% / +28.4%.
+- The adaptive book beat L1 on return and Sharpe but trailed L2, T1 and LS2 on return, and T1 on Sharpe. Trailing-Sharpe switching lagged regime turns (it missed most of 2024's rise).
+- Note: T1 (trend_breakout_v3) at 1% risk: +117.7%, Sharpe 0.88. It was rejected at 0.3% risk in Phase 3 and never re-tested at 1% with an untouched holdout.

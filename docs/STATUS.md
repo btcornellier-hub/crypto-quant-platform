@@ -73,6 +73,8 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## 2026-12-29: Protocol v9 adaptive selector: passed vs L1 (+96% vs +62%, 2021–26) but trailed fixed L2 (+134%), T1 (+118%), LS2 (+128%)
+
 ## 2026-12-29: derivatives (D26, research/paper, 1x)
 - Kraken US perps: CFTC-regulated via Bitnomial; ~15% margin floor (~6.5x max), 8h funding, $0.0113/contract/side (fees waived to 2027-03-04)
 - Freqtrade 2026.10 + `krakenfutures` verified 2026-12-29 in the dev environment: 194 USD perp pairs listed (PF_XBTUSD, PF_ETHUSD, PF_SOLUSD, PF_XRPUSD), live tickers and funding readable. This is Kraken's international futures venue; whether the same API serves US (Bitnomial) accounts is unverified. Exchange shows up to 100x/50x leverage: any paper futures bot must pin leverage to 1x

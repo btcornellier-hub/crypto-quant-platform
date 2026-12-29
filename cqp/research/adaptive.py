@@ -9,7 +9,8 @@ def walk_forward(curves: dict[str, pd.Series], start: str, lookback_days: int = 
     """curves: {name: daily equity}. CASH is implicit. Returns (equity series, picks list)."""
     rets = pd.DataFrame({k: v.pct_change() for k, v in curves.items()}).fillna(0.0)
     rets["CASH"] = 0.0
-    months = pd.date_range(start, rets.index[-1], freq="MS", tz=rets.index.tz)
+    tz = rets.index.tz
+    months = pd.date_range(pd.Timestamp(start).tz_localize(tz) if tz else pd.Timestamp(start), rets.index[-1], freq="MS")
     eq, cur, picks, val = [], None, [], 1000.0
     for i, m in enumerate(months):
         end = months[i + 1] if i + 1 < len(months) else rets.index[-1] + pd.Timedelta(days=1)
