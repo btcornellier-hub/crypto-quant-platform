@@ -194,3 +194,10 @@ Caps scale with risk: position = 10× risk (max 25%), exposure = 30× risk (max 
 All in-sample: the best of 15 configurations is selected on the same data. T1 = trend_breakout_v3 (Phase 3 family, rejected at 0.3% risk).
 
 **$20k, 10-year projection (hypothetical):** bootstrap of the daily returns above (30-day blocks, 10,000 paths, $40/mo costs, pre-tax). Medians at year 10: VB 1% $45.8k; VB 2% $105k; T1 2% $571k (10th–90th: $154k–$2.27M); VB+T1 1.5% $535k; BTC hold $406k (99% of BTC paths fell ≥50% at some point vs 4% for T1 2%).
+
+## D28 trend bot, Freqtrade cross-check (2026-12-29): trend_breakout_v3 at 2% / 20% / 60%, 23 static coins, 1h stop detail
+| Period | Total | CAGR | Profit factor | Trades | Max underwater (equity / balance) | Market change |
+|---|---|---|---|---|---|---|
+| 2023-01 → 2026-11 | +266.1% | 39.3% | 2.82 | 133 | 14.3% / 26.8% | +129.0% |
+| 2021-01 → 2026-11 | +324.3% | 28.2% | 2.52 | 181 | 25.3% / 36.6% | +47.9% |
+Freqtrade backtests do not apply the supervisor's loss halts; the research engine (which does) shows 15 drawdown halts 2020-01 → 2026-11 at this setting. In-sample selection (best of 15 grid settings).

@@ -73,6 +73,12 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## 2026-12-29: Trend breakout v3 paper bot at 2% built (pending server install: `scripts/install-trend-bot.sh`, needs authenticator code; D28)
+- Risk limits v4: `bot_overrides` (sizing only) for trend-breakout-v3: 2% / 20% / 60%. Other bots unchanged at 1% / 10% / 30%.
+- Freqtrade check (1h detail, 23 coins, no supervisor halts): 2023-01 → 2026-11 +266% (CAGR 39.3%, PF 2.82, 133 trades, max underwater 14.3% equity / 26.8% balance); 2021-01 → 2026-11 +324% (CAGR 28.2%, PF 2.52, 181 trades, 25.3% / 36.6%).
+- Expect the 10% drawdown halt to fire about twice a year (research engine: 15 halts 2020–2026); each restart needs the owner's code.
+- BTC regime BEAR on 2026-12-29: the bot holds cash until it changes. Dashboard on Tailscale port 8444.
+
 ## 2026-12-29: Trend scout built (pending server install: `scripts/install-scout.sh`)
 - Every 10 min (env CQP_SCOUT_MINUTES, min 5): CoinDesk/Cointelegraph/Decrypt RSS + CoinGecko trending (+ Reddit if `set-reddit-key.sh` run); verified against Kraken+Coinbase listing, ≥$1M volume, ≤0.5% spread, ≥60 days listed, volume ≥1.5× 7-day avg. Telegram alert = research lead only; 7-day cooldown per coin. First live dry run: VVV (trending #1, 2.8× volume), PUMP (#5, 2.1×).
 - Reddit: environment tool cannot allowlist reddit.com for this dev workspace; server code path is unit-tested only.

@@ -31,10 +31,14 @@ def ctx(**kw):
 
 
 # ---------- approved limits file ----------
-def test_limits_file_matches_owner_decisions_d11_d20_d22():
-    a = L.load().account
+def test_limits_file_matches_owner_decisions_d11_d20_d22_d28():
+    lim = L.load()
+    a = lim.account
     assert (a["max_position_pct"], a["max_exposure_pct"], a["risk_per_trade_pct"]) == (0.10, 0.30, 0.01)
-    assert L.load().raw["version"] == 3
+    assert (a["daily_loss_pct"], a["weekly_loss_pct"], a["max_drawdown_pct"]) == (0.02, 0.05, 0.10)
+    assert lim.raw["version"] == 4
+    ov = {k: v for k, v in lim.raw["bot_overrides"].items() if not k.startswith("$")}
+    assert ov == {"trend-breakout-v3": {"risk_per_trade_pct": 0.02, "max_position_pct": 0.20, "max_exposure_pct": 0.60}}
 
 
 def test_v2_risk_sizing():
@@ -144,5 +148,5 @@ def test_bot_registry_loads_with_metadata_and_unknown_fields(tmp_path, monkeypat
     f = tmp_path / "bots.json"; f.write_text(_j.dumps(reg))
     monkeypatch.setattr(S, "BOTS_FILE", f)
     bots = S.load_bots()
-    assert {b.name for b in bots} == {"v2-reference", "volume-breakout-v1"}
+    assert {b.name for b in bots} == {"v2-reference", "volume-breakout-v1", "trend-breakout-v3"}   # live bot inactive
     assert next(b for b in bots if b.name == "volume-breakout-v1").enforcement == "enforce"

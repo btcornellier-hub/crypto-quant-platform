@@ -170,7 +170,8 @@ def test_assistant_tools_are_read_or_queue_only(env):
 def test_pause_needs_no_code_and_hits_every_bot(env):
     bot = B.Bot(env.conn, NS(send_document=lambda *a, **k: None), None)
     assert "Paused" in bot.handle("/pause")
-    assert {(n, p) for n, p, _ in env.calls} == {("v2-reference", "stopentry"), ("volume-breakout-v1", "stopentry")}
+    assert {(n, p) for n, p, _ in env.calls} == {("v2-reference", "stopentry"), ("volume-breakout-v1", "stopentry"),
+                                                 ("trend-breakout-v3", "stopentry")}
 
 
 def test_unpause_requires_valid_unused_code(env):

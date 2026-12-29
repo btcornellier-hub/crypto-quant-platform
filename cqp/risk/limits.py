@@ -19,6 +19,10 @@ HARD_CEILINGS = {
 }
 
 
+# Per-bot overrides may change position SIZING only. Loss limits (daily/weekly/drawdown) are always account-wide.
+OVERRIDE_KEYS = {"risk_per_trade_pct", "max_position_pct", "max_exposure_pct"}
+
+
 class LimitsError(ValueError):
     pass
 
@@ -43,6 +47,15 @@ class Limits:
     @property
     def supervisor(self) -> dict:
         return self.raw["supervisor"]
+
+    def for_bot(self, name: str) -> "Limits":
+        """Limits for one bot: the account section with that bot's approved sizing overrides applied.
+        Same sha256 (the owner approves the whole file, overrides included)."""
+        ov = (self.raw.get("bot_overrides") or {}).get(name)
+        if not ov:
+            return self
+        raw = {**self.raw, "account": {**self.raw["account"], **{k: v for k, v in ov.items() if k in OVERRIDE_KEYS}}}
+        return Limits(raw=raw, sha256=self.sha256)
 
 
 def file_sha256(path: Path | str) -> str:
@@ -69,6 +82,21 @@ def validate(raw: dict) -> None:
     for key in ("max_entries_per_day", "max_positions_per_group", "max_data_age_seconds"):
         if not isinstance(filt.get(key), int) or filt[key] <= 0:
             raise LimitsError(f"entry_filters.{key} must be a positive integer")
+    for bot, ov in (raw.get("bot_overrides") or {}).items():
+        if bot.startswith("$"):
+            continue
+        if not isinstance(ov, dict) or not ov:
+            raise LimitsError(f"bot_overrides.{bot} must be a non-empty object")
+        bad = set(ov) - OVERRIDE_KEYS
+        if bad:
+            raise LimitsError(f"bot_overrides.{bot}: only sizing keys may be overridden, not {sorted(bad)}")
+        merged = {**acct, **ov}
+        for key in OVERRIDE_KEYS:
+            v = merged[key]
+            if not isinstance(v, (int, float)) or not (0 < v <= HARD_CEILINGS[key]):
+                raise LimitsError(f"bot_overrides.{bot}.{key}={v!r} must be in (0, {HARD_CEILINGS[key]}]")
+        if merged["max_position_pct"] > merged["max_exposure_pct"]:
+            raise LimitsError(f"bot_overrides.{bot}: max_position_pct cannot exceed max_exposure_pct")
     for key in ("fee_per_side", "slippage_allowance"):
         v = costs.get(key)
         if not isinstance(v, (int, float)) or not (0 <= v < 0.05):

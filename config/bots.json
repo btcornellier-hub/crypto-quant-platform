@@ -22,6 +22,17 @@
     "starting_capital": 1000
   },
   {
+    "name": "trend-breakout-v3",
+    "label": "Trend breakout v3 at 2% risk, 23 coins (paper)",
+    "api_url": "http://freqtrade-tb:8082/api/v1",
+    "enforcement": "enforce",
+    "state_file": "/risk_state/trend-breakout-v3.json",
+    "kind": "paper",
+    "role": "challenger (risk-enforced; 2% sizing override, D28)",
+    "started": "2026-12-29",
+    "starting_capital": 1000
+  },
+  {
     "name": "volume-breakout-live",
     "label": "Volume breakout LIVE (real money, Kraken)",
     "api_url": "http://freqtrade-live:8083/api/v1",

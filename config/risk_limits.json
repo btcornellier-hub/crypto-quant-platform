@@ -1,6 +1,6 @@
 {
-  "$comment": "APPROVED RISK LIMITS. v1 approved 2026-11-28 (D11). v2: risk_per_trade 0.75% (D20). v3: risk_per_trade 1.0% (owner decision D22, 2026-11-29); takes effect only after the owner re-approves on the server with an authenticator code (scripts/risk.sh approve-limits). Any edit changes this file's hash and blocks new entries until re-approved. Strategies and AI agents cannot change these values.",
-  "version": 3,
+  "$comment": "APPROVED RISK LIMITS. v1 approved 2026-11-28 (D11). v2: risk_per_trade 0.75% (D20). v3: risk_per_trade 1.0% (owner decision D22, 2026-11-29); takes effect only after the owner re-approves on the server with an authenticator code (scripts/risk.sh approve-limits). Any edit changes this file's hash and blocks new entries until re-approved. Strategies and AI agents cannot change these values. v4: per-bot sizing override for the trend-breakout-v3 PAPER bot only: 2% risk per trade, 20% max position, 60% max exposure (owner decision D28, 2026-12-29). Loss limits stay account-wide and unchanged. Takes effect after the owner re-approves on the server.",
+  "version": 4,
   "account": {
     "max_position_pct": 0.1,
     "max_exposure_pct": 0.3,
@@ -31,5 +31,13 @@
   "supervisor": {
     "poll_seconds": 60,
     "state_file_max_age_seconds": 180
+  },
+  "bot_overrides": {
+    "$comment": "Sizing only (risk_per_trade_pct, max_position_pct, max_exposure_pct); loss limits cannot be overridden. Hard ceilings in cqp/risk/limits.py still apply.",
+    "trend-breakout-v3": {
+      "risk_per_trade_pct": 0.02,
+      "max_position_pct": 0.2,
+      "max_exposure_pct": 0.6
+    }
   }
 }

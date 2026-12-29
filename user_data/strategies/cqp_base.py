@@ -53,9 +53,10 @@ class RiskManagedStrategy(IStrategy):
     max_hold_days: int | None = None
 
     def bot_start(self, **kwargs) -> None:
-        self.cqp_limits = cqp_limits.load(LIMITS_FILE)
         # state-file name: per-bot config ("cqp_bot_name") so the same strategy can run as paper and live bots
         self.cqp_name = self.config.get("cqp_bot_name", self.BOT_NAME)
+        # approved limits, with this bot's approved sizing overrides (bot_overrides in risk_limits.json) applied
+        self.cqp_limits = cqp_limits.load(LIMITS_FILE).for_bot(self.cqp_name)
         self.cqp_groups = {p["pair"]: p["group"] for p in json.loads(UNIVERSE_FILE.read_text())["pairs"]}
 
     def _group(self, pair: str) -> str:

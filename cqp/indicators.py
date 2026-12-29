@@ -31,3 +31,16 @@ def volume_breakout_signals(df: pd.DataFrame, N: int = 20, vol_mult: float = 2.0
     out["vb_exit"] = df["close"] < ll
     out["vb_stop_frac"] = 2.0 * atr(df, 20) / df["close"]
     return out
+
+
+def trend_breakout_signals(df: pd.DataFrame, btc_bear: pd.Series, N: int = 20, M: int = 10, ema: int = 100,
+                           atr_mult: float = 2.5) -> pd.DataFrame:
+    """trend_breakout_v3 (strategies/specs.json defaults), identical to cqp.research.signals._breakout.
+    Entry: close > prior N-day high AND close > EMA(ema) AND BTC regime is not BEAR (btc_bear aligned to df).
+    Exit: close < prior M-day low. Stop: atr_mult x ATR(20) below entry. All rolling windows use prior candles."""
+    hh = df["high"].rolling(N).max().shift(1)
+    ll = df["low"].rolling(M).min().shift(1)
+    e = df["close"].ewm(span=ema, adjust=False).mean()
+    entry = (df["close"] > hh) & (df["close"] > e) & ~(btc_bear.astype(float).fillna(1.0) > 0)
+    return pd.DataFrame({"tb_entry": entry, "tb_exit": df["close"] < ll,
+                         "tb_stop_frac": atr_mult * atr(df, 20) / df["close"]}, index=df.index)
