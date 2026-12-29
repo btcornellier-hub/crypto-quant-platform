@@ -108,3 +108,18 @@ Failed gate: development period negative (gate 4). The all-23-coin universe (inf
 **Descriptive combined book (long v1.1 23 coins + trend-short 4 coins), 2020-01 → 2026-11:** +110.3%, max DD −17.4%, Sharpe 0.84, 306 trades, vs long-only +101.3%, −16.6%, 0.85, 207. By year (combined vs long): 2022 +5.0% vs −7.6%; 2026 +28.4% vs +11.7%; 2021 +0.2% vs +6.0%; 2023 −7.2% vs −0.9%; 2024 +30.9% vs +40.2%.
 
 Implementation facts: Freqtrade has no Kraken spot-margin support; it has a `krakenfutures` connector (Kraken's international futures venue). Compatibility with Kraken's US perps (listed on Bitnomial) is unverified.
+
+## Protocol v7 (2026-12-29): maker (resting limit) entries for v1.1, **PASSED**
+Freqtrade, 2023-01 → 2026-11, hourly fill checks, 23 coins, 1% risk. Buy limit rests below the entry-day open for up to 24h; unfilled = skipped.
+
+| Version | Return | PF | Max DD | Trades | Entries timed out | Baseline trades missed |
+|---|---|---|---|---|---|---|
+| v1.1 baseline (all taker 0.8%) | +90.3% | 1.84 | −11.5% | 168 | — | — |
+| **Maker entry, 0.25% below open, all exits taker (primary)** | **+94.1%** | **1.91** | −11.4% | 162 | 4 | 8 |
+| same, signal/time exits also maker (upper bound) | +98.1% | 1.96 | −11.3% | 162 | 4 | 8 |
+| 0.10% below open (sensitivity), A / B | +111.5% / +115.7% | 2.04 / 2.09 | −11.4% / −11.3% | 164 | 0 | 4 |
+| 0.50% below open (sensitivity), A / B | +103.7% / +107.9% | 2.03 / 2.07 | −11.4% / −11.3% | 157 | 9 | 18 |
+
+- Gates (primary): return > baseline ✔, PF ≥ baseline ✔, DD within 3 points ✔ → **pass**.
+- Exits in the baseline: 93 stops (always taker), 68 time, 7 signal.
+- The improvement is not monotonic in the offset (+3.8 to +21.2 points). Which trades get missed matters more than the fee saving.

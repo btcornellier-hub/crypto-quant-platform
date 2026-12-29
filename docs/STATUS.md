@@ -73,6 +73,8 @@
 - Cross-asset gate PASSED narrowly on 13 unseen coins (+26%, PF 1.33, avg +0.21R, CI includes 0); 23 coins ≈ 30 trades/yr vs 16; worst drop −17% vs −10% (`docs/PROTOCOL_V3_RESULTS.md`)
 - Challenger is volume breakout v1.1 (same rules, 23 coins); limits v3 (1%) approved via TOTP; both bots NORMAL after approval (CONFIG_LOCK → NORMAL confirmed in Telegram)
 
+## 2026-12-29: Protocol v7 maker entries PASSED (+94.1% vs +90.3%, PF 1.91 vs 1.84); v1.4 deployment awaiting owner approval
+
 ## 2026-12-29: short-side research (Protocol v6, D25 research-only)
 - Both short families failed the pre-registered gates (lost 2020–2024, gained 2025–2026). Trend-short: +14.1% in 2022, +12.4% in 2026, −5% to −8% in up years
 - Combined long+short (descriptive): +110% vs +101% long-only, same Sharpe (0.84 vs 0.85); smoother in bear years, worse in bull years

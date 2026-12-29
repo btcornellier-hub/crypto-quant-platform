@@ -1,0 +1,100 @@
+{
+ "base": {
+  "return": 0.9029313380999999,
+  "pf": 1.8425609010283819,
+  "dd": -0.11484383864715209,
+  "trades": 168,
+  "exit_reasons": {
+   "stop_loss": 93,
+   "time": 68,
+   "exit_signal": 7
+  }
+ },
+ "0.0025": {
+  "A": {
+   "return": 0.9408730779679054,
+   "pf": 1.9116735616992784,
+   "dd": -0.11408519343012857,
+   "trades": 162,
+   "exit_reasons": {
+    "stop_loss": 83,
+    "time": 73,
+    "exit_signal": 6
+   }
+  },
+  "B": {
+   "return": 0.9811406762198219,
+   "pf": 1.956628392069424,
+   "dd": -0.11284371182293507,
+   "trades": 162,
+   "exit_reasons": {
+    "stop_loss": 83,
+    "time": 73,
+    "exit_signal": 6
+   }
+  },
+  "timedout_entries": 4,
+  "missed_vs_base": 8,
+  "new_vs_base": 2
+ },
+ "0.0010": {
+  "A": {
+   "return": 1.1145984409617686,
+   "pf": 2.0403255927182062,
+   "dd": -0.11419521992651216,
+   "trades": 164,
+   "exit_reasons": {
+    "stop_loss": 84,
+    "time": 74,
+    "exit_signal": 6
+   }
+  },
+  "B": {
+   "return": 1.1573430458246243,
+   "pf": 2.087108601712993,
+   "dd": -0.11292078818816653,
+   "trades": 164,
+   "exit_reasons": {
+    "stop_loss": 84,
+    "time": 74,
+    "exit_signal": 6
+   }
+  },
+  "timedout_entries": 0,
+  "missed_vs_base": 4,
+  "new_vs_base": 0
+ },
+ "0.0050": {
+  "A": {
+   "return": 1.0370222694797169,
+   "pf": 2.0262898556346407,
+   "dd": -0.11398209726105768,
+   "trades": 157,
+   "exit_reasons": {
+    "stop_loss": 78,
+    "time": 73,
+    "exit_signal": 6
+   }
+  },
+  "B": {
+   "return": 1.0787258678530194,
+   "pf": 2.07354149455033,
+   "dd": -0.11271936968146024,
+   "trades": 157,
+   "exit_reasons": {
+    "stop_loss": 78,
+    "time": 73,
+    "exit_signal": 6
+   }
+  },
+  "timedout_entries": 9,
+  "missed_vs_base": 18,
+  "new_vs_base": 6
+ },
+ "gates": {
+  "return_gt_base": "True",
+  "pf_ge_base": "True",
+  "dd_within_3pts": true
+ },
+ "passed": true
+}
